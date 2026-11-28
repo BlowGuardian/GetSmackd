@@ -81,7 +81,7 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 version=2.1.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
 zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.1.0/GetSmackd-2.1.0.zip
-sha256=600e3b1948f037d5f91ce1c96beead4d6fd364d35beb7116844da582718598ca
+sha256=<sha256 of the attached zip>
 ```
 
 The loader compares the manifest version with the installed build on start-up.
