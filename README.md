@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.0.3** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.1.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -78,18 +78,31 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.0.3
+version=2.1.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.1.0/GetSmackd-2.1.0.zip
+sha256=600e3b1948f037d5f91ce1c96beead4d6fd364d35beb7116844da582718598ca
 ```
 
 The loader compares the manifest version with the installed build on start-up.
-If the manifest is newer, **UPDATE** replaces LAUNCH; pressing it opens the
-download and closes the loader. Bump `version=` here when you publish a newer
-build. A failed or slow check falls back to LAUNCH within 8 s, and an
-`update.txt` with the same two lines beside the exe overrides the URL.
+If the manifest is newer, **UPDATE** replaces LAUNCH. With a `zip=` line the
+loader downloads that archive, verifies `sha256=` when present, unpacks it with
+the system `tar.exe` (falling back to PowerShell), and swaps the files in place
+after it closes; the button becomes **RESTART**, which starts the new build.
+Without `zip=` it only opens `url=` and closes. Bump `version=`, and repoint
+`zip=` and `sha256=` (the checksum covers the attached release archive) when
+you publish. A failed or slow check falls back to LAUNCH within 8 s, and an
+`update.txt` with these lines beside the exe overrides the manifest; a local
+path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.1.0** — the loader updates itself. UPDATE downloads the release zip,
+  checks its SHA-256, unpacks it and swaps the files in place once the loader
+  closes, then starts the new build; the button turns into RESTART. The loader
+  also got an animated pass: drifting ambient light, animated dust, a sweeping
+  header sheen, eased hover states, a live download bar and a fade-in, plus UI
+  sounds on hover, click, success and failure with an SFX mute toggle.
 - **2.0.3** — fix: the update check never fetched anything. WinHTTP was given
   the session handle where it needs a connect handle, so every check died with
   `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE` (12018) before a packet was sent and the
