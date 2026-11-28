@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.1.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.2.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -78,9 +78,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.1.0
+version=2.2.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.1.0/GetSmackd-2.1.0.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.2.0/GetSmackd-2.2.0.zip
 sha256=<sha256 of the attached zip>
 ```
 
@@ -97,6 +97,7 @@ path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.2.0** — aim assist upgrade: multi-part targeting (head, chest, pelvis and limbs, head-biased), three-axis prediction with adjustable strength and time limit, target hold so nearby players stop flickering, and an aim-point marker in the FOV circle. Prediction follows the picked joint instead of the body root, so running and jumping targets stay under the crosshair.
 - **2.1.0** — the loader updates itself. UPDATE downloads the release zip,
   checks its SHA-256, unpacks it and swaps the files in place once the loader
   closes, then starts the new build; the button turns into RESTART. The loader
