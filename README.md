@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.0.2** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.0.3** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -78,7 +78,7 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.0.2
+version=2.0.3
 url=https://github.com/BlowGuardian/GetSmackd/releases
 ```
 
@@ -90,6 +90,12 @@ build. A failed or slow check falls back to LAUNCH within 8 s, and an
 
 ## Versions
 
+- **2.0.3** — fix: the update check never fetched anything. WinHTTP was given
+  the session handle where it needs a connect handle, so every check died with
+  `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE` (12018) before a packet was sent and the
+  loader fell back to LAUNCH. The URL is now cracked and connected properly, and
+  the real WinHTTP error or HTTP status is written to `GetSmackd.log`. 2.0.0-2.0.2
+  therefore cannot see updates: install this build by hand once.
 - **2.0.2** — fix: the update check could leave the status line stuck on
   "checking for updates..." (the result was overwritten by the start-up
   message, and a failed fetch never reset it). It now always resolves, with
