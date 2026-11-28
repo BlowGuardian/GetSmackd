@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.0.1** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.0.2** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -78,18 +78,22 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.0.1
+version=2.0.2
 url=https://github.com/BlowGuardian/GetSmackd/releases
 ```
 
 The loader compares the manifest version with the installed build on start-up.
 If the manifest is newer, **UPDATE** replaces LAUNCH; pressing it opens the
 download and closes the loader. Bump `version=` here when you publish a newer
-build. The check fails quietly when offline, and an `update.txt` with the same
-two lines beside the exe overrides the URL.
+build. A failed or slow check falls back to LAUNCH within 8 s, and an
+`update.txt` with the same two lines beside the exe overrides the URL.
 
 ## Versions
 
+- **2.0.2** — fix: the update check could leave the status line stuck on
+  "checking for updates..." (the result was overwritten by the start-up
+  message, and a failed fetch never reset it). It now always resolves, with
+  an 8 s watchdog as a backstop.
 - **2.0.1** — freecam relocated for the current ROB RUN build (`0x09050000`,
   push call at `+0xDD7508`); the callee is now read from the call itself.
   Freecam state changes show on screen and in `status.log` immediately.
