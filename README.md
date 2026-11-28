@@ -1,14 +1,15 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.0.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.0.1** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
 
-## What is in this folder
+## What is in this repository
 
 ```
 GetSmackd.exe            the loader (run this)
+version.txt              update manifest the loader reads
 loader files/
   RobRunPort.exe         the overlay and its F1 menu
   WebView2Loader.dll     required next to RobRunPort.exe
@@ -23,8 +24,8 @@ not the exe on its own.
 
 ## Install
 
-1. Extract the folder somewhere outside a protected location (for example
-   `C:\GetSmackd`). Do not run it from inside a zip.
+1. Download the whole folder (or the release zip) and unpack it somewhere
+   outside a protected location, for example `C:\GetSmackd`.
 2. Start `GetSmackd.exe` and accept the administrator prompt.
 3. Press **LAUNCH**. The loader maps the driver, opens ROB RUN through Steam and
    starts the overlay once the game owns its window.
@@ -46,34 +47,52 @@ start in that state instead of failing halfway through.
 | Combat | Aim assist, target joint, FOV, smoothing, bind key |
 | Visuals | Boxes, skeleton, chams, ranges, marker text, vehicles, colours |
 | World | Loot and containers, rarity filter, instant reveal, radar |
-| Camera | Freecam: bind, hold/toggle, speed, look sensitivity |
+| Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
 | Config | Save/load `CoreRR.cfg`, hotkeys, file names |
 | About | Version and credits |
 
 ### Camera (freecam)
 
-`W A S D` move, `Space`/`Ctrl` up and down, `Shift` boost, mouse to look.
+Tick **Enable freecam** in the Camera tab first — the bind key does nothing
+until the feature is on. Then, with the menu closed and the game focused:
+
+- `V` (or your bind) toggles the detached camera
+- `W A S D` move, `Space` / `Ctrl` up and down, `Shift` boost, mouse to look
+- Arrow keys are a backup look path
+
+The current state is drawn top-left as `FREECAM …` while the feature is enabled,
+and every change is appended to `loader files\status.log` as `freecam=[...]`.
 Freecam releases itself when the menu opens or the game loses focus.
 
-The camera hook is tied to one GameAssembly build (SizeOfImage `0x08FF3000`).
-On a different build the overlay refuses to patch, logs the reason in
-`status.log` and leaves the game untouched.
+The hook is accepted on the two GameAssembly builds it knows (SizeOfImage
+`0x08FF3000` and `0x09050000`). Before patching, the overlay re-reads the five
+bytes at the push call and takes the callee from the call's own rel32, so a
+build that moved or changed is refused instead of patched.
 
 ## Updates
 
-The loader reads this manifest at start-up:
+`version.txt` is the update manifest, served from this repository:
 
 ```
 https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
-with the contents `version=2.0.1` and `url=<release page>`. If the manifest is
-newer than the installed build, **UPDATE** replaces LAUNCH; pressing it opens the
-download and closes the loader. The check fails quietly when offline, and an
-`update.txt` with the same two lines beside the exe overrides the URL.
+```ini
+version=2.0.1
+url=https://github.com/BlowGuardian/GetSmackd/releases
+```
+
+The loader compares the manifest version with the installed build on start-up.
+If the manifest is newer, **UPDATE** replaces LAUNCH; pressing it opens the
+download and closes the loader. Bump `version=` here when you publish a newer
+build. The check fails quietly when offline, and an `update.txt` with the same
+two lines beside the exe overrides the URL.
 
 ## Versions
 
+- **2.0.1** — freecam relocated for the current ROB RUN build (`0x09050000`,
+  push call at `+0xDD7508`); the callee is now read from the call itself.
+  Freecam state changes show on screen and in `status.log` immediately.
 - **2.0.0** — menu rebuilt around the #GetSmackd pink/blue identity and split
   into Combat / Visuals / World / Camera / Config / About. Freecam added.
   Skin changer and custom model support removed. Loader: version, credits,
