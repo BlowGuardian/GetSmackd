@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.5** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.6** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -52,7 +52,7 @@ start in that state instead of failing halfway through.
 | Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
 | Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
 | Model | Custom character: model selector, launch, FBX and texture rules |
-| Config | Save/load `CoreRR.cfg`, hotkeys, file names |
+| Config | Save/load `CoreRR.cfg`, named profiles, hotkeys, file names |
 | About | Version and credits |
 
 ### Camera (freecam)
@@ -122,10 +122,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.5
+version=2.4.6
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.5/GetSmackd-2.4.5.zip
-sha256=4e6a0dba18d60013892f4dabfc695abfec3e3bdd0117ee6fa88f218685d52698
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.6/GetSmackd-2.4.6.zip
+sha256=1186e87d4446845b4bd9c5b41e692f4f03003d4195bda8da31c306a8511da30e
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -148,12 +148,29 @@ these files. A `CoreRR.cfg` / `friends.txt` left beside `RobRunPort.exe` by a
 build before 2.4.1 is imported once, on the first start. `status.log` stays
 beside the overlay.
 
+Named profiles live next to them in `%LOCALAPPDATA%\GetSmackd\configs`, one
+`.cfg` per name. The Config page saves the whole setup under a name and lists
+every profile in a drop-down, so switching between a PvP and a loot setup is one
+click and an update cannot take them away.
+
 A settings file from before 2.4.1 carries its own schema line, so the old 1..10
 sensitivity value is scaled to the new 1..100 slider (5 becomes 50) instead of
 being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.6** — the aim assist keeps the player it grabbed. The lock used to last
+  120 ms and then the best candidate won again, so a nearer player walking
+  through the circle took the aim mid-press; a held lock is now that one player
+  for the whole press, out of the circle included, and only their death,
+  disappearance or a filter ends it. **Target hold** became **Reacquire delay**,
+  the wait before anyone else may be picked after the target goes. Prediction
+  no longer covers the follow delay, only the round's flight time past 18 m, so
+  the crosshair stops sliding a little to the side of a strafing target.
+  **Sensitivity 100 is a hard lock**: the whole measured error goes out every
+  frame with no follow delay. The Config page also gained **named profiles** —
+  save the current setup under a name, pick any of them from a drop-down, all
+  kept in `%LOCALAPPDATA%\GetSmackd\configs`.
 - **2.4.5** — The viewer has no window of its own left to click. Its control
   panel is gone: the Model page owns every switch (draw, hide body, scale,
   rotate, reload, reset, launch, stop) and hands them to the viewer in
