@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.3** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.4** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -120,10 +120,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.3
+version=2.4.4
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.3/GetSmackd-2.4.3.zip
-sha256=7871d12ccaef094a9febb3346547c461daa0ad92b38d0dd2a2108b12aa97f083
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.4/GetSmackd-2.4.4.zip
+sha256=<checksum of the archive above, also in version.txt>
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -152,6 +152,18 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.4** — The custom model viewer attaches again. It was stopping at
+  `cannot resolve the game module base`: the game refuses its module list to a
+  normal process (`CreateToolhelp32Snapshot(TH32CS_SNAPMODULE)` answers
+  `ERROR_ACCESS_DENIED`), so `GameAssembly.dll` was never found and the viewer
+  exited before it drew anything. The menu then blamed "no game window found",
+  which was only the line printed after the real failure. Launch now hands the
+  viewer the module base the overlay is already reading from through its driver
+  (`--base`), the viewer falls back to walking the PEB when it has to resolve
+  the base on its own, and it asks for `PROCESS_QUERY_LIMITED_INFORMATION`
+  instead of the `QUERY_INFORMATION` right this game denies. The toast now
+  reports the `[source]` line from `model_viewer.log`, so a failed attach shows
+  its cause instead of a missing window.
 - **2.4.3** — Launch no longer flashes and dies silently. The viewer is a GUI
   program, but its output went nowhere useful and a failed start left nothing on
   screen, so the click looked like an empty console that opened and closed. It
