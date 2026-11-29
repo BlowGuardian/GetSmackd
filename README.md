@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.6** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.7** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -122,10 +122,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.6
+version=2.4.7
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.6/GetSmackd-2.4.6.zip
-sha256=1186e87d4446845b4bd9c5b41e692f4f03003d4195bda8da31c306a8511da30e
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.7/GetSmackd-2.4.7.zip
+sha256=7599631e326f8f8b363d23b5611ed5bb7993272ee5fd1efbcbd9cd38947b179c
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -159,6 +159,16 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.7** — The mouse belongs to the game while the model viewer is up. The
+  viewer's full-screen window was created with `WS_EX_TRANSPARENT`, which only
+  changes the painting order, so it still answered every hit test; a
+  `WM_NCHITTEST` that returns `HTTRANSPARENT` is only honoured between windows
+  of the same program, so the game never received a click while a model was
+  drawn. The window is now `WS_EX_LAYERED | WS_EX_NOREDIRECTIONBITMAP |
+  WS_EX_TRANSPARENT` — the combination the ESP overlay already uses — and the
+  system skips it when it decides who gets the mouse. `--selftest-click` proves
+  it: a plain window is placed under the overlay and the point under the
+  crosshair resolves to that window, not to the viewer.
 - **2.4.6** — the aim assist keeps the player it grabbed. The lock used to last
   120 ms and then the best candidate won again, so a nearer player walking
   through the circle took the aim mid-press; a held lock is now that one player
