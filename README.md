@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.3.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.3.1** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -79,9 +79,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.3.0
+version=2.3.1
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.0/GetSmackd-2.3.0.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.1/GetSmackd-2.3.1.zip
 sha256=<sha256 of the attached zip>
 ```
 
@@ -98,6 +98,19 @@ path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.3.1** — aim assist gained a **Citizen** switch in Combat → Targeting, on
+  by default. With it off the assist refuses any player the ESP badges as a
+  citizen (no clan or police relationship, citizen role), including one it is
+  already locked onto; clan members and police coworkers keep their own
+  switches. Prediction now leads along the player's own travel instead of the
+  animated joint, and aims further ahead, so a running target is met in front of
+  the body. It is a switch plus a single **Strength** slider; the separate time
+  limit is gone and Combat is regrouped into Targeting, Prediction, Response and
+  Target filter. Settings now write themselves to `CoreRR.cfg` about a second
+  after the last change, and the updater never replaces `CoreRR.cfg`,
+  `friends.txt` or the logs, so an update no longer costs anyone their setup.
+  The About page now carries this changelog inside the menu and is updated with
+  every release.
 - **2.3.0** — the aim keeps one joint per press: multi-part aim still picks the
   joint nearest the crosshair, but holds that joint until the bind is released
   instead of sliding to the next part as the animation moves. Prediction now has
