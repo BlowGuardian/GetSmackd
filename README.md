@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.2** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.3** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -118,10 +118,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.2
+version=2.4.3
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.2/GetSmackd-2.4.2.zip
-sha256=ee20d4adf1e24f9a7945a2c2a83c85a4a0cad5152a095071dc676437844f6eca
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.3/GetSmackd-2.4.3.zip
+sha256=da8d0ffec7fcd650e36124fd3f5ed8e00529c450d4c356e54e63089556b65aff
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -150,6 +150,20 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.3** — Launch no longer flashes and dies silently. The viewer is a GUI
+  program, but its output went nowhere useful and a failed start left nothing on
+  screen, so the click looked like an empty console that opened and closed. It
+  is now created without a console window, its stdout and stderr are written to
+  `model_viewer.log` beside the overlay, and if the process is gone after a
+  second the menu shows the last failure line it printed — for example that the
+  game process could not be opened, or that no game window was found yet. When
+  the failure is a permission one, the viewer is offered once through the normal
+  Windows elevation prompt. The viewer also attaches with the documented
+  `--process "ROB RUN"` instead of a shortened name, and its windows are raised
+  after start so the control panel is not left hidden behind the game. The
+  panel, not the keyboard, is the way to drive it: enable, body hide, scale,
+  rotation, reset, file choice, reload and quit are all buttons there, and the
+  Model page now says so instead of listing hotkeys.
 - **2.4.2** — the Model tab's buttons work. **Open**, **Refresh** and **Launch**
   sent `model:folder:`, `model:scan:` and `model:run:` to the overlay, which
   compared the body against `folder` / `scan` / `run` exactly, so the click did

@@ -15,8 +15,9 @@ Files created at runtime:
 - models.txt lives one level up, beside RobRunPort.exe, and remembers the
   model you picked.
 
-Viewer controls: Insert panel, F2 model on/off, F3 reload, F4 hide or show
-your body, F5/F6 scale, F7/F8 rotate, F9 reset, F11 another file, F10 quit.
+Viewer controls: the viewer opens with its own control panel and every switch
+(model on/off, reload, hide or show your body, scale, rotate, reset, another
+file, quit) is a button there. No hotkey has to be pressed.
 
 Keep the game windowed or borderless; the viewer is an overlay, not a
 replacement renderer.
