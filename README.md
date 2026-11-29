@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.4** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.5** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -103,12 +103,14 @@ hitboxes are unchanged, only what you see is replaced.
 3. Open the Model tab, press **Refresh**, choose the file and press **Launch**.
    The choice is remembered in `models.txt` beside `RobRunPort.exe`.
 
-The viewer opens with its own control panel in front, and every switch is a
-button there: model on/off, reload, hide or restore your body, scale, rotate,
-reset, another file and quit. No hotkey has to be pressed for any of it. Launch
-starts it without a console window, keeps its output in `model_viewer.log` beside
-the overlay, and shows the reason in the menu if it stops immediately. Turning the model off restores
-your body at once; the game's visibility counters are saved and written back on
+The viewer has no window and no hotkeys of its own: the Model page is the whole
+control. Launch starts it without a console window and keeps its output in
+`model_viewer.log` beside the overlay; the switches above it (draw the model,
+hide your body, scale, rotate, reload, reset) apply live, and Stop closes it. The
+status line reports what it is doing, including the step that failed when
+nothing is drawn yet. The overlay the model is drawn into never takes the mouse,
+so clicking and turning stay with the game. Turning the model off restores your
+body at once; the game's visibility counters are saved and written back on
 disable, on respawn and on exit. The game must be windowed or borderless.
 
 ## Updates
@@ -120,10 +122,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.4
+version=2.4.5
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.4/GetSmackd-2.4.4.zip
-sha256=<checksum of the archive above, also in version.txt>
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.5/GetSmackd-2.4.5.zip
+sha256=4e6a0dba18d60013892f4dabfc695abfec3e3bdd0117ee6fa88f218685d52698
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -152,6 +154,16 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.5** — The viewer has no window of its own left to click. Its control
+  panel is gone: the Model page owns every switch (draw, hide body, scale,
+  rotate, reload, reset, launch, stop) and hands them to the viewer in
+  `model_ctl.txt`, reading `model_state.txt` back for the status line, so
+  nothing but the model itself appears over the game. The model overlay also
+  stopped eating the mouse: it was a full-screen topmost window that answered
+  hit tests like a normal window, so the desktop was unclickable until it was
+  closed; it is transparent to input now. The status line names the step that
+  failed instead of only "no local player", and the viewer exits with the
+  overlay or the game and puts your original body back.
 - **2.4.4** — The custom model viewer attaches again. It was stopping at
   `cannot resolve the game module base`: the game refuses its module list to a
   normal process (`CreateToolhelp32Snapshot(TH32CS_SNAPMODULE)` answers
