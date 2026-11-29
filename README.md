@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.2.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.3.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -47,6 +47,7 @@ start in that state instead of failing halfway through.
 | Combat | Aim assist, target joint, FOV, smoothing, bind key |
 | Visuals | Boxes, skeleton, chams, ranges, marker text, vehicles, colours |
 | World | Loot and containers, rarity filter, instant reveal, radar |
+| Friends | Every player name in game, switched between friend and target |
 | Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
 | Config | Save/load `CoreRR.cfg`, hotkeys, file names |
 | About | Version and credits |
@@ -78,9 +79,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.2.0
+version=2.3.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.2.0/GetSmackd-2.2.0.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.0/GetSmackd-2.3.0.zip
 sha256=<sha256 of the attached zip>
 ```
 
@@ -97,6 +98,14 @@ path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.3.0** — the aim keeps one joint per press: multi-part aim still picks the
+  joint nearest the crosshair, but holds that joint until the bind is released
+  instead of sliding to the next part as the animation moves. Prediction now has
+  its own on/off switch next to the strength slider. New **Friends** tab lists
+  every player name the overlay can see, each with a switch: on means the aim
+  assist never locks that name, off means it is a normal target. A friend is
+  refused inside the aim selection loop, before the FOV, distance and held-lock
+  tests, and the list is saved to `friends.txt` beside `CoreRR.cfg`.
 - **2.2.0** — aim assist upgrade: multi-part targeting (head, chest, pelvis and limbs, head-biased), three-axis prediction with adjustable strength and time limit, target hold so nearby players stop flickering, and an aim-point marker in the FOV circle. Prediction follows the picked joint instead of the body root, so running and jumping targets stay under the crosshair.
 - **2.1.0** — the loader updates itself. UPDATE downloads the release zip,
   checks its SHA-256, unpacks it and swaps the files in place once the loader
