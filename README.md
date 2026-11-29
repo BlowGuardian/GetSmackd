@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.7** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.8** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -12,8 +12,6 @@ GetSmackd.exe            the loader (run this)
 version.txt              update manifest the loader reads
 loader files/
   RobRunPort.exe         the overlay and its F1 menu
-  RobRunCustomModel.exe  self-only FBX character viewer (Model page)
-  models/                your .fbx files and their textures
   WebView2Loader.dll     required next to RobRunPort.exe
   kd2.exe                driver mapper
   kernel-mode.sys        the driver image
@@ -51,7 +49,6 @@ start in that state instead of failing halfway through.
 | World | Loot and containers, rarity filter, instant reveal, radar |
 | Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
 | Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
-| Model | Custom character: model selector, launch, FBX and texture rules |
 | Config | Save/load `CoreRR.cfg`, named profiles, hotkeys, file names |
 | About | Version and credits |
 
@@ -85,34 +82,6 @@ because the game keeps routing WASD to the player; only its transform position
 is written, and the recorded spot is put back once before the follow camera
 returns. Freecam never moves the player on enable or disable.
 
-## Custom model (Model tab)
-
-The Model tab draws your own FBX character over your player and nothing else.
-The game keeps running its own character: animations, physics, collisions and
-hitboxes are unchanged, only what you see is replaced.
-
-1. Put `yourmodel.fbx` in `loader files\models` (binary FBX 7.x, one skinned
-   mesh, up to four bone influences per vertex, about 1.8 m tall, feet on the
-   origin, facing +Z). **Open** on the Model tab opens that folder and creates
-   it when it is missing. The list is read from `loader files\models` beside
-   `RobRunPort.exe`, from the same folder one level up and from
-   `%LOCALAPPDATA%\GetSmackd\models`, so a model survives an update that unpacks
-   into a fresh folder.
-2. Put its image beside it as `yourmodel.png`, or in `models\textures\`. PNG,
-   JPG and BMP are decoded; a texture that cannot be read renders white.
-3. Open the Model tab, press **Refresh**, choose the file and press **Launch**.
-   The choice is remembered in `models.txt` beside `RobRunPort.exe`.
-
-The viewer has no window and no hotkeys of its own: the Model page is the whole
-control. Launch starts it without a console window and keeps its output in
-`model_viewer.log` beside the overlay; the switches above it (draw the model,
-hide your body, scale, rotate, reload, reset) apply live, and Stop closes it. The
-status line reports what it is doing, including the step that failed when
-nothing is drawn yet. The overlay the model is drawn into never takes the mouse,
-so clicking and turning stay with the game. Turning the model off restores your
-body at once; the game's visibility counters are saved and written back on
-disable, on respawn and on exit. The game must be windowed or borderless.
-
 ## Updates
 
 `version.txt` is the update manifest, served from this repository:
@@ -122,10 +91,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.7
+version=2.4.8
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.7/GetSmackd-2.4.7.zip
-sha256=7599631e326f8f8b363d23b5611ed5bb7993272ee5fd1efbcbd9cd38947b179c
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.8/GetSmackd-2.4.8.zip
+sha256=<checksum of the archive above, also in version.txt>
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -159,6 +128,12 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.8** — the **Model** tab is removed. The custom model viewer, its page,
+  the `model_*.txt` handshake between the overlay and the viewer, and the extra
+  `RobRunCustomModel.exe` that shipped beside the overlay are gone from the
+  menu, the overlay and `loader files`, so nothing is drawn over the player any
+  more. The menu is combat, visuals, world, friends, camera, config and about
+  again, and every other feature is unchanged.
 - **2.4.7** — The mouse belongs to the game while the model viewer is up. The
   viewer's full-screen window was created with `WS_EX_TRANSPARENT`, which only
   changes the painting order, so it still answered every hit test; a
