@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.3.3** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -12,6 +12,8 @@ GetSmackd.exe            the loader (run this)
 version.txt              update manifest the loader reads
 loader files/
   RobRunPort.exe         the overlay and its F1 menu
+  RobRunCustomModel.exe  self-only FBX character viewer (Model page)
+  models/                your .fbx files and their textures
   WebView2Loader.dll     required next to RobRunPort.exe
   kd2.exe                driver mapper
   kernel-mode.sys        the driver image
@@ -49,6 +51,7 @@ start in that state instead of failing halfway through.
 | World | Loot and containers, rarity filter, instant reveal, radar |
 | Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
 | Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
+| Model | Custom character: model selector, launch, FBX and texture rules |
 | Config | Save/load `CoreRR.cfg`, hotkeys, file names |
 | About | Version and credits |
 
@@ -82,6 +85,26 @@ because the game keeps routing WASD to the player; only its transform position
 is written, and the recorded spot is put back once before the follow camera
 returns. Freecam never moves the player on enable or disable.
 
+## Custom model (Model tab)
+
+The Model tab draws your own FBX character over your player and nothing else.
+The game keeps running its own character: animations, physics, collisions and
+hitboxes are unchanged, only what you see is replaced.
+
+1. Put `yourmodel.fbx` in `loader files\models` (binary FBX 7.x, one skinned
+   mesh, up to four bone influences per vertex, about 1.8 m tall, feet on the
+   origin, facing +Z).
+2. Put its image beside it as `yourmodel.png`, or in `models\textures\`. PNG,
+   JPG and BMP are decoded; a texture that cannot be read renders white.
+3. Open the Model tab, press **Refresh**, choose the file and press **Launch**.
+   The choice is remembered in `models.txt` beside `RobRunPort.exe`.
+
+In the viewer: **Insert** opens its panel, **F2** model on/off, **F3** reload,
+**F4** hide or restore your body, **F5**/**F6** scale, **F7**/**F8** rotate,
+**F9** reset, **F11** another file, **F10** quit. Turning the model off restores
+your body at once; the game's visibility counters are saved and written back on
+disable, on respawn and on exit. The game must be windowed or borderless.
+
 ## Updates
 
 `version.txt` is the update manifest, served from this repository:
@@ -91,10 +114,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.3.3
+version=2.4.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.3/GetSmackd-2.3.3.zip
-sha256=<sha256 of the attached zip>
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.0/GetSmackd-2.4.0.zip
+sha256=7c0a7ff81e001ed00f5c446d58a9a63b3af87a6a2d0ecedb8cb17681dbabb7ad
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -110,6 +133,18 @@ path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.4.0** — prediction is retuned to sit on the target instead of past it:
+  the lead now covers exactly the follow lag plus the snapshot age (100 % is
+  that, 200 % doubles it) and the round's flight time only counts past 18 m, so
+  a walking player stays under the crosshair. Target choice is closeness
+  weighted — screen distance from the crosshair and range both count, so the
+  player beside you wins over a distant one at the centre — and the old
+  closest-player switch is now **Nearest player only**. While **Multi-part aim**
+  is on, the joint list is locked to one joint and clicking another asks you to
+  turn the toggle off first. New **Model** tab: step-by-step guide for a custom
+  character, a selector that lists `loader files\models`, and buttons to open
+  the folder, refresh the list and launch the self-only FBX viewer, which now
+  ships in the loader folder.
 - **2.3.3** — Freecam is a detached camera again. Its stub was writing a
   `CameraState` layout from a different Cinemachine build, so the pose landed in
   unrelated fields and the view stayed on the character; the offsets are now the
