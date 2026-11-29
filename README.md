@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.3.1** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.3.3** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -44,10 +44,10 @@ start in that state instead of failing halfway through.
 
 | Tab | What is there |
 | --- | --- |
-| Combat | Aim assist, target joint, FOV, smoothing, bind key |
+| Combat | Aim assist, target joints, prediction, no recoil, FOV, smoothing, bind key |
 | Visuals | Boxes, skeleton, chams, ranges, marker text, vehicles, colours |
 | World | Loot and containers, rarity filter, instant reveal, radar |
-| Friends | Every player name in game, switched between friend and target |
+| Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
 | Camera | Freecam: enable, bind, hold/toggle, speed, look sensitivity |
 | Config | Save/load `CoreRR.cfg`, hotkeys, file names |
 | About | Version and credits |
@@ -70,6 +70,18 @@ The hook is accepted on the two GameAssembly builds it knows (SizeOfImage
 bytes at the push call and takes the callee from the call's own rel32, so a
 build that moved or changed is refused instead of patched.
 
+The `CameraState` fields the stub writes come from the 17.11.26 dump for build
+`0x8FF3000` / `0x6AFC1686`: `RawPosition 0xFC`, `RawOrientation 0x108`,
+`PositionCorrection 0x128`, `OrientationCorrection 0x134`, `Dutch 0xC0`. The
+stub also copies the pushed `FieldOfView` (`0xB0`) back into its own block, so
+the footer reads `freecam: detached, camera state fov <n>` — a plausible number
+there means the layout is still valid on the running build.
+
+While the camera is detached the character is held on the spot it stood on,
+because the game keeps routing WASD to the player; only its transform position
+is written, and the recorded spot is put back once before the follow camera
+returns. Freecam never moves the player on enable or disable.
+
 ## Updates
 
 `version.txt` is the update manifest, served from this repository:
@@ -79,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.3.1
+version=2.3.3
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.1/GetSmackd-2.3.1.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.3.3/GetSmackd-2.3.3.zip
 sha256=<sha256 of the attached zip>
 ```
 
@@ -98,6 +110,27 @@ path in `zip=` is accepted, which is how the updater is tested offline.
 
 ## Versions
 
+- **2.3.3** — Freecam is a detached camera again. Its stub was writing a
+  `CameraState` layout from a different Cinemachine build, so the pose landed in
+  unrelated fields and the view stayed on the character; the offsets are now the
+  ones from the 17.11.26 dump (`RawPosition 0xFC`, `RawOrientation 0x108`,
+  corrections `0x128`/`0x134`, `Dutch 0xC0`) for GameAssembly `0x8FF3000`.
+  While detached, the character's transform is held on the spot it stood on so
+  WASD flies the camera instead of walking the player, and releasing writes that
+  spot back before the follow camera returns. The footer reports the field of
+  view the pushed camera state actually carries, so a moved struct is visible
+  instead of silent. Combat gained a **No recoil** section (switch plus one
+  Strength slider); Prediction adds the round's flight time from the target's
+  distance and leads cars and helicopters instead of discarding their speed;
+  the Friends tab uses **Add** and **Remove** buttons; and every page flows its
+  cards in two columns so a short card no longer leaves a gap under it.
+- **2.3.2** — target joints became a multi-select. Click a joint to add it, click
+  again to remove it, and the assist locks one of the selected joints for the
+  rest of the press: with **Closest joint to crosshair** (new, on by default) it
+  takes whichever selected joint is nearest the crosshair at that moment, and
+  with the switch off it takes the first selected joint in head-first order.
+  Multi-part aim still overrides the selection and chooses among every body
+  joint.
 - **2.3.1** — aim assist gained a **Citizen** switch in Combat → Targeting, on
   by default. With it off the assist refuses any player the ESP badges as a
   citizen (no clan or police relationship, citizen role), including one it is
