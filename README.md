@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.1** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -114,10 +114,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.0
+version=2.4.1
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.0/GetSmackd-2.4.0.zip
-sha256=7c0a7ff81e001ed00f5c446d58a9a63b3af87a6a2d0ecedb8cb17681dbabb7ad
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.1/GetSmackd-2.4.1.zip
+sha256=8a87a88ba53e41e7b7897f1600b59df93f4bfda119b7392e8f310319cc7b5cbb
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -131,8 +131,30 @@ you publish. A failed or slow check falls back to LAUNCH within 8 s, and an
 `update.txt` with these lines beside the exe overrides the manifest; a local
 path in `zip=` is accepted, which is how the updater is tested offline.
 
+## Settings location
+
+`CoreRR.cfg` and `friends.txt` live in `%LOCALAPPDATA%\GetSmackd`, **not** in the
+loader folder. That is what makes a version update keep your setup: unpacking a
+release over the old folder, or into a brand new folder beside it, cannot touch
+these files. A `CoreRR.cfg` / `friends.txt` left beside `RobRunPort.exe` by a
+build before 2.4.1 is imported once, on the first start. `status.log` stays
+beside the overlay.
+
+A settings file from before 2.4.1 carries its own schema line, so the old 1..10
+sensitivity value is scaled to the new 1..100 slider (5 becomes 50) instead of
+being read as a nearly dead slider.
+
 ## Versions
 
+- **2.4.1** — saved settings now survive an update. `CoreRR.cfg` and
+  `friends.txt` moved out of the install folder to `%LOCALAPPDATA%\GetSmackd`,
+  with a one-time import of the copy an older build left beside the overlay, so
+  a new release unpacked over the old folder or into a fresh one starts with
+  your setup. The files carry a schema line, and the 1..10 sensitivity value is
+  scaled to the new slider. **Sensitivity** now runs 1..100 with 50 as the
+  neutral middle, and **Smoothing** now reaches 0: at 0 the whole error is sent
+  in the frame it was measured, with no easing left, instead of easing even at
+  the old minimum of 1.
 - **2.4.0** — prediction is retuned to sit on the target instead of past it:
   the lead now covers exactly the follow lag plus the snapshot age (100 % is
   that, 200 % doubles it) and the round's flight time only counts past 18 m, so
