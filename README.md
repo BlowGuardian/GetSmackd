@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.1** · https://github.com/BlowGuardian/GetSmackd
+**Version 2.4.2** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -93,7 +93,11 @@ hitboxes are unchanged, only what you see is replaced.
 
 1. Put `yourmodel.fbx` in `loader files\models` (binary FBX 7.x, one skinned
    mesh, up to four bone influences per vertex, about 1.8 m tall, feet on the
-   origin, facing +Z).
+   origin, facing +Z). **Open** on the Model tab opens that folder and creates
+   it when it is missing. The list is read from `loader files\models` beside
+   `RobRunPort.exe`, from the same folder one level up and from
+   `%LOCALAPPDATA%\GetSmackd\models`, so a model survives an update that unpacks
+   into a fresh folder.
 2. Put its image beside it as `yourmodel.png`, or in `models\textures\`. PNG,
    JPG and BMP are decoded; a texture that cannot be read renders white.
 3. Open the Model tab, press **Refresh**, choose the file and press **Launch**.
@@ -114,10 +118,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.1
+version=2.4.2
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.1/GetSmackd-2.4.1.zip
-sha256=8a87a88ba53e41e7b7897f1600b59df93f4bfda119b7392e8f310319cc7b5cbb
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.2/GetSmackd-2.4.2.zip
+sha256=ee20d4adf1e24f9a7945a2c2a83c85a4a0cad5152a095071dc676437844f6eca
 ```
 
 The loader compares the manifest version with the installed build on start-up.
@@ -146,6 +150,16 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **2.4.2** — the Model tab's buttons work. **Open**, **Refresh** and **Launch**
+  sent `model:folder:`, `model:scan:` and `model:run:` to the overlay, which
+  compared the body against `folder` / `scan` / `run` exactly, so the click did
+  nothing and the list stayed empty; the trailing colon is gone and the host
+  ignores it either way. Open also creates the models folder when it is missing
+  and falls back to `explorer.exe` if the shell refuses, and Refresh rescans
+  immediately instead of keeping the list from startup. The folder is no longer
+  a single fixed path: `loader files\models` beside `RobRunPort.exe`, the same
+  folder one level up and `%LOCALAPPDATA%\GetSmackd\models` are all listed, with
+  duplicates by name dropped.
 - **2.4.1** — saved settings now survive an update. `CoreRR.cfg` and
   `friends.txt` moved out of the install folder to `%LOCALAPPDATA%\GetSmackd`,
   with a one-time import of the copy an older build left beside the overlay, so
