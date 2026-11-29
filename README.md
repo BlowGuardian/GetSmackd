@@ -103,9 +103,11 @@ hitboxes are unchanged, only what you see is replaced.
 3. Open the Model tab, press **Refresh**, choose the file and press **Launch**.
    The choice is remembered in `models.txt` beside `RobRunPort.exe`.
 
-In the viewer: **Insert** opens its panel, **F2** model on/off, **F3** reload,
-**F4** hide or restore your body, **F5**/**F6** scale, **F7**/**F8** rotate,
-**F9** reset, **F11** another file, **F10** quit. Turning the model off restores
+The viewer opens with its own control panel in front, and every switch is a
+button there: model on/off, reload, hide or restore your body, scale, rotate,
+reset, another file and quit. No hotkey has to be pressed for any of it. Launch
+starts it without a console window, keeps its output in `model_viewer.log` beside
+the overlay, and shows the reason in the menu if it stops immediately. Turning the model off restores
 your body at once; the game's visibility counters are saved and written back on
 disable, on respawn and on exit. The game must be windowed or borderless.
 
@@ -121,7 +123,7 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 version=2.4.3
 url=https://github.com/BlowGuardian/GetSmackd/releases
 zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.3/GetSmackd-2.4.3.zip
-sha256=da8d0ffec7fcd650e36124fd3f5ed8e00529c450d4c356e54e63089556b65aff
+sha256=7871d12ccaef094a9febb3346547c461daa0ad92b38d0dd2a2108b12aa97f083
 ```
 
 The loader compares the manifest version with the installed build on start-up.
