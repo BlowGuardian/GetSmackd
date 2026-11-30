@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 2.4.9** · https://github.com/BlowGuardian/GetSmackd
+**Version 3.0.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=2.4.9
+version=3.0.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v2.4.9/GetSmackd-2.4.9.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.0/GetSmackd-3.0.0.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -128,6 +128,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **3.0.0** — final release. The version is now 3.0.0 everywhere it is shown: the loader, its About panel and the F1 menu report it, and `version.txt` points at this archive. The menu, the overlay and every feature are otherwise identical to 2.4.9, and the model feature is still completely absent.
 - **2.4.9** — clean release: the model feature is gone completely. The `models` folder, `models.cfg` and the model files no longer ship, and nothing is left for the overlay to scan or draw over the player. The menu, the overlay and every other feature are unchanged from 2.4.8.
 - **2.4.8** — the **Model** tab is removed. The custom model viewer, its page,
   the `model_*.txt` handshake between the overlay and the viewer, and the extra
