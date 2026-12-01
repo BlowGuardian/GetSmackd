@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.0.3** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.0.4** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=4.0.3
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.3
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.3/GetSmackd-4.0.3.zip
+version=4.0.4
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.4
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.4/GetSmackd-4.0.4.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -135,6 +135,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.0.4** — **Roulette: the switch can be turned on anywhere, and the reader only touches the driver while it is on.** The switch was locked to table presence while the reader was gated on the switch, so neither could ever be satisfied: it is now a plain switch and turning it on starts the search. With the bar off the reader thread performs no driver reads at all (the polling it did anyway was stealing time from the player snapshot), and with it on the table refreshes at 60 ms or is searched at 250 ms until found. The table lookup also falls back to a bounded, rate-limited sweep of the world's pointer fields when the known offset stops working, and caches the offset that validates against `RouletteModel`.
 - **4.0.3** — **The remaining stale offsets from the game update, found by auditing every macro instead of the generated ones.** `BattleCharacterSlotData` no longer carries a nickname: it moved to `BattleCharacterSlotModel.Nickname` (0x20) and the old read returned the clan tag, so names, the friends list and clan matching were all empty — fixed, with the replicated public-data nickname (0x50) as a fallback, and `ClanTag` read from its new 0x30. Two aim-path fields were still stale: `BattleCharacterModel.BattleStanceModel` 0x1F0 → 0x1F8 and `PlayerBattleModel` 0x258 → 0x260. All 133 offset macros are now re-checked against the new dump with zero mismatches.
 - **4.0.2** — **Aim: a possible hiding object no longer removes a target, and the assist now reports why it has none.** Only a confirmed hiding read blocks a player; the inferred state (2) was filtering the whole roster whenever that read regressed, which matches an assist that holds its key with players in the world and never issues a move. While the key is held with no pick, the log now writes the roster flags for the first four players once a second (`aim:  p0 valid=.. hid=.. dead=.. knock=.. bones=.. rig=..`), so one session identifies the refusing filter. The hotkey log is also capped at 4 MB and rotated to `hotkeys.log.old` instead of growing without limit.
 - **4.0.1** — **Roulette no longer reads while it is off.** The table reader started on the first overlay frame and then refreshed every 60 ms for the whole session, with the bar switched off and nothing to draw. Each refresh is a driver round trip per candidate table, so it competed with the player reader and made the ESP stutter. Off now polls once every 2 s (0.6 s while a table is present, so the menu switch still unlocks); switching the bar on restores the 60 Hz read immediately.
