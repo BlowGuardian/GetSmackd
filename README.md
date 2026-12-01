@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 3.0.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 3.0.1** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -93,7 +93,7 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```ini
 version=3.0.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.0/GetSmackd-3.0.0.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.1/GetSmackd-3.0.1.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -128,6 +128,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **3.0.1** — the menu design source ships in the repository as `_menu_preview.html`. Combat is regrouped: one **Aim speed** instead of smoothing plus sensitivity, a **Priority** list instead of the nearest-player switch, one **Target joint** control instead of multi-part aim plus the joint list, and prediction split into lead source, lead strength, round speed, ping compensation, drop compensation and a lead cap. **Recoil** is its own page with per-axis pull, timing, learned spray patterns and its own scope, and the Test page is gone. The loader, the overlay and every shipped feature are unchanged from 3.0.0; this release is the repository and the manifest.
 - **3.0.0** — final release. The version is now 3.0.0 everywhere it is shown: the loader, its About panel and the F1 menu report it, and `version.txt` points at this archive. The menu, the overlay and every feature are otherwise identical to 2.4.9, and the model feature is still completely absent.
 - **2.4.9** — clean release: the model feature is gone completely. The `models` folder, `models.cfg` and the model files no longer ship, and nothing is left for the overlay to scan or draw over the player. The menu, the overlay and every other feature are unchanged from 2.4.8.
 - **2.4.8** — the **Model** tab is removed. The custom model viewer, its page,
