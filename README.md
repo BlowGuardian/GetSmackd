@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 3.0.10** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.0.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=3.0.10
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.10
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.10/GetSmackd-3.0.10.zip
+version=4.0.0
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.0
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.0/GetSmackd-4.0.0.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -135,6 +135,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.0.0** — **Offsets rebuilt for the December game update.** The update added a TPM/EK probe runner field to `Game` at `0xD0`, which pushed `GameModel` to `0xE0`. That hop is the first step of the entry chain, so `UnityEntry` was never walked through to the world: `entry_roots=0`, `world=0`, no camera, and an overlay that drew nothing even with characters in the roster. Every managed offset was re-read from the new dump — `BattleCharacterModel.InVehicleModel` `0x1C8`→`0x1D0`, `BattleCharacterModel.StateModel` `0x1E0`→`0x1E8`, `BattleCharacterSlotData.EOSProductUserId` `0x40`→`0x38`, `Game.GameModel` `0xD0`→`0xE0` — and the other 71 verified unchanged. `UnityEntry._game` (`0x28`) and the rest of the chain (`GameModel._battleModel` `0x10`, `BattleModel.BattleEntitiesModel` `0x90`, `BattleEntitiesModel._worldEntitiesModel` `0x60`, `BattleCameraModel` `0x358`) are confirmed against the dump. This also carries the 3.0.10 fix where the world class is retried instead of being looked for once.
 - **3.0.10** — **The world is looked for again instead of once.** Discovery ran a single time when the overlay attached. If the world class had not resolved by then — normal, the game is still loading — the scan worker had no class to search for, `find_world_instance` returned immediately and nothing ever retried, so the overlay stayed empty for the whole session (the log shows one `init start` per session and `world=0` throughout). The worker now retries the class every few seconds until it resolves and then searches for the world. The class is also accepted on its unique name when a build stops exposing readable field metadata, and the instance probe still only accepts a world holding a live roster with your own player in it.
 - **3.0.9** — **World discovery fixed, and the overlay says why it is empty.** The world model was accepted only when its field count sat at one fixed slot in the class metadata; the game moved it, so every probe failed and the world stayed at zero. Nothing projects without it, which is why the ESP was blank and the roulette switch never unlocked — the roulette bar was never gating the ESP, both were reading a world that was not found. The slot is now discovered among the known layouts, and a candidate still has to name itself and expose its own fields before it is accepted. While the world anchor is missing the status line stays on screen instead of being hidden, so a blank overlay explains itself.
 - **3.0.8** — **LAUNCH fixed.** The loader used to pass `loader files\ROB RUN.url` to the shell and let Windows validate the shortcut, which on some machines answers *"Problem with Shortcut — the target "" of this Internet Shortcut is not valid"* and never starts the game. It now reads the `URL=` line out of the shortcut itself and launches that address directly, falling back to the built-in `steam://rungameid/4262460`. The shortcut is still the place to change the launch target.
