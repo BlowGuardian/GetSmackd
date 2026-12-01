@@ -1,4 +1,4 @@
-version=3.0.6
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.6
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.6/GetSmackd-3.0.6.zip
-sha256=66d0133dda936dbe5d67291e5d6a39649f2fe2c903b049036434d9b53f268d2d
+version=3.0.7
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.7
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.7/GetSmackd-3.0.7.zip
+sha256=a9ca3c2ee4abfa22fae4e0e3e0e5dcce5335fa2534fb3df0ca7c8ed9ccbb4c56
