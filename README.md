@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 3.0.5** · https://github.com/BlowGuardian/GetSmackd
+**Version 3.0.6** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=3.0.5
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.5
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.5/GetSmackd-3.0.5.zip
+version=3.0.6
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.6
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.6/GetSmackd-3.0.6.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -135,6 +135,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **3.0.6** — the roulette bar reads the table on its own thread and draws from a published snapshot, so a slow read can no longer freeze the heatmap, the spin tape or the countdown; the bar also survives a single missed read instead of switching itself off. Everything from 3.0.5 is unchanged.
 - **3.0.5** — release build. **Ignore knocked** and **Ignore dead**, two separate switches on Targeting, both on by default. Ignore knocked leaves out a player who is down at zero health so the assist keeps its lock on whoever is still on their feet; Ignore dead leaves out bodies. Each reads the target's own state, so a standing player is never filtered out with them, and a health value that cannot be read keeps the player eligible instead of being skipped. The version is 3.0.5 everywhere it is shown — the loader, the F1 menu's About page and `version.txt` — and the menu schema is 28.
 - **3.0.0** — final release. The version is now 3.0.0 everywhere it is shown: the loader, its About panel and the F1 menu report it, and `version.txt` points at this archive. The menu, the overlay and every feature are otherwise identical to 2.4.9, and the model feature is still completely absent.
 - **2.4.9** — clean release: the model feature is gone completely. The `models` folder, `models.cfg` and the model files no longer ship, and nothing is left for the overlay to scan or draw over the player. The menu, the overlay and every other feature are unchanged from 2.4.8.
