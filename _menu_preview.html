@@ -485,10 +485,12 @@ body[data-preview="1"] #preview{display:inline-block}
                 </select>
               </div>
               <label class="row"><span>Visible only<small>Skips targets behind collision geometry</small></span><input type="checkbox" data-key="aa_los_on"><i class="sw"></i></label>
-              <label class="row"><span>Ignore downed players<small>Leaves anyone already on the floor alone</small></span><input type="checkbox" data-key="aa_ignore_downed" checked><i class="sw"></i></label>
+              <label class="row"><span>Ignore knocked<small>Skips players the game marks knocked or downed, never a player on their feet</small></span><input type="checkbox" data-key="aa_ignore_knocked" checked><i class="sw"></i></label>
+              <label class="row"><span>Ignore dead<small>Skips bodies and anyone the game reports as dead</small></span><input type="checkbox" data-key="aa_ignore_dead" checked><i class="sw"></i></label>
               <div class="status"><span>Collision data</span><output id="los">Off</output></div>
             </div>
             <p>Only a player inside the FOV circle and inside the aim range can be picked; a range of zero means unlimited. <b>Priority</b> replaces the old nearest-player switch: crosshair first ranks on screen distance, range first ranks on metres alone, balanced weighs both, so the player beside you can win over a distant one at the centre.</p>
+            <div class="note"><b>Standing players always qualify.</b> Ignore knocked reads the player's own state on every frame and drops only the entries marked knocked or downed; it never removes a player who is standing, walking, aiming or firing. Ignore dead does the same for bodies, so the two switches never fight each other.</div>
           </article>
 
           <article class="card">
@@ -562,7 +564,7 @@ body[data-preview="1"] #preview{display:inline-block}
               <label class="row"><span>Police coworkers</span><input type="checkbox" data-key="aa_target_police"><i class="sw"></i></label>
               <label class="row"><span>Citizen<small>Off skips players the ESP badges as citizens</small></span><input type="checkbox" data-key="aa_citizen" checked><i class="sw"></i></label>
             </div>
-            <p>A switch that is off never gets picked, even while the assist is locked. Anyone on the Friends tab is refused whatever these say, and downed players follow the switch on the selection card.</p>
+            <p>A switch that is off never gets picked, even while the assist is locked. Anyone on the Friends tab is refused whatever these say, and knocked or dead players follow the two switches on the selection card.</p>
           </article>
 
         </div>
@@ -986,15 +988,15 @@ body[data-preview="1"] #preview{display:inline-block}
             <h1>About</h1>
             <p>Version, credits and the original write-ups this build is based on.</p>
           </div>
-          <span class="badge" id="ver-badge">v2.4.2</span>
+          <span class="badge" id="ver-badge">v3.0.2</span>
         </div>
         <div class="grid">
           <article class="card accent">
             <h2>Build</h2>
             <div class="rows">
-              <div class="kv"><span>Release</span><b>#GetSmackd 2.4.2</b></div>
+              <div class="kv"><span>Release</span><b>#GetSmackd 3.0.2</b></div>
               <div class="kv"><span>Target</span><b>ROB RUN · Steam</b></div>
-              <div class="kv"><span>Menu schema</span><b id="ver-schema">26</b></div>
+              <div class="kv"><span>Menu schema</span><b id="ver-schema">27</b></div>
               <div class="kv"><span>Overlay</span><b>RobRunPort.exe</b></div>
             </div>
             <p>Self-only model replacement lives on the <b>Model</b> page: pick an FBX from the models folder and launch the viewer.</p>
@@ -1004,7 +1006,13 @@ body[data-preview="1"] #preview{display:inline-block}
             <h2>Changelog <small>this build</small></h2>
             <div class="log">
               <div>
-                <div class="v"><b class="cur">2.4.2</b><span>menu cleanup</span></div>
+                <div class="v"><b class="cur">3.0.2</b><span>state filter</span></div>
+                <ul>
+                  <li><b>Ignore knocked and Ignore dead are two switches.</b> Ignore knocked drops only the players the game marks knocked or downed, so anyone on their feet is still a valid target with it on; the old single downed switch could take a standing player out with them. Ignore dead does the same for bodies.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.4.2</b><span>menu cleanup</span></div>
                 <ul>
                   <li><b>Recoil has its own page.</b> The single No recoil switch inside Combat is gone. The loop is separate from the aim assist: per-axis pull, its own response, first-shot grace, restore delay, per-weapon pattern learning and a scope switch. It writes aim-angle deltas on its own call, so the aim sliders cannot slow it down.</li>
                   <li><b>Prediction is real controls now.</b> Lead source, lead strength, round speed, ping compensation, drop compensation and a max-lead cap, instead of one slider doing the velocity lead and the flight time at the same time.</li>
