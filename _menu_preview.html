@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#GetSmackd — Rob Run</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07080c;
+  --panel:#0d0f16;
+  --panel-2:#121522;
+  --raise:#1a1f2e;
+  --line:#232a3c;
+  --hair:#1a2030;
+  --text:#f4f6fb;
+  --muted:#8d95a9;
+  --faint:#5b6377;
+  --pink:#ff4fa3;
+  --pink-2:#ff7fc0;
+  --blue:#3fa9ff;
+  --blue-2:#7cc8ff;
+  --ok:#4ee6a8;
+  --warn:#ffb020;
+  --bad:#ff5468;
+  --r:12px;
+  --rail:84px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:transparent;color:var(--text);
+  font:13px/1.45 'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+button,input,select,output{font:inherit;color:inherit}
+::selection{background:var(--pink);color:#08090d}
+
+#app{
+  position:fixed;inset:0;display:flex;flex-direction:column;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;isolation:isolate;box-shadow:0 30px 80px #000c;
+}
+/* brand wash */
+#app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(620px 300px at -8% -12%, #ff4fa32e, transparent 70%),
+    radial-gradient(620px 320px at 108% -16%, #3fa9ff2e, transparent 70%),
+    radial-gradient(500px 260px at 50% 118%, #3fa9ff14, transparent 70%);
+}
+#app::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:60;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- header ---------- */
+header{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;flex:none;
+  height:58px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#111420f2,#0b0d14e6);
+  user-select:none;cursor:grab;
+}
+header.dragging{cursor:grabbing}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{
+  width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  box-shadow:0 0 0 1px #ffffff1f, 0 6px 18px #ff4fa32e;
+  font:800 17px/1 'Segoe UI',sans-serif;color:#08090d;
+}
+.brand b{
+  display:block;font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.1;white-space:nowrap;
+  background:linear-gradient(90deg,#fff 20%,var(--pink-2) 60%,var(--blue-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand span{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.spacer{flex:1}
+
+.pill{
+  display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;
+  border:1px solid var(--line);border-radius:999px;background:#0a0c12;
+  color:var(--muted);font-size:11.5px;white-space:nowrap;
+}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}
+.pill[data-live="1"]{color:var(--text);border-color:#2b3f5e}
+.pill[data-live="1"] i{background:var(--ok);box-shadow:0 0 0 3px #4ee6a824}
+.pill em{font-style:normal;font-variant-numeric:tabular-nums}
+
+.hact{display:flex;align-items:center;gap:6px}
+.btn{
+  height:28px;padding:0 12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel-2);color:var(--text);cursor:pointer;font-size:12px;
+  transition:border-color .12s,background .12s,color .12s;
+}
+.btn:hover{border-color:#35405a;background:var(--raise)}
+.btn:active{transform:translateY(1px)}
+.btn.icon{width:28px;padding:0;font-size:15px;color:var(--muted)}
+.btn.icon:hover{color:var(--text)}
+.btn.primary{
+  border-color:transparent;color:#08090d;font-weight:650;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- rail + pages ---------- */
+.body{position:relative;z-index:1;display:flex;flex:1;min-height:0}
+nav{
+  width:var(--rail);flex:none;display:flex;flex-direction:column;gap:3px;
+  padding:10px 7px;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#0a0c13,#080a10);
+}
+nav button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  height:60px;border:0;border-radius:10px;background:transparent;color:var(--muted);
+  cursor:pointer;font-size:10px;letter-spacing:.04em;transition:background .12s,color .12s;
+}
+nav button svg{width:19px;height:19px;opacity:.8}
+nav button:hover{background:#11151f;color:var(--text)}
+nav button[aria-selected="true"]{color:var(--text);background:linear-gradient(180deg,#1b2133,#141826)}
+nav button[aria-selected="true"] svg{color:var(--pink);opacity:1}
+nav button[aria-selected="true"]::before{
+  content:"";position:absolute;left:-7px;top:14px;bottom:14px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--pink),var(--blue));
+}
+nav .rail-sep{height:1px;margin:6px 8px;background:var(--hair);flex:none}
+nav button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+
+main{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;padding:18px 20px 22px;scrollbar-gutter:stable}
+main::-webkit-scrollbar{width:10px}
+main::-webkit-scrollbar-thumb{background:#242c3e;border-radius:6px;border:3px solid var(--bg)}
+main::-webkit-scrollbar-thumb:hover{background:#31405a}
+main::-webkit-scrollbar-track{background:transparent}
+
+.phead{padding:0 2px 14px;display:flex;align-items:flex-end;gap:12px}
+.phead .ta{flex:1;min-width:0}
+.phead .eyebrow{
+  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);
+  margin-bottom:5px;display:flex;align-items:center;gap:7px;
+}
+.phead .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ff4fa355,transparent)}
+.phead h1{margin:0;font-size:20px;font-weight:680;letter-spacing:-.01em}
+.phead p{margin:5px 0 0;color:var(--muted);font-size:12px;max-width:64ch}
+.badge{
+  flex:none;padding:3px 9px;border:1px solid var(--line);border-radius:999px;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#0a0c12;
+}
+
+/* Cards flow down each column, so a short card never leaves a hole under it. */
+.grid{columns:2;column-gap:12px}
+.grid > *{display:block;break-inside:avoid;margin:0 0 12px}
+.grid > *:last-child{margin-bottom:0}
+.grid.one{columns:1}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#10131c,#0c0e15);
+  padding:3px 0 5px;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;width:34px;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+}
+.card > h2{
+  margin:0;padding:13px 15px 8px;font-size:11px;font-weight:650;
+  letter-spacing:.13em;text-transform:uppercase;color:#aeb6c9;
+}
+.card > h2 small{float:right;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--faint);font-size:10.5px}
+.card > .rows{padding:0 15px 9px}
+.card > p{margin:0;padding:4px 15px 12px;color:var(--muted);font-size:11.5px;line-height:1.55}
+.card.accent{border-color:#2f3a55}
+.card.warn{border-color:#4a3a22;background:linear-gradient(180deg,#1a1712,#12100e)}
+.card.warn > h2{color:#c79a5a}
+
+/* ---------- rows ---------- */
+.row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:34px;cursor:pointer;border-top:1px solid var(--hair);
+}
+.rows > .row:first-child{border-top:0}
+.row > span{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:12.5px}
+.row small{color:var(--faint);font-size:10.5px;line-height:1.35}
+.row:hover > span{color:#fff}
+.rows > .none{margin:0;padding:12px 2px;color:var(--faint);font-size:11.5px}
+
+.row input[type=checkbox]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+i.sw{
+  position:relative;flex:none;width:38px;height:21px;border-radius:999px;
+  background:#1d2434;border:1px solid #2a3246;transition:background .16s,border-color .16s;
+}
+i.sw::after{
+  content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
+  background:#8892a8;transition:transform .16s,background .16s;
+}
+input[type=checkbox]:checked + i.sw{
+  background:linear-gradient(90deg,var(--pink),var(--blue));border-color:transparent;
+}
+input[type=checkbox]:checked + i.sw::after{transform:translateX(17px);background:#0a0c12}
+input[type=checkbox]:focus-visible + i.sw{outline:2px solid #3fa9ff66;outline-offset:2px}
+
+.srow{display:block;padding:8px 0 10px;border-top:1px solid var(--hair);cursor:default}
+.rows > .srow:first-child{border-top:0}
+.srow .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.srow .top > span{color:var(--text);font-size:12.5px}
+.srow output{
+  flex:none;min-width:68px;text-align:right;padding:2px 8px;border:1px solid var(--line);
+  border-radius:6px;background:#0a0c12;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--blue-2);
+}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:3px;
+  background:linear-gradient(90deg,var(--pink) 0,var(--blue) var(--pct,0%),#232a3c var(--pct,0%),#232a3c 100%);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;
+  background:#fff;border:0;box-shadow:0 1px 5px #000a;transition:transform .1s;
+}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #3fa9ff55}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:3px 15px 13px}
+.chip{
+  position:relative;display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 11px;
+  border:1px solid var(--line);border-radius:999px;background:#0a0c12;color:var(--muted);
+  font-size:11.5px;cursor:pointer;transition:all .12s;
+}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#333c4d;transition:background .12s}
+.chip:hover{border-color:#35405a;color:var(--text)}
+.chip:has(input:checked){border-color:#3a4664;background:#141a27;color:var(--text)}
+.chip:has(input:checked)::before{background:linear-gradient(135deg,var(--pink),var(--blue))}
+.chip:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+
+.rowbtn{
+  flex:none;height:26px;min-width:70px;padding:0 11px;border:1px solid var(--line);border-radius:7px;
+  background:#0a0c12;color:var(--muted);font-size:11.5px;cursor:pointer;
+  transition:border-color .12s,color .12s,background .12s;
+}
+.rowbtn.add{border-color:#2b3f5e;color:var(--blue-2)}
+.rowbtn.add:hover{border-color:var(--pink);color:var(--pink-2);background:var(--panel-2)}
+.rowbtn.remove{border-color:#3c2530;color:#e79aae}
+.rowbtn.remove:hover{border-color:var(--bad);color:#ffd0d8;background:#1a1014}
+.rowbtn:disabled{opacity:.5;cursor:default}
+.rowbtn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+
+.act{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;border-top:1px solid var(--hair)}
+.rows > .act:first-child{border-top:0}
+.act > span{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.act small{color:var(--faint);font-size:10.5px}
+.inline{display:flex;align-items:center;gap:8px;flex:none}
+kbd{
+  display:inline-block;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:4px;background:#0a0c12;color:var(--muted);
+  font:10.5px/1.5 ui-monospace,'Cascadia Mono',monospace;
+}
+.status{display:flex;align-items:baseline;gap:8px;padding:10px 0 2px;border-top:1px solid var(--hair);color:var(--muted);font-size:11.5px}
+.status output{color:var(--text)}
+.status output[data-bad="1"]{color:var(--warn)}
+
+.bind{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;border-top:1px solid var(--hair)}
+.bind span{font-size:12.5px}
+.bind button{
+  min-width:108px;height:29px;padding:0 12px;border:1px solid var(--line);border-radius:7px;
+  background:#0a0c12;color:var(--text);cursor:pointer;font-size:11.5px;
+}
+.bind button:hover{border-color:var(--pink);color:var(--pink-2)}
+.bind button.arm{border-color:var(--pink);color:#08090d;background:linear-gradient(135deg,var(--pink),var(--blue))}
+
+select{
+  height:29px;padding:0 9px;border:1px solid var(--line);border-radius:7px;
+  background:#0a0c12;color:var(--text);cursor:pointer;font-size:12px;max-width:190px;
+}
+select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+
+.swatch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-top:1px solid var(--hair)}
+.rows > .swatch:first-child{border-top:0}
+.swatch .meta{display:flex;flex-direction:column;gap:1px;font-size:12.5px}
+.swatch .hex{font:10.5px ui-monospace,'Cascadia Mono',monospace;color:var(--faint)}
+input[type=color]{width:40px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:#0a0c12;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:4px}
+
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:3px 15px 13px}
+.legend span{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px #ffffff0a}
+
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center;border-top:1px solid var(--hair);font-size:12px}
+.rows > .kv:first-child{border-top:0}
+.kv span:first-child{color:var(--muted)}
+.kv b{font-weight:600}
+.bonewrap{padding:9px 0;border-top:1px solid var(--hair)}
+.rows > .bonewrap:first-child{border-top:0}
+.bcap{display:block;font-size:12px;margin-bottom:7px}
+.bcap small{color:var(--faint);font-size:10.5px;margin-left:6px}
+.bones{display:flex;flex-wrap:wrap;gap:6px}
+.bones button{border:1px solid var(--line);background:var(--panel-2);color:var(--muted);border-radius:7px;padding:5px 10px;font-size:11px;line-height:1.2;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.bones button:hover{border-color:var(--pink-2);color:var(--text)}
+.bones button.on{background:var(--pink);border-color:var(--pink);color:#0a0b10;font-weight:650}
+.bones.locked{opacity:.5}
+.bones.locked button{cursor:not-allowed}
+.bones.locked button:hover{border-color:var(--line);color:var(--muted)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:flex;flex-direction:column}
+.steps li{counter-increment:step;position:relative;padding:9px 0 9px 32px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--muted);line-height:1.55}
+.steps li:first-child{border-top:0;padding-top:2px}
+.steps li:first-child::before{top:1px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--text);font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--text);font-weight:600}
+.log{display:flex;flex-direction:column;gap:12px;padding:2px 15px 14px}
+.log > div{border-top:1px solid var(--hair);padding-top:10px}
+.log > div:first-child{border-top:0;padding-top:0}
+.log .v{display:flex;align-items:baseline;gap:8px}
+.log .v b{font-size:12.5px;font-weight:650;letter-spacing:.2px}
+.log .v span{color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.7px}
+.log .v b.cur{color:var(--pink-2)}
+.log ul{margin:5px 0 0;padding-left:15px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.log li{margin:2px 0}
+.log li b{color:var(--text);font-weight:600}
+
+.credit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair)}
+.rows > .credit:first-child{border-top:0}
+.credit .who{flex:1;min-width:0}
+.credit .who b{display:block;font-size:13px;font-weight:650}
+.credit .who span{display:block;color:var(--faint);font-size:11px;margin-top:1px}
+.credit .tag{
+  flex:none;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-2);
+  border:1px solid #2b3f5e;border-radius:6px;padding:3px 7px;background:#0d1622;
+}
+.link{
+  flex:none;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:7px;
+  background:#0a0c12;color:var(--muted);font-size:11.5px;cursor:pointer;
+}
+.link:hover{border-color:var(--blue);color:var(--blue-2)}
+
+.note{
+  border-left:2px solid #2f3a55;padding:6px 0 6px 12px;margin:8px 0 2px;
+  color:var(--muted);font-size:11.5px;line-height:1.6;
+}
+.note b{color:var(--text)}
+
+/* ---------- footer ---------- */
+footer{
+  position:relative;z-index:2;display:flex;align-items:center;gap:10px;flex:none;height:30px;
+  padding:0 16px;border-top:1px solid var(--line);background:#080a10;
+  color:var(--faint);font-size:10.5px;
+}
+footer .dot{width:6px;height:6px;border-radius:50%;background:#2a3246;flex:none}
+footer .dot[data-live="1"]{background:var(--ok)}
+footer .keys{margin-left:auto;display:flex;gap:12px;align-items:center;white-space:nowrap}
+footer .keys b{font-weight:500;color:var(--muted)}
+#preview{display:none;padding:1px 7px;border:1px solid #4a3a22;border-radius:999px;color:var(--warn);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+body[data-preview="1"] #preview{display:inline-block}
+
+#toast{
+  position:absolute;right:18px;bottom:42px;transform:translateY(8px);max-width:70%;
+  padding:8px 14px;border:1px solid #2c3550;border-radius:9px;background:#141926;
+  color:var(--text);font-size:12px;box-shadow:0 12px 34px #000a;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;
+}
+#toast.up{opacity:1;transform:translateY(0)}
+
+@media (max-width:820px){
+  .body{flex-direction:column}
+  nav{
+    width:auto;flex-direction:row;gap:4px;overflow-x:auto;padding:7px 8px;
+    border-right:0;border-bottom:1px solid var(--line);
+  }
+  nav button{height:46px;flex:none;flex-direction:row;gap:7px;padding:0 12px;font-size:11.5px}
+  nav button[aria-selected="true"]::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:2px}
+  nav .rail-sep{display:none}
+  nav::-webkit-scrollbar{height:0}
+}
+@media (max-width:700px){
+  .grid{columns:1}
+  main{padding:15px}
+  .brand span{display:none}
+  footer .keys span:nth-child(n+3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header id="head">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div><b>#GetSmackd</b><span>Rob Run · External</span></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill" id="pill" data-live="0" role="status"><i aria-hidden="true"></i><em>No game</em></span>
+    <div class="hact">
+      <button class="btn" id="save" type="button">Save</button>
+      <button class="btn" id="load" type="button">Load</button>
+      <button class="btn icon" id="close" type="button" aria-label="Close menu" title="Close (Esc)">&times;</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav id="rail" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" data-tab="combat" aria-selected="true" aria-controls="combat" tabindex="0">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="5.4"/><path d="M10 1.8v3M10 15.2v3M1.8 10h3M15.2 10h3" stroke-linecap="round"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+        Combat
+      </button>
+      <button type="button" role="tab" data-tab="recoil" aria-selected="false" aria-controls="recoil" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="6.2" r="2.2"/><path d="M10 2.4v10.4" stroke-linecap="round" opacity=".55"/><path d="M6.2 13.6 10 17.4l3.8-3.8" stroke-linejoin="round"/></svg>
+        Recoil
+      </button>
+      <button type="button" role="tab" data-tab="visuals" aria-selected="false" aria-controls="visuals" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.8 10s3-5.2 8.2-5.2S18.2 10 18.2 10s-3 5.2-8.2 5.2S1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/></svg>
+        Visuals
+      </button>
+      <button type="button" role="tab" data-tab="world" aria-selected="false" aria-controls="world" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.2 17 6v8l-7 3.8L3 14V6l7-3.8Z"/><path d="M3 6l7 3.8L17 6M10 9.8v8" opacity=".6"/></svg>
+        World
+      </button>
+      <button type="button" role="tab" data-tab="friends" aria-selected="false" aria-controls="friends" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7.4" cy="7.6" r="2.6"/><path d="M2.6 16c.5-2.7 2.4-4.2 4.8-4.2s4.3 1.5 4.8 4.2" stroke-linecap="round"/><path d="M13.4 5.6a2.4 2.4 0 0 1 0 4.6M15 11.9c1.5.4 2.5 1.7 2.8 3.6" stroke-linecap="round" opacity=".65"/></svg>
+        Friends
+      </button>
+      <div class="rail-sep"></div>
+      <button type="button" role="tab" data-tab="camera" aria-selected="false" aria-controls="camera" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.2" y="6" width="11" height="8.4" rx="2"/><path d="M13.2 9.4 17.8 7v6.4l-4.6-2.4Z" stroke-linejoin="round"/></svg>
+        Camera
+      </button>
+      <button type="button" role="tab" data-tab="config" aria-selected="false" aria-controls="config" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3.4h8.4L16 7v9.6H4V3.4Z" stroke-linejoin="round"/><path d="M7 8h6M7 11.4h6M7 14.8h3.6" stroke-linecap="round" opacity=".7"/></svg>
+        Config
+      </button>
+      <button type="button" role="tab" data-tab="model" aria-selected="false" aria-controls="model" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2.4 17 6.2v7.6L10 17.6 3 13.8V6.2l7-3.8Z" stroke-linejoin="round"/><path d="M10 8.6v9M3.3 6.4 10 10l6.7-3.6" opacity=".6"/></svg>
+        Model
+      </button>
+      <button type="button" role="tab" data-tab="about" aria-selected="false" aria-controls="about" tabindex="-1">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.4"/><path d="M10 9v5.2" stroke-linecap="round"/><circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none"/></svg>
+        About
+      </button>
+    </nav>
+
+    <main id="pages">
+
+      <!-- COMBAT -->
+      <section id="combat" role="tabpanel" aria-label="Combat">
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Assistance</div>
+            <h1>Combat</h1>
+            <p>Moves the mouse toward the best joint inside the FOV circle, leading moving targets. It reuses the ESP camera, so it adds no extra target reads.</p>
+          </div>
+          <span class="badge">Aim</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>Activation <small>when the mouse may move</small></h2>
+            <div class="rows">
+              <label class="row"><span>Aim assist<small>Master switch for the assist and auto fire</small></span><input type="checkbox" data-key="aa_on"><i class="sw"></i></label>
+              <div class="bind">
+                <span>Bind key</span>
+                <button id="bind" type="button" data-bind="aa_key">Alt</button>
+              </div>
+              <div class="row" style="cursor:default">
+                <span>Bind behaviour<small>Hold works while it is down; toggle flips on each press</small></span>
+                <select data-key="aa_mode">
+                  <option value="0">Hold</option>
+                  <option value="1">Toggle</option>
+                </select>
+              </div>
+              <label class="srow"><span class="top"><span>Reaction delay</span><output></output></span><input type="range" min="0" max="400" step="10" value="60" data-key="aa_reaction" data-unit=" ms"></label>
+            </div>
+            <p>Reaction delay is the pause between the bind going down and the first mouse move, so a hard flick does not fight the assist. Everything on this page runs under the switch at the top; the Recoil page has its own.</p>
+          </article>
+
+          <article class="card">
+            <h2>Target selection <small>which player is picked</small></h2>
+            <div class="rows">
+              <label class="srow"><span class="top"><span>FOV radius</span><output></output></span><input type="range" min="30" max="600" step="5" value="150" data-key="aa_fov_px" data-unit=" px"></label>
+              <label class="row"><span>Draw FOV circle<small>Uses the aim circle colour from Visuals</small></span><input type="checkbox" data-key="aa_show_fov" checked><i class="sw"></i></label>
+              <label class="srow"><span class="top"><span>Aim range</span><output></output></span><input type="range" min="0" max="1000" step="10" value="0" data-key="aa_dist" data-unit=" m"></label>
+              <div class="row" style="cursor:default">
+                <span>Priority<small>How screen distance and range are weighed</small></span>
+                <select data-key="aa_priority">
+                  <option value="0">Crosshair first</option>
+                  <option value="1">Range first</option>
+                  <option value="2">Balanced</option>
+                </select>
+              </div>
+              <label class="row"><span>Visible only<small>Skips targets behind collision geometry</small></span><input type="checkbox" data-key="aa_los_on"><i class="sw"></i></label>
+              <label class="row"><span>Ignore downed players<small>Leaves anyone already on the floor alone</small></span><input type="checkbox" data-key="aa_ignore_downed" checked><i class="sw"></i></label>
+              <div class="status"><span>Collision data</span><output id="los">Off</output></div>
+            </div>
+            <p>Only a player inside the FOV circle and inside the aim range can be picked; a range of zero means unlimited. <b>Priority</b> replaces the old nearest-player switch: crosshair first ranks on screen distance, range first ranks on metres alone, balanced weighs both, so the player beside you can win over a distant one at the centre.</p>
+          </article>
+
+          <article class="card">
+            <h2>Prediction <small>where the shot has to land</small></h2>
+            <div class="rows">
+              <label class="row"><span>Lead moving targets<small>Aims at where the target will be, not where it is</small></span><input type="checkbox" data-key="aa_pred_on" checked><i class="sw"></i></label>
+              <div class="row" style="cursor:default">
+                <span>Lead source<small>Player travel is steadier, joint travel follows the animation</small></span>
+                <select data-key="aa_pred_mode">
+                  <option value="0">Player travel</option>
+                  <option value="1">Joint travel</option>
+                </select>
+              </div>
+              <label class="srow"><span class="top"><span>Lead strength</span><output></output></span><input type="range" min="0" max="200" step="5" value="100" data-key="aa_pred" data-unit="%"></label>
+              <label class="srow"><span class="top"><span>Round speed</span><output></output></span><input type="range" min="0" max="1500" step="25" value="750" data-key="aa_pred_speed" data-unit=" m/s"></label>
+              <label class="srow"><span class="top"><span>Ping compensation</span><output></output></span><input type="range" min="0" max="200" step="10" value="0" data-key="aa_pred_ping" data-unit=" ms"></label>
+              <label class="srow"><span class="top"><span>Drop compensation</span><output></output></span><input type="range" min="0" max="100" step="5" value="0" data-key="aa_pred_drop" data-unit="%"></label>
+              <label class="srow"><span class="top"><span>Max lead</span><output></output></span><input type="range" min="0" max="30" step="1" value="8" data-key="aa_pred_cap" data-unit=" m"></label>
+            </div>
+            <p>The lead is the target's velocity times the time the round needs to get there: <b>range ÷ round speed</b>, plus half the ping. Lead strength scales the whole result, so 100% is the computed lead and 200% doubles it. Drop compensation lifts the aim point by the fall the round takes over that same time. Max lead caps the result, so a teleport or a bad read cannot throw the crosshair off the screen.</p>
+            <div class="note"><b>Two jobs, two controls.</b> The old strength slider set the velocity lead and the flight time at once. <b>Lead strength</b> now only scales the travel, <b>Round speed</b> only sets the flight time.</div>
+          </article>
+
+          <article class="card">
+            <h2>Aim behaviour <small>how the crosshair is driven</small></h2>
+            <div class="rows">
+              <div class="row" style="cursor:default">
+                <span>Target joint<small>The list below, or any body joint</small></span>
+                <select data-key="aa_joint">
+                  <option value="0">Selected joints</option>
+                  <option value="1">Closest of all joints</option>
+                </select>
+              </div>
+              <div class="bonewrap">
+                <span class="bcap">Joints<small id="bone-hint">click to enable, click again to disable</small></span>
+                <div class="bones" id="bones">
+                  <button type="button" data-bone="0" class="on">Head</button>
+                  <button type="button" data-bone="1">Neck</button>
+                  <button type="button" data-bone="2">Chest</button>
+                  <button type="button" data-bone="3">Pelvis</button>
+                  <button type="button" data-bone="5">Arms</button>
+                  <button type="button" data-bone="6">Legs</button>
+                  <button type="button" data-bone="7">Face</button>
+                  <button type="button" data-bone="8">Hands</button>
+                  <button type="button" data-bone="9">Feet</button>
+                </div>
+              </div>
+              <label class="srow"><span class="top"><span>Aim speed</span><output></output></span><input type="range" min="1" max="100" step="1" value="50" data-key="aa_speed" data-unit="%"></label>
+              <label class="srow"><span class="top"><span>Reacquire delay</span><output></output></span><input type="range" min="0" max="500" step="10" value="120" data-key="aa_sticky" data-unit=" ms"></label>
+              <label class="srow"><span class="top"><span>Turn limit</span><output></output></span><input type="range" min="0" max="1080" step="20" value="0" data-key="aa_max_turn" data-unit=" °/s"></label>
+            </div>
+            <p><b>Selected joints</b> takes the joint nearest the crosshair from the list below. <b>Closest of all joints</b> ignores the list and uses every body joint; the list is greyed out while it is on. One joint is held for the whole press, so the crosshair does not slide between limbs.</p>
+            <p><b>Aim speed</b> is the only rate control left: the old smoothing and sensitivity sliders were two dials on the same thing and fought each other. 100% follows in the frame it measured, 1% creeps. <b>Reacquire delay</b> keeps the current target briefly after it leaves the circle, so a strafing player is not dropped and picked again. <b>Turn limit</b> caps how far the aim may move in one tick; 0 is uncapped.</p>
+          </article>
+
+          <article class="card">
+            <h2>Auto fire <small>presses for you</small></h2>
+            <div class="rows">
+              <label class="row"><span>Auto fire<small>Fires while the crosshair sits on a picked target</small></span><input type="checkbox" data-key="fire_on"><i class="sw"></i></label>
+              <label class="srow"><span class="top"><span>Fire delay</span><output></output></span><input type="range" min="0" max="250" step="10" value="40" data-key="fire_delay" data-unit=" ms"></label>
+              <label class="row"><span>Only when visible<small>Uses the same collision data as Visible only</small></span><input type="checkbox" data-key="fire_los" checked><i class="sw"></i></label>
+              <label class="row"><span>Only while the bind is held<small>Off fires whenever the assist has a target</small></span><input type="checkbox" data-key="fire_only_aim"><i class="sw"></i></label>
+            </div>
+            <p>Auto fire uses the target the assist already picked, so it inherits the FOV, the range, the priority, the filters and the friends list. Fire delay waits after the crosshair lands before the first press, and the press is released the moment the target leaves the joint, so the gun is not left firing into a corner.</p>
+          </article>
+
+          <article class="card">
+            <h2>Who can be picked <small>role filter</small></h2>
+            <div class="rows">
+              <label class="row"><span>Clan members</span><input type="checkbox" data-key="aa_target_clan"><i class="sw"></i></label>
+              <label class="row"><span>Police coworkers</span><input type="checkbox" data-key="aa_target_police"><i class="sw"></i></label>
+              <label class="row"><span>Citizen<small>Off skips players the ESP badges as citizens</small></span><input type="checkbox" data-key="aa_citizen" checked><i class="sw"></i></label>
+            </div>
+            <p>A switch that is off never gets picked, even while the assist is locked. Anyone on the Friends tab is refused whatever these say, and downed players follow the switch on the selection card.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- RECOIL -->
+      <section id="recoil" role="tabpanel" aria-label="Recoil" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Weapon control</div>
+            <h1>Recoil</h1>
+            <p>Its own loop, not part of the aim assist. It reads the kick the game puts on the aim angle each tick and writes a counter-move back on the next tick, so it keeps working with the assist off and is never slowed down by the aim sliders.</p>
+          </div>
+          <span class="badge">Independent</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>Compensation <small>per axis</small></h2>
+            <div class="rows">
+              <label class="row"><span>Recoil control<small>Master switch for this page</small></span><input type="checkbox" data-key="recoil_on"><i class="sw"></i></label>
+              <div class="row" style="cursor:default">
+                <span>System<small>Pattern cancels the spray, restore puts the view back after the burst</small></span>
+                <select data-key="recoil_mode">
+                  <option value="0">Pattern cancel</option>
+                  <option value="1">Angle restore</option>
+                  <option value="2">Both</option>
+                </select>
+              </div>
+              <label class="srow"><span class="top"><span>Vertical pull</span><output></output></span><input type="range" min="0" max="100" step="5" value="70" data-key="recoil_vertical" data-unit="%"></label>
+              <label class="srow"><span class="top"><span>Horizontal pull</span><output></output></span><input type="range" min="0" max="100" step="5" value="40" data-key="recoil_horizontal" data-unit="%"></label>
+            </div>
+            <p>The axes are separate: the climb is cancelled at its own rate and the sideways walk of the pattern at another, so a gun that climbs faster than it drifts can be tuned without touching the other axis. 100% cancels the whole kick on that axis, 0% leaves it alone.</p>
+          </article>
+
+          <article class="card">
+            <h2>Timing</h2>
+            <div class="rows">
+              <div class="row" style="cursor:default">
+                <span>Activation<small>While firing follows the fire button, always runs the loop</small></span>
+                <select data-key="recoil_trigger">
+                  <option value="0">While firing</option>
+                  <option value="1">Always</option>
+                </select>
+              </div>
+              <label class="srow"><span class="top"><span>Response</span><output></output></span><input type="range" min="0" max="120" step="5" value="15" data-key="recoil_response" data-unit=" ms"></label>
+              <label class="srow"><span class="top"><span>First-shot grace</span><output></output></span><input type="range" min="0" max="300" step="10" value="60" data-key="recoil_grace" data-unit=" ms"></label>
+              <label class="srow"><span class="top"><span>Restore delay</span><output></output></span><input type="range" min="0" max="600" step="20" value="120" data-key="recoil_restore" data-unit=" ms"></label>
+            </div>
+            <p>Response is the wait after a tick is measured, so the counter-move lands after the game has applied the kick instead of fighting it in the same tick. First-shot grace leaves the first kick of a burst alone. Restore delay is the pause before the view is pulled back to where the burst started.</p>
+          </article>
+
+          <article class="card">
+            <h2>Spray pattern <small>learned per weapon</small></h2>
+            <div class="rows">
+              <label class="row"><span>Learn the pattern<small>Keeps each weapon's own kick curve between sessions</small></span><input type="checkbox" data-key="recoil_learn" checked><i class="sw"></i></label>
+              <label class="srow"><span class="top"><span>Start after</span><output></output></span><input type="range" min="1" max="12" step="1" value="2" data-key="recoil_after" data-unit=" shots"></label>
+              <div class="act">
+                <span>Learned patterns<small id="rc-note">Kept per weapon, not per profile</small></span>
+                <div class="inline"><button class="btn" id="rc-reset" type="button">Reset</button></div>
+              </div>
+            </div>
+            <p>With learning on, the loop records what each shot actually moved before it corrects, so the same weapon starts on its known curve instead of relearning it every burst. Start after skips the first shots of a burst, where the kick is smallest and the read is noisiest. Reset throws the curves away.</p>
+          </article>
+
+          <article class="card">
+            <h2>Scope</h2>
+            <div class="rows">
+              <label class="row"><span>Only while the assist is engaged<small>Off keeps the loop running for normal play</small></span><input type="checkbox" data-key="recoil_with_aim"><i class="sw"></i></label>
+              <label class="row"><span>Return to the burst origin<small>Needs Angle restore or Both</small></span><input type="checkbox" data-key="recoil_return" checked><i class="sw"></i></label>
+              <div class="kv"><span>Mouse writer</span><b>Own call</b></div>
+              <div class="kv"><span>Shares smoothing with aim</span><b>No</b></div>
+            </div>
+            <p>The loop writes aim-angle deltas on a separate call, not mouse pixels through the assist path. If both are active the assist owns the horizontal axis and the loop keeps the vertical one, so the two cannot pull the crosshair apart.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FRIENDS -->
+      <section id="friends" role="tabpanel" aria-label="Friends" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Target filter</div>
+            <h1>Friends</h1>
+            <p>Everyone the ESP can see right now. Press <b>Add</b> and the aim assist never locks onto that name again; press <b>Remove</b> in the saved list to let it be a normal target. Names are saved to friends.txt, so the choice applies every time you play.</p>
+          </div>
+          <span class="badge">Aim</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>In game <small id="fr-count">0 visible</small></h2>
+            <div class="rows" id="fr-live"><p class="none">No players visible</p></div>
+            <p>Sorted by name. The list refreshes twice a second while the game is attached, and a name already on the list shows <b>Added</b>.</p>
+          </article>
+          <article class="card">
+            <h2>Saved friends <small>friends.txt</small></h2>
+            <div class="rows" id="fr-saved"><p class="none">No saved friends</p></div>
+            <p>Kept between sessions. Remove takes the name off the list straight away, so the aim assist may target that player again.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- VISUALS -->
+      <section id="visuals" role="tabpanel" aria-label="Visuals" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Overlay</div>
+            <h1>Visuals</h1>
+            <p>What is drawn around other characters, the text attached to each marker, and how friendlies are separated.</p>
+          </div>
+          <span class="badge">ESP</span>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h2>Visibility</h2>
+            <div class="rows">
+              <label class="row"><span>Enable overlay<small>Master switch for every ESP layer</small></span><input type="checkbox" data-key="enabled" checked><i class="sw"></i></label>
+              <label class="row"><span>Show own character</span><input type="checkbox" data-key="show_self"><i class="sw"></i></label>
+              <label class="row"><span>Clan members<small>Drawn in the clan colour</small></span><input type="checkbox" data-key="show_clan" checked><i class="sw"></i></label>
+              <label class="row"><span>Police coworkers</span><input type="checkbox" data-key="show_police" checked><i class="sw"></i></label>
+            </div>
+            <p>Civilian grey, citizen green, cop blue, robber red.</p>
+          </article>
+
+          <article class="card">
+            <h2>Rendering</h2>
+            <div class="rows">
+              <label class="row"><span>Boxes</span><input type="checkbox" data-key="show_box" checked><i class="sw"></i></label>
+              <label class="row"><span>Skeleton</span><input type="checkbox" data-key="show_skeleton" checked><i class="sw"></i></label>
+              <label class="row"><span>Head marker</span><input type="checkbox" data-key="show_head" checked><i class="sw"></i></label>
+              <label class="row"><span>Player chams<small>Highlights the body through geometry</small></span><input type="checkbox" data-key="cham_on"><i class="sw"></i></label>
+            </div>
+            <div class="rows" style="padding-top:2px">
+              <label class="srow"><span class="top"><span>ESP range</span><output></output></span><input type="range" min="0" max="2000" step="10" value="300" data-key="max_distance" data-scale="100" data-unit=" m"></label>
+              <label class="srow"><span class="top"><span>Skeleton range</span><output></output></span><input type="range" min="0" max="2000" step="10" value="150" data-key="skel_distance" data-scale="100" data-unit=" m"></label>
+              <label class="srow"><span class="top"><span>Line width</span><output></output></span><input type="range" min="1" max="4" step="1" value="1" data-key="line_w" data-unit=" px"></label>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Marker text <small>lines stack top to bottom</small></h2>
+            <div class="rows">
+              <label class="row"><span>Names<small>Not replicated for remote players in this build</small></span><input type="checkbox" data-key="show_name" checked><i class="sw"></i></label>
+              <label class="row"><span>Held weapon</span><input type="checkbox" data-key="show_weapon" checked><i class="sw"></i></label>
+              <label class="row"><span>Distance</span><input type="checkbox" data-key="show_distance" checked><i class="sw"></i></label>
+              <label class="row"><span>Armor<small>Shows an A badge when armoured</small></span><input type="checkbox" data-key="show_armor" checked><i class="sw"></i></label>
+              <label class="row"><span>Crouching</span><input type="checkbox" data-key="show_crouch"><i class="sw"></i></label>
+              <label class="row"><span>Health<small>Local player only; remote health is not replicated</small></span><input type="checkbox" data-key="show_health"><i class="sw"></i></label>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Vehicles</h2>
+            <div class="rows">
+              <label class="row"><span>Vehicle chams</span><input type="checkbox" data-key="vehicle_chams"><i class="sw"></i></label>
+              <label class="row"><span>Vehicle markers</span><input type="checkbox" data-key="show_vehicle_markers"><i class="sw"></i></label>
+              <label class="row"><span>Vehicle occupants<small>Only when seat data is readable</small></span><input type="checkbox" data-key="show_vehicle_occupants"><i class="sw"></i></label>
+            </div>
+            <p>Seated characters use the vehicle transform; skeletons are suppressed in a car.</p>
+          </article>
+
+          <article class="card">
+            <h2>Marker colours</h2>
+            <div class="rows">
+              <div class="swatch"><span class="meta"><span>Default marker</span><span class="hex">#56A8FF</span></span><input type="color" value="#56a8ff" data-color="0"></div>
+              <div class="swatch"><span class="meta"><span>Downed</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="5"></div>
+              <div class="swatch"><span class="meta"><span>Name</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="6"></div>
+              <div class="swatch"><span class="meta"><span>Aim circle</span><span class="hex">#C5A7FF</span></span><input type="color" value="#c5a7ff" data-color="14"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Label colours</h2>
+            <div class="rows">
+              <div class="swatch"><span class="meta"><span>Weapon</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="7"></div>
+              <div class="swatch"><span class="meta"><span>Distance</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="8"></div>
+              <div class="swatch"><span class="meta"><span>Armor</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="9"></div>
+            </div>
+            <p>Role colours follow the character's role and are not editable here.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- WORLD -->
+      <section id="world" role="tabpanel" aria-label="World" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Environment</div>
+            <h1>World</h1>
+            <p>Loot, containers and radar. Rarity filters apply to loose items and loot nodes alike.</p>
+          </div>
+          <span class="badge">Items</span>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h2>Sources</h2>
+            <div class="rows">
+              <label class="row"><span>Loose items</span><input type="checkbox" data-key="show_loot"><i class="sw"></i></label>
+              <label class="row"><span>Loot nodes</span><input type="checkbox" data-key="show_loot_nodes"><i class="sw"></i></label>
+              <label class="row"><span>Containers</span><input type="checkbox" data-key="show_containers"><i class="sw"></i></label>
+              <label class="row"><span>Doors</span><input type="checkbox" data-key="show_doors"><i class="sw"></i></label>
+              <label class="row"><span>Dropped loot</span><input type="checkbox" data-key="show_dropped_loot"><i class="sw"></i></label>
+              <label class="row"><span>Vehicle loot</span><input type="checkbox" data-key="show_vehicle_loot"><i class="sw"></i></label>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Rarity filter</h2>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" data-key="loot_tier_none" checked>No rarity</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_common" checked>Common</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_uncommon" checked>Uncommon</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_rare" checked>Rare</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_epic" checked>Epic</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_legendary" checked>Legendary</label>
+              <label class="chip"><input type="checkbox" data-key="loot_tier_exotic" checked>Exotic</label>
+            </div>
+            <p>Unchecking a tier hides it everywhere it is drawn, including dropped and vehicle loot.</p>
+          </article>
+
+          <article class="card">
+            <h2>Instant reveal</h2>
+            <div class="rows">
+              <label class="row"><span>Instant reveal<small>Skips the cell, shine and icon delays when a container opens</small></span><input type="checkbox" data-key="instant_reveal"><i class="sw"></i></label>
+            </div>
+            <p>Only the reveal durations are written, and only after each value is checked against its expected range.</p>
+          </article>
+
+          <article class="card">
+            <h2>Radar</h2>
+            <div class="rows">
+              <label class="row"><span>Show radar</span><input type="checkbox" data-key="radar_on" checked><i class="sw"></i></label>
+              <label class="row"><span>Include world markers<small>Loot, containers, doors and vehicles</small></span><input type="checkbox" data-key="radar_world"><i class="sw"></i></label>
+              <label class="srow"><span class="top"><span>Radar range</span><output></output></span><input type="range" min="25" max="500" step="5" value="150" data-key="radar_range" data-unit=" m"></label>
+            </div>
+            <p>The outer ring marks the selected range. The centre arrow is you; downed players are hollow dots.</p>
+          </article>
+
+          <article class="card">
+            <h2>Radar legend</h2>
+            <div class="legend">
+              <span><i style="--c:#da99ff"></i>Clan</span>
+              <span><i style="--c:#56fff6"></i>Police coworkers</span>
+              <span><i style="--c:#5aaaff"></i>Police</span>
+              <span><i style="--c:#ff5656"></i>Robbers</span>
+              <span><i style="--c:#ebebeb"></i>Loose items</span>
+              <span><i style="--c:#c99bff"></i>Loot nodes</span>
+              <span><i style="--c:#ffbe5c"></i>Containers</span>
+              <span><i style="--c:#c8c8c8"></i>Doors</span>
+              <span><i style="--c:#6fe891"></i>Dropped loot</span>
+              <span><i style="--c:#69b2ff"></i>Vehicle loot</span>
+              <span><i style="--c:#ffd66e"></i>Vehicles</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAMERA -->
+      <section id="camera" role="tabpanel" aria-label="Camera" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Detached view</div>
+            <h1>Camera</h1>
+            <p>Detaches the view from your character. The pose is published into the game's own camera push, so the render uses it without moving the player.</p>
+          </div>
+          <span class="badge">Freecam</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>Freecam</h2>
+            <div class="rows">
+              <label class="row"><span>Enable freecam<small>Bind with the button below</small></span><input type="checkbox" data-key="freecam_on"><i class="sw"></i></label>
+              <div class="bind">
+                <span>Bind key</span>
+                <button id="fc-bind" type="button" data-bind="freecam_key">V</button>
+              </div>
+              <div class="row" style="cursor:default">
+                <span>Activation</span>
+                <select data-key="freecam_bind">
+                  <option value="0">Hold</option>
+                  <option value="1">Toggle</option>
+                </select>
+              </div>
+              <label class="srow"><span class="top"><span>Speed</span><output></output></span><input type="range" min="1" max="100" step="1" value="12" data-key="freecam_speed" data-unit=" m/s"></label>
+              <label class="srow"><span class="top"><span>Look sensitivity</span><output></output></span><input type="range" min="10" max="400" step="10" value="100" data-key="freecam_sens" data-unit="%"></label>
+            </div>
+            <p>The player stays where they are: mouse deltas are read from the game's own look model and the model is put back each tick.</p>
+          </article>
+
+          <article class="card">
+            <h2>Controls</h2>
+            <div class="rows">
+              <div class="kv"><span>Move</span><b><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></b></div>
+              <div class="kv"><span>Up / down</span><b><kbd>Space</kbd> <kbd>Ctrl</kbd></b></div>
+              <div class="kv"><span>Boost</span><b><kbd>Shift</kbd></b></div>
+              <div class="kv"><span>Look</span><b>Mouse, or <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></b></div>
+              <div class="kv"><span>Release</span><b>Menu, focus loss, or the bind again</b></div>
+            </div>
+            <p>Freecam only engages while ROB RUN has focus. Opening this menu or tabbing out puts the camera straight back on the player.</p>
+            <div class="note"><b>Build check.</b> The camera hook is tied to one GameAssembly build. A different build is refused with a note in <b>status.log</b> instead of patching anything.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODEL -->
+      <section id="model" role="tabpanel" aria-label="Custom model" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Your character</div>
+            <h1>Custom model</h1>
+            <p>Draws your own FBX character over your player. Animations, physics, collisions and hitboxes stay with the game's character; only what you see changes.</p>
+          </div>
+          <span class="badge">Self only</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>Model <small id="md-count">no files</small></h2>
+            <div class="rows">
+              <div class="row" style="cursor:default">
+                <span>Model file<small>Every .fbx in the models folder</small></span>
+                <select id="md-sel"></select>
+              </div>
+              <div class="act">
+                <span>Start the viewer<small>Overlay over ROB RUN with the selected model</small></span>
+                <div class="inline"><button class="btn primary" id="md-run" type="button">Launch</button></div>
+              </div>
+              <div class="act">
+                <span>Model folder<small>Drop new FBX and texture files here</small></span>
+                <div class="inline">
+                  <button class="btn" id="md-open" type="button">Open</button>
+                  <button class="btn" id="md-scan" type="button">Refresh</button>
+                </div>
+              </div>
+            </div>
+            <p>The list is read from <b>loader files\models</b> when you open this page or press Refresh. The viewer needs <b>RobRunCustomModel.exe</b> beside RobRunPort.exe, and the choice is remembered in <b>models.txt</b>.</p>
+          </article>
+
+          <article class="card">
+            <h2>How to use <small>start to finish</small></h2>
+            <div class="rows">
+              <ol class="steps">
+                <li><b>Prepare the model.</b> One skinned mesh, rigged to a humanoid skeleton, about 1.8 m tall with the feet on the origin and the character facing +Z.</li>
+                <li><b>Export the skin.</b> Binary FBX 7.x with positions, normals, UVs, triangle indices and a skin deformer of up to four influences per vertex. An export with no skin shows a frozen pose.</li>
+                <li><b>Drop it in.</b> <b>loader files\models\yourmodel.fbx</b>, then press Refresh. Only .fbx files are listed.</li>
+                <li><b>Textures.</b> Put the image beside the model with the same name (<b>yourmodel.png</b>), or in <b>models\textures\</b>. PNG, JPG and BMP are decoded; an image the viewer cannot read renders plain white.</li>
+                <li><b>Pick and launch.</b> Choose the file here and press Launch. The viewer attaches to ROB RUN, waits for your character, then hides the original body and draws yours on top.</li>
+                <li><b>Adjust in the viewer.</b> <b>Insert</b> opens its panel. <b>F2</b> on/off, <b>F4</b> hide or restore your body, <b>F5</b>/<b>F6</b> scale, <b>F7</b>/<b>F8</b> rotate, <b>F9</b> reset, <b>F2</b> off again or <b>F10</b> to quit.</li>
+              </ol>
+            </div>
+            <p>Turning the model off restores your body immediately: the visibility counters are saved and written back on disable, on respawn and on exit, so the game never keeps an invisible character. The game must be windowed or borderless for the overlay.</p>
+          </article>
+
+          <article class="card">
+            <h2>What it accepts</h2>
+            <div class="rows">
+              <div class="kv"><span>Mesh</span><b>One skinned mesh</b></div>
+              <div class="kv"><span>Format</span><b>FBX 7.x binary</b></div>
+              <div class="kv"><span>Influences</span><b>4 per vertex</b></div>
+              <div class="kv"><span>Scale / facing</span><b>1.8 m · +Z</b></div>
+              <div class="kv"><span>Texture</span><b>PNG, JPG, BMP</b></div>
+            </div>
+            <p>It reads the game's own skeleton and rebuilds the pose each frame, so the model walks, aims and falls with your character instead of sliding in an idle loop. If the skeleton is not readable yet it falls back to a procedural pose and says so in the viewer status line.</p>
+            <div class="note"><b>Self only.</b> No other player is read or drawn, and the aim assist, ESP and freecam are untouched by this tool.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONFIG -->
+      <section id="config" role="tabpanel" aria-label="Config" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">State</div>
+            <h1>Config</h1>
+            <p>Settings live beside the overlay in <b>CoreRR.cfg</b>. Saving keeps the current state; loading restores the file.</p>
+          </div>
+          <span class="badge">CoreRR.cfg</span>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h2>Profile</h2>
+            <div class="rows">
+              <div class="act">
+                <span>Save settings<small>Writes every switch, slider and colour</small></span>
+                <div class="inline"><button class="btn primary" id="save2" type="button">Save now</button></div>
+              </div>
+              <div class="act">
+                <span>Load settings<small>Replaces the current state with the file</small></span>
+                <div class="inline"><button class="btn" id="load2" type="button">Load now</button></div>
+              </div>
+            </div>
+            <p>The file is read at start-up and written on exit, so a crash loses only the changes made in that session.</p>
+          </article>
+
+          <article class="card">
+            <h2>Hotkeys</h2>
+            <div class="rows">
+              <div class="kv"><span>Open / close menu</span><b><kbd>Ctrl</kbd> + <kbd>F1</kbd></b></div>
+              <div class="kv"><span>Toggle overlay</span><b><kbd>Ctrl</kbd> + <kbd>Insert</kbd></b></div>
+              <div class="kv"><span>Exit overlay</span><b><kbd>Ctrl</kbd> + <kbd>End</kbd></b></div>
+              <div class="kv"><span>Close menu</span><b><kbd>Esc</kbd></b></div>
+            </div>
+            <p>Hotkeys are registered system-wide, so they work while the game has focus.</p>
+          </article>
+
+          <article class="card">
+            <h2>Files</h2>
+            <div class="rows">
+              <div class="kv"><span>Settings</span><b>CoreRR.cfg</b></div>
+              <div class="kv"><span>Friends</span><b>friends.txt</b></div>
+              <div class="kv"><span>Overlay log</span><b>status.log</b></div>
+            </div>
+            <p>Settings and friends live in <b>%LOCALAPPDATA%\GetSmackd</b>, outside the loader folder, so unpacking a new version over the old one or beside it keeps them. A file left next to RobRunPort.exe by an older build is imported once. The log stays beside the overlay.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" role="tabpanel" aria-label="About" hidden>
+        <div class="phead">
+          <div class="ta">
+            <div class="eyebrow">Release</div>
+            <h1>About</h1>
+            <p>Version, credits and the original write-ups this build is based on.</p>
+          </div>
+          <span class="badge" id="ver-badge">v2.4.2</span>
+        </div>
+        <div class="grid">
+          <article class="card accent">
+            <h2>Build</h2>
+            <div class="rows">
+              <div class="kv"><span>Release</span><b>#GetSmackd 2.4.2</b></div>
+              <div class="kv"><span>Target</span><b>ROB RUN · Steam</b></div>
+              <div class="kv"><span>Menu schema</span><b id="ver-schema">26</b></div>
+              <div class="kv"><span>Overlay</span><b>RobRunPort.exe</b></div>
+            </div>
+            <p>Self-only model replacement lives on the <b>Model</b> page: pick an FBX from the models folder and launch the viewer.</p>
+          </article>
+
+          <article class="card">
+            <h2>Changelog <small>this build</small></h2>
+            <div class="log">
+              <div>
+                <div class="v"><b class="cur">2.4.2</b><span>menu cleanup</span></div>
+                <ul>
+                  <li><b>Recoil has its own page.</b> The single No recoil switch inside Combat is gone. The loop is separate from the aim assist: per-axis pull, its own response, first-shot grace, restore delay, per-weapon pattern learning and a scope switch. It writes aim-angle deltas on its own call, so the aim sliders cannot slow it down.</li>
+                  <li><b>Prediction is real controls now.</b> Lead source, lead strength, round speed, ping compensation, drop compensation and a max-lead cap, instead of one slider doing the velocity lead and the flight time at the same time.</li>
+                  <li><b>Duplicate aim controls removed.</b> Smoothing and Sensitivity both set the follow rate, so they are one <b>Aim speed</b> slider. Nearest player only is the <b>Priority</b> list. Multi-part aim and the joint list are one <b>Target joint</b> list. Target hold is <b>Reacquire delay</b> again.</li>
+                  <li><b>New on Combat:</b> Hold / Toggle bind, reaction delay, ignore-downed, turn limit, and an auto fire section that fires the target the assist already picked.</li>
+                  <li>The Test page is removed.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.4.1</b><span>previous</span></div>
+                <ul>
+                  <li><b>Settings survive updates.</b> <b>CoreRR.cfg</b> and <b>friends.txt</b> now live in <b>%LOCALAPPDATA%\GetSmackd</b>, outside the loader folder, so a new version unpacked over the old one — or into a fresh folder — starts with your setup instead of the defaults. A file from an older build beside RobRunPort.exe is imported once.</li>
+                  <li><b>Sensitivity goes to 100.</b> The slider used to stop at 10; it now runs 1 to 100 with 50 as the neutral middle, and an older file is scaled so the same feel is kept.</li>
+                  <li><b>Smoothing goes to 0.</b> At 0 there is no easing at all: the whole error is sent in the frame it was measured, so the crosshair snaps onto the joint instead of easing into it.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.4.0</b><span>prediction + model</span></div>
+                <ul>
+                  <li><b>Prediction retuned.</b> The lead now covers exactly the follow lag plus the snapshot age, and distance is only counted past 18 m, so the crosshair sits on a moving player instead of a body length in front of them. 100 % is the old default's job, 200 % is the whole lead again on top.</li>
+                  <li><b>Target choice is closeness-weighted.</b> How far a player is from the crosshair and how far away they are both count, so the person next to you wins over a distant one at the centre. <b>Nearest player only</b> replaces the old closest-player switch.</li>
+                  <li><b>Multi-part aim locks the joint list.</b> While it is on only one joint can be picked; clicking another says to turn the toggle off first, and the list unlocks when you do.</li>
+                  <li><b>Model page.</b> Step-by-step guide for a custom FBX character, a model selector with Launch / Open folder / Refresh, texture rules and the viewer hotkeys.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.3.3</b><span>freecam + recoil</span></div>
+                <ul>
+                  <li>New <b>No recoil</b> section in Combat: a switch and one Strength slider. While you hold fire it cancels the game's upward kick by writing a too-fast jump of the aim angle straight back.</li>
+                  <li>Prediction now adds the round's flight time from the target's distance, so a far target needs more lead, and a car or helicopter is led at its own speed instead of being treated as a bad read.</li>
+                  <li>Friends is buttons: <b>Add</b> on a visible player, <b>Remove</b> in the saved list. No switches left on that page.</li>
+                  <li>Every page uses a column layout, so a short card no longer leaves a gap under it.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.3.2</b><span>joints</span></div>
+                <ul>
+                  <li>Target joints are a multi-select: click a joint to add it, click again to remove it. The assist locks one of the selected joints and holds it for the rest of the press.</li>
+                  <li><b>Closest joint to crosshair</b> switch, on by default. Off takes the first selected joint in head-first order instead.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.3.1</b><span>prediction + citizen</span></div>
+                <ul>
+                  <li>Aim assist: <b>Citizen</b> switch, on by default. Turn it off and the assist never locks a player the ESP badges as a citizen; clan members and police coworkers keep their own switches.</li>
+                  <li>Prediction leads along the player's own movement instead of the joint animation, and aims further in front, so a running target is met ahead of the body.</li>
+                  <li>Prediction is a switch plus <b>one</b> Strength slider; the separate time-limit slider is gone. Combat is regrouped into Targeting, Prediction, Response and Target filter.</li>
+                  <li>Settings save themselves a moment after any change, so they survive an update restart, a crash or closing the loader. The updater also never replaces <b>CoreRR.cfg</b>, <b>friends.txt</b> or the logs.</li>
+                  <li>The changelog now lives in this menu and is updated with every release.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.3.0</b><span>Friends</span></div>
+                <ul>
+                  <li>Friends tab lists every visible player; a friend is never an aim target, even while the assist is force-locked.</li>
+                  <li>Friends persist by name in <b>friends.txt</b> beside <b>CoreRR.cfg</b>.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.2.1</b><span>Aim</span></div>
+                <ul>
+                  <li>One joint per press: the assist holds the joint it picked until the bind is released or the joint is gone, instead of sliding between limbs.</li>
+                  <li>Prediction is a switch in front of the strength slider.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="v"><b>2.2.0</b><span>Aim</span></div>
+                <ul>
+                  <li>Multi-part aim, prediction strength and lead limit, target hold and the aim marker.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Credits</h2>
+            <div class="rows">
+              <div class="credit">
+                <div class="who"><b>TheKnowticer</b><span>Original external ROB RUN cheat and source write-up</span></div>
+                <span class="tag">Cheat</span>
+                <button class="link" type="button" data-url="https://www.unknowncheats.me/forum/rob-run/780973-external-robrun-cheat.html">Thread</button>
+              </div>
+              <div class="credit">
+                <div class="who"><b>maincpp</b><span>ROB RUN shared-memory driver</span></div>
+                <span class="tag">Driver</span>
+                <button class="link" type="button" data-url="https://www.unknowncheats.me/forum/rob-run/784250-rob-run-shared-memory-driver.html">Thread</button>
+              </div>
+            </div>
+            <p>Both write-ups are on UnknownCheats. Read them before changing offsets.</p>
+          </article>
+
+          <article class="card">
+            <h2>Notes</h2>
+            <div class="rows">
+              <div class="kv"><span>Menu</span><b>F1</b></div>
+              <div class="kv"><span>Overlay</span><b>Insert</b></div>
+            </div>
+            <p>Offsets are build-specific. After a game patch, refresh the generated headers and re-check the freecam build note before enabling it.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span class="dot" id="fdot" aria-hidden="true"></span>
+    <span id="game">Waiting for game</span>
+    <span id="preview">Preview</span>
+    <span class="keys">
+      <span><b>Ctrl+F1</b> menu</span>
+      <span><b>Ctrl+Insert</b> overlay</span>
+      <span><b>Ctrl+End</b> exit</span>
+    </span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+"use strict";
+const bridge = window.chrome && window.chrome.webview;
+const send = message => { if (bridge) bridge.postMessage(message); };
+const $ = id => document.getElementById(id);
+const all = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
+
+if (!bridge) document.body.dataset.preview = "1";
+
+/* Pages. */
+const tabs = all("#rail [data-tab]");
+function activate(tab, focus) {
+  for (const candidate of tabs) {
+    const active = candidate === tab;
+    candidate.setAttribute("aria-selected", String(active));
+    candidate.tabIndex = active ? 0 : -1;
+    const page = $(candidate.dataset.tab);
+    if (page) page.hidden = !active;
+  }
+  $("pages").scrollTop = 0;
+  if (tab.dataset.tab === "model") send("model:scan:");
+  if (focus) tab.focus();
+}
+for (const tab of tabs) tab.addEventListener("click", () => activate(tab));
+$("rail").addEventListener("keydown", event => {
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0) return;
+  let next = -1;
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % tabs.length;
+  else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = tabs.length - 1;
+  if (next >= 0) { event.preventDefault(); activate(tabs[next], true); }
+});
+
+/* Controls. */
+const controls = all("[data-key]");
+
+/* Target joints: one button per group, one bit per button in aa_bone. */
+const boneButtons = all("[data-bone]");
+function boneMask() {
+  let mask = 0;
+  for (const button of boneButtons) if (button.classList.contains("on")) mask |= 1 << Number(button.dataset.bone);
+  return mask;
+}
+function paintBones(mask) {
+  for (const button of boneButtons) button.classList.toggle("on", Boolean(mask & (1 << Number(button.dataset.bone))));
+}
+/* Closest of all joints picks among every body joint, so the list is inert while
+ * it is selected: one joint at a time, or the whole list on Selected joints. */
+const jointMode = document.querySelector('[data-key="aa_joint"]');
+const multiOn = () => Boolean(jointMode && Number(jointMode.value) === 1);
+function syncBoneLock() {
+  const locked = multiOn();
+  $("bones").classList.toggle("locked", locked);
+  for (const button of boneButtons) button.setAttribute("aria-disabled", String(locked));
+  $("bone-hint").textContent = locked
+    ? "locked by Closest of all joints - pick Selected joints to choose"
+    : "click to enable, click again to disable";
+}
+for (const button of boneButtons) {
+  button.addEventListener("click", () => {
+    if (multiOn()) {
+      toast("Closest of all joints is on - pick Selected joints first");
+      return;
+    }
+    const mask = boneMask() ^ (1 << Number(button.dataset.bone));
+    if (!mask) { toast("Keep at least one joint selected"); return; }
+    paintBones(mask);
+    send("set:aa_bone:" + mask);
+  });
+}
+if (jointMode) jointMode.addEventListener("change", syncBoneLock);
+syncBoneLock();
+
+function paintRange(input) {
+  const min = Number(input.min), max = Number(input.max), value = Number(input.value);
+  const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+  input.style.setProperty("--pct", percent.toFixed(2) + "%");
+  const output = input.parentElement.querySelector("output");
+  if (!output) return;
+  const unit = input.dataset.unit || "";
+  output.textContent = (unit === " m" && value === 0) ? "Unlimited" : value + unit;
+}
+
+function wire(input) {
+  if (input.type === "range") paintRange(input);
+  const eventName = (input.type === "range" || input.tagName === "SELECT") ? "input" : "change";
+  input.addEventListener(eventName, () => {
+    if (input.type === "range") paintRange(input);
+    const raw = input.type === "checkbox" ? (input.checked ? 1 : 0)
+                                         : Math.round(Number(input.value) * Number(input.dataset.scale || 1));
+    send("set:" + input.dataset.key + ":" + raw);
+  });
+}
+controls.forEach(wire);
+
+/* Colors. */
+const swatches = all("[data-color]");
+for (const input of swatches) {
+  input.addEventListener("input", () => {
+    const hex = input.value;
+    const pairs = hex.slice(1).match(/../g) || ["00", "00", "00"];
+    const rgb = pairs.map(pair => parseInt(pair, 16));
+    const meta = input.parentElement.querySelector(".hex");
+    if (meta) meta.textContent = hex.toUpperCase();
+    send("col:" + input.dataset.color + ":" + rgb.join(","));
+  });
+}
+
+/* Key binds. */
+const keyNames = {
+  1: "LMB", 2: "RMB", 4: "MMB", 5: "Mouse 4", 6: "Mouse 5", 9: "Tab",
+  16: "Shift", 17: "Ctrl", 18: "Alt", 20: "Caps Lock", 32: "Space",
+  13: "Enter", 27: "Esc", 192: "`", 189: "-", 187: "="
+};
+const binds = [
+  { button: $("bind"), key: "aa_key", value: 0x12 },
+  { button: $("fc-bind"), key: "freecam_key", value: 0x56 }
+];
+let arming = null;
+
+function keyName(value) {
+  if (value >= 112 && value <= 123) return "F" + (value - 111);
+  if (value >= 48 && value <= 90) return String.fromCharCode(value);
+  return keyNames[value] || "VK " + value;
+}
+function paintBinds() {
+  for (const bind of binds) bind.button.textContent = (arming === bind) ? "Press a key" : keyName(bind.value);
+  for (const bind of binds) bind.button.classList.toggle("arm", arming === bind);
+}
+function chooseKey(key) {
+  if (!arming) return;
+  arming.value = key;
+  send("set:" + arming.key + ":" + key);
+  arming = null;
+  paintBinds();
+}
+for (const bind of binds) {
+  bind.button.addEventListener("click", () => { arming = (arming === bind) ? null : bind; paintBinds(); });
+}
+
+window.addEventListener("keydown", event => {
+  if (!arming) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.key === "Escape") { arming = null; paintBinds(); }
+  else if (event.keyCode) chooseKey(event.keyCode);
+}, true);
+
+window.addEventListener("mousedown", event => {
+  if (!arming) return;
+  const key = [1, 4, 2, 5, 6][event.button];
+  if (key) { event.preventDefault(); chooseKey(key); }
+}, true);
+
+/* Actions. */
+$("save").addEventListener("click", () => send("act:save"));
+$("load").addEventListener("click", () => send("act:load"));
+$("save2").addEventListener("click", () => send("act:save"));
+$("load2").addEventListener("click", () => send("act:load"));
+$("close").addEventListener("click", () => send("close:"));
+$("rc-reset").addEventListener("click", () => { send("act:recoil_reset"); toast("Spray patterns cleared"); });
+
+for (const link of all("[data-url]")) {
+  link.addEventListener("click", () => send("nav:" + link.dataset.url));
+}
+
+/* Drag/move. */
+const head = $("head");
+let drag = null;
+head.addEventListener("pointerdown", event => {
+  if (event.target.closest("button, input, select")) return;
+  drag = [event.screenX, event.screenY];
+  head.classList.add("dragging");
+  head.setPointerCapture(event.pointerId);
+});
+head.addEventListener("pointermove", event => {
+  if (!drag) return;
+  send("drag:" + [event.screenX, event.screenY,
+                  event.screenX - drag[0], event.screenY - drag[1]].join(","));
+});
+function endDrag() {
+  if (drag) send("dragend:");
+  drag = null;
+  head.classList.remove("dragging");
+}
+head.addEventListener("pointerup", endDrag);
+head.addEventListener("pointercancel", endDrag);
+
+/* Toast. */
+let toastTimer = 0;
+function toast(text) {
+  const box = $("toast");
+  box.textContent = text;
+  box.classList.add("up");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("up"), 2400);
+}
+
+/* State. */
+function applyState(config) {
+  for (const input of controls) {
+    const value = config[input.dataset.key];
+    if (value === undefined || value === null) continue;
+    if (input.type === "checkbox") input.checked = Boolean(value);
+    else input.value = value / Number(input.dataset.scale || 1);
+    if (input.type === "range") paintRange(input);
+  }
+  if (config.colors) {
+    for (const input of swatches) {
+      const rgb = config.colors[input.dataset.color];
+      if (!rgb) continue;
+      const hex = "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
+      input.value = hex;
+      const meta = input.parentElement.querySelector(".hex");
+      if (meta) meta.textContent = hex.toUpperCase();
+    }
+  }
+  for (const bind of binds) {
+    if (typeof config[bind.key] === "number") bind.value = config[bind.key];
+  }
+  if (typeof config.aa_bone === "number") paintBones(config.aa_bone);
+  syncBoneLock();
+  paintBinds();
+}
+
+function applyTelem(state) {
+  const lives = Boolean(state.pid);
+  const targets = Number(state.targets || 0);
+  const pill = $("pill");
+  pill.dataset.live = lives ? "1" : "0";
+  pill.querySelector("em").textContent = lives
+    ? (targets === 1 ? "1 player" : targets + " players")
+    : "No game";
+  $("fdot").dataset.live = lives ? "1" : "0";
+  $("game").textContent = lives ? "Attached to ROB RUN" : "Waiting for game";
+  $("los").textContent = ["Off", "Loading", "Ready"][state.los] || "Off";
+  $("los").dataset.bad = state.los === 1 ? "1" : "0";
+}
+
+/* Friends page: the live list adds a name, the saved list removes one. */
+let peopleKey = "";
+function personRow(name, note, label, kind, onPress, disabled) {
+  const row = document.createElement("div");
+  row.className = "row";
+  const text = document.createElement("span");
+  text.textContent = name;
+  const small = document.createElement("small");
+  small.textContent = note;
+  text.appendChild(small);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "rowbtn " + kind;
+  button.textContent = label;
+  button.disabled = Boolean(disabled);
+  if (!disabled) button.addEventListener("click", onPress);
+  row.append(text, button);
+  return row;
+}
+function fillRows(box, rows, emptyText) {
+  box.textContent = "";
+  if (!rows.length) {
+    const none = document.createElement("p");
+    none.className = "none";
+    none.textContent = emptyText;
+    box.appendChild(none);
+    return;
+  }
+  for (const row of rows) box.appendChild(row);
+}
+function applyPeople(payload, data) {
+  /* Rebuilding identical rows would fight the pointer, so only redraw changes. */
+  if (payload === peopleKey) return;
+  peopleKey = payload;
+  const players = Array.isArray(data.players) ? data.players : [];
+  const friends = Array.isArray(data.friends) ? data.friends : [];
+  const seen = new Set(players.map(player => String(player.n)));
+  $("fr-count").textContent = players.length === 1 ? "1 visible" : players.length + " visible";
+  fillRows($("fr-live"), players.map(player => personRow(
+    player.n || "?",
+    player.f ? "Friend · aim assist skips them" : "Not a friend · aim assist can pick them",
+    player.f ? "Added" : "Add",
+    "add",
+    () => send("fr:" + player.h),
+    Boolean(player.f)
+  )), "No players visible");
+  fillRows($("fr-saved"), friends.map((name, index) => personRow(
+    name,
+    seen.has(String(name)) ? "In game" : "Not in game",
+    "Remove",
+    "remove",
+    () => send("frdel:" + index),
+    false
+  )), "No saved friends");
+}
+
+/* Custom model page: the host lists the FBX files it can see and starts the
+   viewer for the chosen one. */
+function applyModels(data) {
+  const select = $("md-sel");
+  const items = Array.isArray(data.items) ? data.items : [];
+  const viewer = Number(data.viewer || 0);
+  select.textContent = "";
+  if (!items.length) {
+    const option = document.createElement("option");
+    option.value = "-1";
+    option.textContent = "No .fbx in " + (data.dir || "models");
+    select.appendChild(option);
+    select.disabled = true;
+  } else {
+    select.disabled = false;
+    items.forEach((item, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = item.n;
+      select.appendChild(option);
+    });
+    const chosen = items.findIndex(item => item.s === 1);
+    select.value = String(chosen < 0 ? 0 : chosen);
+  }
+  $("md-count").textContent = items.length === 1 ? "1 file" : items.length + " files";
+  $("md-run").disabled = !viewer || !items.length;
+  $("md-run").textContent = viewer ? "Launch" : "Viewer missing";
+}
+$("md-sel").addEventListener("change", () => send("model:sel:" + $("md-sel").value));
+$("md-open").addEventListener("click", () => send("model:folder:"));
+$("md-scan").addEventListener("click", () => send("model:scan:"));
+$("md-run").addEventListener("click", () => send("model:run:"));
+
+bridge && bridge.addEventListener("message", event => {
+  const data = String(event.data || "");
+  const cut = data.indexOf(":");
+  const kind = cut < 0 ? data : data.slice(0, cut);
+  const payload = cut < 0 ? "" : data.slice(cut + 1);
+  if (kind === "toast") { toast(payload); return; }
+  if (kind === "state") {
+    try { applyState(JSON.parse(payload)); } catch (error) { toast("Bad state payload"); }
+    return;
+  }
+  if (kind === "telem") {
+    try { applyTelem(JSON.parse(payload)); } catch (error) { /* ignore malformed telemetry */ }
+    return;
+  }
+  if (kind === "people") {
+    try { applyPeople(payload, JSON.parse(payload)); } catch (error) { /* ignore malformed roster */ }
+    return;
+  }
+  if (kind === "models") {
+    try { applyModels(JSON.parse(payload)); } catch (error) { /* ignore malformed model list */ }
+  }
+});
+
+window.addEventListener("keydown", event => {
+  if (arming || event.key !== "Escape") return;
+  send("close:");
+});
+
+paintBinds();
+send("hello:");
+
+/* Deep link: menu.html#camera opens that page. Harmless in the overlay,
+   useful when the page is opened in a browser for layout work. */
+const linked = tabs.find(tab => "#" + tab.dataset.tab === location.hash);
+if (linked) activate(linked);
+</script>
+</body>
+</html>
