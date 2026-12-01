@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 3.0.7** · https://github.com/BlowGuardian/GetSmackd
+**Version 3.0.8** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=3.0.7
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.7
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.7/GetSmackd-3.0.7.zip
+version=3.0.8
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v3.0.8
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.8/GetSmackd-3.0.8.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -135,6 +135,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **3.0.8** — **LAUNCH fixed.** The loader used to pass `loader files\ROB RUN.url` to the shell and let Windows validate the shortcut, which on some machines answers *"Problem with Shortcut — the target "" of this Internet Shortcut is not valid"* and never starts the game. It now reads the `URL=` line out of the shortcut itself and launches that address directly, falling back to the built-in `steam://rungameid/4262460`. The shortcut is still the place to change the launch target.
 - **3.0.7** — aim and recoil rework. **No recoil** now cancels the kick where it lands instead of following the pitch at a bounded speed: a step far larger than this aim's own steps, landing inside one tick and pointing the way the first kick did, has Strength percent of it written straight back, while the mouse is followed untouched. **Prediction** gained the target's change of velocity, so a strafe that starts and a jump arc are led correctly, capped at a metre. **Lock strength** is a new grip slider (default 60): the follow tightens near the joint instead of creeping the last pixels, and sub-pixel error is carried between frames. Menu schema is 29.
 - **3.0.6** — the roulette bar reads the table on its own thread and draws from a published snapshot, so a slow read can no longer freeze the heatmap, the spin tape or the countdown; the bar also survives a single missed read instead of switching itself off. Everything from 3.0.5 is unchanged.
 - **3.0.5** — release build. **Ignore knocked** and **Ignore dead**, two separate switches on Targeting, both on by default. Ignore knocked leaves out a player who is down at zero health so the assist keeps its lock on whoever is still on their feet; Ignore dead leaves out bodies. Each reads the target's own state, so a standing player is never filtered out with them, and a health value that cannot be read keeps the player eligible instead of being skipped. The version is 3.0.5 everywhere it is shown — the loader, the F1 menu's About page and `version.txt` — and the menu schema is 28.
