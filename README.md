@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.0.0** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.0.1** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -91,9 +91,9 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=4.0.0
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.0
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.0/GetSmackd-4.0.0.zip
+version=4.0.1
+url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.1
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.1/GetSmackd-4.0.1.zip
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
@@ -135,6 +135,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.0.1** — **Roulette no longer reads while it is off.** The table reader started on the first overlay frame and then refreshed every 60 ms for the whole session, with the bar switched off and nothing to draw. Each refresh is a driver round trip per candidate table, so it competed with the player reader and made the ESP stutter. Off now polls once every 2 s (0.6 s while a table is present, so the menu switch still unlocks); switching the bar on restores the 60 Hz read immediately.
 - **4.0.0** — **Offsets rebuilt for the December game update.** The update added a TPM/EK probe runner field to `Game` at `0xD0`, which pushed `GameModel` to `0xE0`. That hop is the first step of the entry chain, so `UnityEntry` was never walked through to the world: `entry_roots=0`, `world=0`, no camera, and an overlay that drew nothing even with characters in the roster. Every managed offset was re-read from the new dump — `BattleCharacterModel.InVehicleModel` `0x1C8`→`0x1D0`, `BattleCharacterModel.StateModel` `0x1E0`→`0x1E8`, `BattleCharacterSlotData.EOSProductUserId` `0x40`→`0x38`, `Game.GameModel` `0xD0`→`0xE0` — and the other 71 verified unchanged. `UnityEntry._game` (`0x28`) and the rest of the chain (`GameModel._battleModel` `0x10`, `BattleModel.BattleEntitiesModel` `0x90`, `BattleEntitiesModel._worldEntitiesModel` `0x60`, `BattleCameraModel` `0x358`) are confirmed against the dump. This also carries the 3.0.10 fix where the world class is retried instead of being looked for once.
 - **3.0.10** — **The world is looked for again instead of once.** Discovery ran a single time when the overlay attached. If the world class had not resolved by then — normal, the game is still loading — the scan worker had no class to search for, `find_world_instance` returned immediately and nothing ever retried, so the overlay stayed empty for the whole session (the log shows one `init start` per session and `world=0` throughout). The worker now retries the class every few seconds until it resolves and then searches for the world. The class is also accepted on its unique name when a build stops exposing readable field metadata, and the instance probe still only accepts a world holding a live roster with your own player in it.
 - **3.0.9** — **World discovery fixed, and the overlay says why it is empty.** The world model was accepted only when its field count sat at one fixed slot in the class metadata; the game moved it, so every probe failed and the world stayed at zero. Nothing projects without it, which is why the ESP was blank and the roulette switch never unlocked — the roulette bar was never gating the ESP, both were reading a world that was not found. The slot is now discovered among the known layouts, and a candidate still has to name itself and expose its own fields before it is accepted. While the world anchor is missing the status line stays on screen instead of being hidden, so a blank overlay explains itself.
