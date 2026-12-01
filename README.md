@@ -97,6 +97,13 @@ zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v3.0.0/GetSmackd
 sha256=<checksum of the archive above, also in version.txt>
 ```
 
+While the releases page is empty the live manifest carries only `version=` and
+`url=`, so UPDATE opens the releases page instead of installing an archive.
+The version has to match what the shipped loader reports: a manifest newer than
+the installed build offers an update on every start, and unless the archive
+actually contains that newer build it reinstalls the same one and offers it
+again.
+
 The loader compares the manifest version with the installed build on start-up.
 If the manifest is newer, **UPDATE** replaces LAUNCH. With a `zip=` line the
 loader downloads that archive, verifies `sha256=` when present, unpacks it with
