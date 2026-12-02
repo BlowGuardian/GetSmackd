@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.5.0 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.6.0 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -40,40 +40,12 @@ Requirements: Windows 10/11 64-bit, administrator rights, the WebView2 Runtime
 Memory Integrity / HVCI and Hyper-V block the mapper. The loader refuses to
 start in that state instead of failing halfway through.
 
-## Licence keys
+## Anti-debug
 
-The loader is keyed. On a fresh install it shows a **LICENCE** panel with the
-machine's HWID (16 hex digits, also copyable) and a key field; nothing starts
-until a valid key is entered.
-
-- A key is bound to one HWID and carries an expiry, or is a lifetime key.
-- Keys are ECDSA P-256 signatures. The loader holds only the **public** key, so
-  nobody can mint a key from the binary. The private half lives beside the
-  keygen and never ships.
-- The accepted key is kept in `%APPDATA%\GetSmackd\license.dat`, sealed with
-  DPAPI and the HWID as entropy, so the file does nothing on another PC.
-- Expiry cannot be dodged with the clock: the loader remembers the last day it
-  saw and refuses a date that went backwards.
-- The loader will not run with a debugger attached or a known reversing tool
-  running. It hides its threads from debuggers, checks for hardware
-  breakpoints, and re-checks the key and the debugger state before it maps the
-  driver and every few seconds while it is open.
-
-Keys are made with `GetSmackd-Keygen.exe`, which is **not** in this repository:
-
-```
-GetSmackd-Keygen.exe --hwid 3323-D036-2E97-0D94 --days 30
-GetSmackd-Keygen.exe --hwid 3323-D036-2E97-0D94 --lifetime
-```
-
-The window version takes the HWID, a day count or Lifetime, and copies the key
-to the clipboard. It reads `owner-private.key` from its own folder: keep that
-file and never commit or share it, because it is the only thing that can sign a
-key. Losing it means no new keys can be made for that loader build.
-
-To check a key without starting the game, run the loader with
-`--keycheck <keyfile>`; it writes `%TEMP%\gs_keycheck.txt` with the HWID, the
-result and the remaining days.
+The loader will not run with a debugger attached or a known reversing tool
+running. It hides its threads from debuggers, checks for hardware breakpoints,
+and re-checks the state before it maps the driver and every few seconds while
+it is open.
 
 ## Menu
 
@@ -99,10 +71,10 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=4.5.0
+version=4.6.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/GetSmackd-4.5.0.zip
-sha256=<checksum of that archive>
+zip=https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/GetSmackd-4.6.0.zip
+sha256=1563051cfd988faf287b20a3893f63ff2ff214871b1c723953ceb1a39a19c2e2
 ```
 
 The loader asks for the manifest as soon as its window opens. If it names a
@@ -143,6 +115,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.6.0 (test, not released)** — **The key gate is gone.** The loader opens straight to LAUNCH again: no key field, no HWID panel, no `license.dat`, no activation state. The `--keycheck` and `--activate` modes are removed with it, and `bcrypt` is no longer linked, so no public key or signature check is left in the binary. Anti-debug is unchanged — debugger attach, remote debugger, PEB and NtQueryInformationProcess probes, hardware breakpoints, known reversing tools by process name, threads hidden through ntdll — and it still runs before the driver is mapped and every 2.5 s while the loader is open. Automatic updates are unchanged: the manifest is read on open and a newer build downloads, verifies, unpacks and relaunches itself. `version.txt` now points at this release.
 - **4.5.0 (test, not released)** — **A keyed loader that installs its own updates.** The loader is now gated on a licence: a fresh install shows the machine's HWID and a key field, and LAUNCH does nothing until a key that is signed for that HWID is accepted. Keys are ECDSA P-256 signatures over a 20-byte payload (format, flags, expiry, HWID, serial) and the loader carries only the public key, so a key cannot be faked from the binary; the accepted key is sealed with DPAPI and the HWID in `%APPDATA%\GetSmackd\license.dat`, and a clock rolled back to outlive an expiry is refused. Anti-debug runs on start, before the driver is mapped and every 2.5 s while the loader is open: debugger attach, remote debugger, PEB and NtQueryInformationProcess probes, hardware breakpoints on every thread, known reversing tools by process name, and threads hidden from debuggers through ntdll; any hit blocks the session and stops the overlay. Updates are now automatic: the manifest is read on open, and when it names a newer build the loader downloads it, verifies `sha256`, unpacks it, closes itself and the applier starts the new build with no button press. Two applier bugs are fixed on the way: a folder that holds only subfolders (`skins\loot`, `skins\wardrobe`) counted as "nothing copied" and aborted the whole file swap, so the relaunch never happened, and a failed swap was silent — the applier now logs the file and Win32 error behind a failure.
 - **4.4.0 (test, not released)** — **Every wardrobe item, a Trigger page, an aspect ratio and less per-frame work.** The wardrobe lists were capped at 40 entries in three places (the walk, the config arrays and the JSON), so only the first few items of each kind could be picked — the cap is 128 now and an item without a picture still lists by name and still equips. The dictionary walk behind those lists ran four times a second and read every entry plus every item name; it is cached per dictionary and only re-runs when the dictionary itself changes. Triggerbot moved out of Combat into its own <b>Trigger</b> page. <b>Screen → Aspect ratio</b> adds Width and Height sliders that set the ratio the overlay projects with, for a stretched game resolution. Grenade markers moved to World → Sources. The per-move aim log line is gone (it appended to disk on every frame the crosshair moved) and the trigger scan runs at 125 Hz instead of 250. Fly, noclip, the FOV changer, freecam and the sky changer are removed: pages, settings and the per-tick work behind them.
 - **4.3.9 (test, not released)** — **Masks equip again.** The Masks tab listed its items but clicking one did nothing: `swap_apply` looks for the dictionary entry whose key is the id read from the appearance slot, and the mask slot is not at the offset the dump named, so the id never matched an entry, `addr` stayed zero and no write happened (and an unreadable slot returned before the list was built). The slot is now resolved at runtime — the snapshot offset whose item id belongs to that item's dictionary, with the configured offset tried first — and the entry is repointed only after it is found. Both mask build flags next to the bag flag (0xB0) are set as well: 0xB2 alone changed the item without drawing it, so 0xB1 is set beside it.
