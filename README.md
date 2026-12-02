@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 5.0.1 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 5.0.2 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -116,6 +116,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **5.0.2 (test, not released)** — **The skin changer only changes your character, and the roulette stops dragging the ESP.** The body pick repointed the client's item dictionary, which is the catalogue every character of that kind reads, so a pick could appear on other players as well; every pick now writes only the local snapshot's own appearance slot. A mask, bag or keychain whose description object the item scan does not hold re-runs the scan (at most every 20 s) instead of writing nothing, so a pick applies when it is made rather than after the next server, and the local character chain is cached instead of walking the whole roster four times a second. On the roulette side the table model is kept once it is found instead of re-walking the world's dictionary on every refresh, and the winning number, phase and phase deadline are read in a single batched driver request. A single dropped read no longer blanks the page or records the same spin twice, and a round is re-armed by the rolling phase as well, so a spin whose opening was missed is no longer skipped.
 - **5.0.1 (test, not released)** — **Police and robber skeletons draw in their role colour.** The skeleton layer was drawn from its own swatch for every player, so a rig was green whatever the player was; police and robbers now take the Police and Robber swatches from the Colors page, so a cop's skeleton reads blue and a robber's red, and the skeleton swatch still colours every other role. Friends still override every layer, and a downed player is still dimmed. The Colors page's Players card says so.
 - **5.0.0 (test, not released)** — **Clear roulette history.** A Clear history button on the roulette page drops the tracked spins and the heat grid for this session and leaves the table reading alone, so the next session starts from zero. The clear is queued to the module's reader thread and applied between readings, so it cannot race a spin being recorded. The menu and the roulette page keep the loader's pink and blue from 4.6.8.
 - **4.6.8 (test, not released)** — **The menu is coloured like the loader.** Every violet accent is gone: the window carries a pink-to-blue strip along the top with soft glows in the same pair, the mark and the title are gradient, primary buttons and switches are gradient, sliders fill pink and finish blue, and the selected page gets a pink-blue edge instead of a violet one. The roulette page follows: phase pill, countdown bar and heat grid are pink and blue, with the heat cells now blue rather than violet. Text, borders and dark panels keep their contrast; the role and ESP colour swatches are untouched.
