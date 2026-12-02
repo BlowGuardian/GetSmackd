@@ -1,0 +1,82 @@
+/* ---------- grouping ----------
+ * Cards carry data-group; the section keeps the chosen group in its own
+ * data-group attribute and the stylesheet shows only that group's cards.
+ * Cards of a page with a single group are left alone.
+ */
+const GROUP_LABELS = {
+  assist:"Assist", response:"Response", filter:"Target filter",
+  players:"Players", marker:"Marker text", extras:"Extra markers",
+  loot:"Loot", map:"Map", radar:"Radar",
+  reticle:"Reticle", text:"Labels", capture:"Capture",
+  markers:"Marker colours", labels:"Label colours", roles:"Role colours",
+  sky:"Sky", presets:"Presets",
+  setup:"Setup", info:"Info", build:"Build", credits:"Credits"
+};
+for (const section of all("#pages > section")) {
+  const cards = all(".card[data-group]", section);
+  if (!cards.length) continue;
+  const groups = [];
+  for (const card of cards) if (groups.indexOf(card.dataset.group) < 0) groups.push(card.dataset.group);
+  if (groups.length < 2) continue;
+  section.dataset.group = groups[0];
+  const bar = document.createElement("div");
+  bar.className = "subtabs";
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Groups");
+  for (const group of groups) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.sub = group;
+    button.textContent = GROUP_LABELS[group] || group;
+    if (group === groups[0]) button.classList.add("on");
+    button.addEventListener("click", () => {
+      section.dataset.group = group;
+      for (const other of bar.children) other.classList.toggle("on", other === button);
+    });
+    bar.appendChild(button);
+  }
+  const grid = section.querySelector(".grid");
+  if (grid) section.insertBefore(bar, grid);
+  else section.appendChild(bar);
+}
+
+/* ---------- page search ---------- */
+const findBox = $("find"), findWrap = $("findwrap");
+function currentSection() {
+  const tab = $("rail").querySelector('[aria-selected="true"]');
+  return tab ? $(tab.dataset.tab) : null;
+}
+function clearSearch() {
+  for (const el of all(".q-hide")) el.classList.remove("q-hide");
+  if (findWrap) findWrap.classList.remove("busy");
+}
+function runSearch() {
+  clearSearch();
+  const query = (findBox && findBox.value || "").trim().toLowerCase();
+  if (!query) return;
+  if (findWrap) findWrap.classList.add("busy");
+  const section = currentSection();
+  if (!section) return;
+  const items = all(".row, .srow, .act, .swatch, .bind, .bonewrap, .chips", section);
+  for (const item of items) {
+    if (!item.textContent.toLowerCase().includes(query)) item.classList.add("q-hide");
+  }
+  for (const card of all(".card", section)) {
+    const rows = all(".row, .srow, .act, .swatch, .bind, .bonewrap, .chips", card);
+    if (rows.length && rows.every(row => row.classList.contains("q-hide")))
+      card.classList.add("q-hide");
+  }
+}
+if (findBox) {
+  findBox.addEventListener("input", runSearch);
+  findBox.addEventListener("keydown", event => {
+    if (event.key === "Escape") { findBox.value = ""; runSearch(); findBox.blur(); }
+  });
+}
+if ($("find-clear")) {
+  $("find-clear").addEventListener("click", () => {
+    findBox.value = "";
+    runSearch();
+    findBox.focus();
+  });
+}

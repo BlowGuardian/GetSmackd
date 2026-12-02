@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.6.5 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.6.6 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -116,6 +116,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.6.6 (test, not released)**  **A new menu.** The whole interface is rebuilt on one flat dark layout: a grouped sidebar (Aiming, Players, World, Interface, System), in-page tabs that put related settings together (Assist / Response / Target filter, Players / Marker text / Extra markers, Loot / Map / Radar, Marker / Label / Role colours / Sky / Presets, Setup / Info, Build / Credits), and a search box in the header that narrows the page you are on. Every page, switch, slider, colour, bind and file is the same one as before  only the layout changed.
 - **4.6.5 (test, not released)**  **Players are known by their entity number, because names are not networked on every map.** The ESP identity line now draws `#id` for every remote player and appends the nickname when the map publishes one, so Looty Bay reads the same as Lenny's Motel. The Friends page lists players by number and saves `#id` entries to `friends.txt`; the aim assist, the triggerbot skip and the friend colour all match that number, and a nickname from an older list is still honoured when the map networks it. The downed marker reads `KnockoutModel.KillerId` (0x28) and leads with `BY #id`, falling back to the clan tag, then the nickname.
 - **4.6.4 (test, not released)** — **Fun labels for the three roles.** A new **Fun labels** switch on the Marker text card draws the role tag as `MONKEY` for a robber, `PIG` for police and `NERD` for a civilian or citizen. It only changes the tag text: the role swatches, the civilian switch and the aim assist and triggerbot filters still read the real role, so nothing about targeting or colour follows the joke names.
 - **4.6.3 (test, not released)** — **Roulette fixes, role colours that follow the swatches, and a tag that clears the vehicle line.** The winning number is read only from an `IntData`, so a stale word can no longer be mistaken for a result; a spin is recorded at the dolly or payout, and where the phase is unknown only after the same number survives three reads and is not the one already on the tape — that is what used to fill the heat strip with every number. The phase is now also read from the description's own name when the phase statics do not resolve, so the pill stops sitting on WAITING. Player boxes, chams and markers take the Police / Robber / Civilian / Citizen swatches from the Colors page instead of fixed RGB values, and the civilian default is green; the role tag is drawn above the `IN VEHICLE` line when a player is seated.

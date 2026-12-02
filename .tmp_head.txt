@@ -1,0 +1,18 @@
+  <header id="head">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div><b>GetSmackd</b><span>ROB RUN &middot; External</span></div>
+    </div>
+    <div class="find" id="findwrap">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 14 14" stroke-linecap="round"/></svg>
+      <input id="find" type="text" placeholder="Search this page" autocomplete="off" spellcheck="false" aria-label="Search this page">
+      <button type="button" class="findx" id="find-clear" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill" id="pill" data-live="0" role="status"><i aria-hidden="true"></i><em>No game</em></span>
+    <div class="hact">
+      <button class="btn" id="save" type="button">Save</button>
+      <button class="btn" id="load" type="button">Load</button>
+      <button class="btn icon" id="close" type="button" aria-label="Close menu" title="Close (Esc)">&times;</button>
+    </div>
+  </header>
