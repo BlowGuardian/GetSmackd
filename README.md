@@ -73,7 +73,7 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```ini
 version=4.6.0
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/GetSmackd-4.6.0.zip
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.6.0/GetSmackd-4.6.0.zip
 sha256=1563051cfd988faf287b20a3893f63ff2ff214871b1c723953ceb1a39a19c2e2
 ```
 
@@ -90,10 +90,11 @@ closes. `update.txt` beside the exe overrides the manifest with the same lines,
 and a local path in `zip=` is accepted, which is how the updater is tested
 offline.
 
-To publish a build: raise `SMACKD_VERSION`, rebuild, commit the archive at the
-repository root as `GetSmackd-<version>.zip`, then set `version=`, `zip=` and
-`sha256=` in `version.txt` to match it in the same push. The loader reads the
-archive over `raw.githubusercontent.com`, so a release needs no upload step.
+To publish a build: raise `SMACKD_VERSION`, rebuild, upload the archive as a
+release asset named `GetSmackd-<version>.zip` on the tag, then set `version=`,
+`zip=` and `sha256=` in `version.txt` to match it in the same push. The loader
+downloads the asset through `releases/download` (WinHTTP follows the CDN
+redirect), so no archive is stored in the repository itself.
 
 ## Settings location
 
