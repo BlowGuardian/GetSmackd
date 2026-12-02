@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.4.0 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.5.0 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -40,52 +40,55 @@ Requirements: Windows 10/11 64-bit, administrator rights, the WebView2 Runtime
 Memory Integrity / HVCI and Hyper-V block the mapper. The loader refuses to
 start in that state instead of failing halfway through.
 
+## Licence keys
+
+The loader is keyed. On a fresh install it shows a **LICENCE** panel with the
+machine's HWID (16 hex digits, also copyable) and a key field; nothing starts
+until a valid key is entered.
+
+- A key is bound to one HWID and carries an expiry, or is a lifetime key.
+- Keys are ECDSA P-256 signatures. The loader holds only the **public** key, so
+  nobody can mint a key from the binary. The private half lives beside the
+  keygen and never ships.
+- The accepted key is kept in `%APPDATA%\GetSmackd\license.dat`, sealed with
+  DPAPI and the HWID as entropy, so the file does nothing on another PC.
+- Expiry cannot be dodged with the clock: the loader remembers the last day it
+  saw and refuses a date that went backwards.
+- The loader will not run with a debugger attached or a known reversing tool
+  running. It hides its threads from debuggers, checks for hardware
+  breakpoints, and re-checks the key and the debugger state before it maps the
+  driver and every few seconds while it is open.
+
+Keys are made with `GetSmackd-Keygen.exe`, which is **not** in this repository:
+
+```
+GetSmackd-Keygen.exe --hwid 3323-D036-2E97-0D94 --days 30
+GetSmackd-Keygen.exe --hwid 3323-D036-2E97-0D94 --lifetime
+```
+
+The window version takes the HWID, a day count or Lifetime, and copies the key
+to the clipboard. It reads `owner-private.key` from its own folder: keep that
+file and never commit or share it, because it is the only thing that can sign a
+key. Losing it means no new keys can be made for that loader build.
+
+To check a key without starting the game, run the loader with
+`--keycheck <keyfile>`; it writes `%TEMP%\gs_keycheck.txt` with the HWID, the
+result and the remaining days.
+
 ## Menu
 
 | Tab | What is there |
 | --- | --- |
 | Combat | Aim assist, target joints, prediction, no recoil, FOV, smoothing, bind key |
 | Visuals | Boxes, skeleton (hands and feet), head dot and circle, chams, ranges, marker text, vehicles |
-| World | Base ESP (plots, safes, panels), loot and containers, rarity filter, instant reveal, sky changer, radar |
-| Screen | Overlay crosshair: style, length, thickness, gap, outline; label text scale; streamproof |
+| World | Base ESP (plots, safes, panels), loot and containers, rarity filter, instant reveal, radar |
+| Screen | Overlay crosshair: style, length, thickness, gap, outline; label text scale; streamproof; aspect ratio width and height |
 | Colors | Every swatch in one place: players, per-layer colours, role tags, status lines, labels, aim and reticle, sky, presets |
 | Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
-| Camera | Freecam and field of view: bind, hold/toggle, speed, look sensitivity, FOV |
+| Trigger | Triggerbot: body parts, faction filter, range, hitbox scale, delay, cooldown, hit chance, hold/toggle/always, bind |
 | Skin | Skin changer: body, mask, bag and keychain swaps, hide body |
 | Config | Save/load `CoreRR.cfg`, named profiles, hotkeys, file names |
 | About | Version and credits |
-
-### Camera (freecam)
-
-Tick **Enable freecam** in the Camera tab first — the bind key does nothing
-until the feature is on. Then, with the menu closed and the game focused:
-
-- `V` (or your bind) toggles the detached camera
-- `W A S D` move, `Space` / `Ctrl` up and down, `Shift` boost, mouse to look
-- Arrow keys are a backup look path
-
-The current state is drawn top-left as `FREECAM …` while the feature is enabled,
-and every change is appended to `loader files\status.log` as `freecam=[...]`.
-Freecam releases itself when the menu opens or the game loses focus.
-
-Nothing is patched any more. The pose is written into `BattleCameraModel`
-(`Position 0x10`, `Orientation 0x1C`, `Forward 0x3C`, `Right 0x48`, `Up 0x54`)
-and into the brain's own `CameraState` (`RawPosition 0xFC`,
-`RawOrientation 0x108`, corrections `0x128`/`0x134`, `Dutch 0xC0`), and the
-brain is held in `UpdateMethod = ManualUpdate` (`0x30`) for as long as the
-camera is detached, so it stops rebuilding that state from its virtual cameras.
-The original method is put back on release.
-
-The brain itself is resolved by class name (`CinemachineBrain`) rather than
-through the aim-updater chain, so a game update that moves that chain cannot
-take the camera with it; the same finder feeds the FOV changer. The footer
-reads `freecam: detached, camera lens <n>` with the lens the brain is actually
-carrying, which is what to read first if the view does not move.
-
-While the camera is detached the character is held on the spot it stood on,
-because the game keeps routing WASD to the player; only its transform position
-is written, and the recorded spot is put back once before the follow camera
-returns. Freecam never moves the player on enable or disable.
 
 ## Updates
 
@@ -96,29 +99,29 @@ https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/version.txt
 ```
 
 ```ini
-version=4.0.7
-url=https://github.com/BlowGuardian/GetSmackd/releases/tag/v4.0.7
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.0.7/GetSmackd-4.0.7.zip
-sha256=<checksum of the archive above, also in version.txt>
+version=4.5.0
+url=https://github.com/BlowGuardian/GetSmackd/releases
+zip=https://raw.githubusercontent.com/BlowGuardian/GetSmackd/main/GetSmackd-4.5.0.zip
+sha256=<checksum of that archive>
 ```
 
-While the releases page is empty the live manifest carries only `version=` and
-`url=`, so UPDATE opens the releases page instead of installing an archive.
-The version has to match what the shipped loader reports: a manifest newer than
-the installed build offers an update on every start, and unless the archive
-actually contains that newer build it reinstalls the same one and offers it
-again.
+The loader asks for the manifest as soon as its window opens. If it names a
+newer build *and* the `zip=` archive is reachable, the update installs itself:
+the status line counts the download, the archive is checked against `sha256=`,
+unpacked with the system `tar.exe` (falling back to PowerShell), the loader
+closes so its files can be replaced, and the new build starts again on its own.
+Nothing has to be clicked. If the download or the check fails, the window stays
+open, the status line says why, and the UPDATE button is still there to retry.
 
-The loader compares the manifest version with the installed build on start-up.
-If the manifest is newer, **UPDATE** replaces LAUNCH. With a `zip=` line the
-loader downloads that archive, verifies `sha256=` when present, unpacks it with
-the system `tar.exe` (falling back to PowerShell), and swaps the files in place
-after it closes; the button becomes **RESTART**, which starts the new build.
-Without `zip=` it only opens `url=` and closes. Bump `version=`, and repoint
-`zip=` and `sha256=` (the checksum covers the attached release archive) when
-you publish. A failed or slow check falls back to LAUNCH within 8 s, and an
-`update.txt` with these lines beside the exe overrides the manifest; a local
-path in `zip=` is accepted, which is how the updater is tested offline.
+Without `zip=` the manifest only offers a page: the button opens `url=` and
+closes. `update.txt` beside the exe overrides the manifest with the same lines,
+and a local path in `zip=` is accepted, which is how the updater is tested
+offline.
+
+To publish a build: raise `SMACKD_VERSION`, rebuild, commit the archive at the
+repository root as `GetSmackd-<version>.zip`, then set `version=`, `zip=` and
+`sha256=` in `version.txt` to match it in the same push. The loader reads the
+archive over `raw.githubusercontent.com`, so a release needs no upload step.
 
 ## Settings location
 
@@ -140,6 +143,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.5.0 (test, not released)** — **A keyed loader that installs its own updates.** The loader is now gated on a licence: a fresh install shows the machine's HWID and a key field, and LAUNCH does nothing until a key that is signed for that HWID is accepted. Keys are ECDSA P-256 signatures over a 20-byte payload (format, flags, expiry, HWID, serial) and the loader carries only the public key, so a key cannot be faked from the binary; the accepted key is sealed with DPAPI and the HWID in `%APPDATA%\GetSmackd\license.dat`, and a clock rolled back to outlive an expiry is refused. Anti-debug runs on start, before the driver is mapped and every 2.5 s while the loader is open: debugger attach, remote debugger, PEB and NtQueryInformationProcess probes, hardware breakpoints on every thread, known reversing tools by process name, and threads hidden from debuggers through ntdll; any hit blocks the session and stops the overlay. Updates are now automatic: the manifest is read on open, and when it names a newer build the loader downloads it, verifies `sha256`, unpacks it, closes itself and the applier starts the new build with no button press. Two applier bugs are fixed on the way: a folder that holds only subfolders (`skins\loot`, `skins\wardrobe`) counted as "nothing copied" and aborted the whole file swap, so the relaunch never happened, and a failed swap was silent — the applier now logs the file and Win32 error behind a failure.
 - **4.4.0 (test, not released)** — **Every wardrobe item, a Trigger page, an aspect ratio and less per-frame work.** The wardrobe lists were capped at 40 entries in three places (the walk, the config arrays and the JSON), so only the first few items of each kind could be picked — the cap is 128 now and an item without a picture still lists by name and still equips. The dictionary walk behind those lists ran four times a second and read every entry plus every item name; it is cached per dictionary and only re-runs when the dictionary itself changes. Triggerbot moved out of Combat into its own <b>Trigger</b> page. <b>Screen → Aspect ratio</b> adds Width and Height sliders that set the ratio the overlay projects with, for a stretched game resolution. Grenade markers moved to World → Sources. The per-move aim log line is gone (it appended to disk on every frame the crosshair moved) and the trigger scan runs at 125 Hz instead of 250. Fly, noclip, the FOV changer, freecam and the sky changer are removed: pages, settings and the per-tick work behind them.
 - **4.3.9 (test, not released)** — **Masks equip again.** The Masks tab listed its items but clicking one did nothing: `swap_apply` looks for the dictionary entry whose key is the id read from the appearance slot, and the mask slot is not at the offset the dump named, so the id never matched an entry, `addr` stayed zero and no write happened (and an unreadable slot returned before the list was built). The slot is now resolved at runtime — the snapshot offset whose item id belongs to that item's dictionary, with the configured offset tried first — and the entry is repointed only after it is found. Both mask build flags next to the bag flag (0xB0) are set as well: 0xB2 alone changed the item without drawing it, so 0xB1 is set beside it.
 - **4.3.8 (test, not released)** — **Their prediction, their knocked rule, a triggerbot, and fly plus noclip.** The two target filters became one **Skip knocked / downed**: a knocked or dead flag now only removes a player while the head is within 1.05 m of the feet, so a state the game has not cleared yet cannot take a live player away from the assist or the trigger. **Prediction** is the reference implementation's fixed look-ahead instead of the round's flight time: 70 ms of the target's smoothed movement along the ground and 35 ms vertically, no range term and no acceleration term, so the crosshair sits the same distance in front near and far and a jump is not lifted over. **Triggerbot** (Combat) casts a ray down the crosshair against a capsule per selected body part (head, neck, chest, torso, arms, legs) with a faction filter, range, hitbox scale, delay, cooldown and hit chance; hold, toggle or always-on, optionally only while aiming, skipping clan, friends, downed players and vehicle occupants. **Fly and noclip** are on Combat → Movement: both write the character's transform while the bind is held — the field the free camera already uses to hold it still — so nothing is patched and nothing needs restoring. Fly follows the look direction with Space and Ctrl for height at the speed slider; noclip keeps your height and walks through geometry at a fixed speed. Two selftests that asserted the old flight-time lead now assert the fixed lead (vertical is half the horizontal, and range does not change it).
