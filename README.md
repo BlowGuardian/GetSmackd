@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.6.1 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 4.6.2 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -116,6 +116,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **4.6.2 (test, not released)** — **Party members are skipped by the aim assist, and names come from more places.** The party is read from the game's own party map (`BattleModel.PartyMemberAccessModel` → `Parties._partiesByEntity`, with the local party at `GlobalModel.PartyModel`), so two characters count as mates when the game puts them in the same party — a clan tag is not needed. A new **Ignore party members** switch on the Target filter card (on by default) refuses them before the FOV and lock tests, so a held lock cannot keep aiming at someone who joins the party. The ESP also reads a missing name from the character's own `Nickname`, then the replicated public nickname, then the character-slot model's nickname at either dictionary root, and logs the slot dictionary's shape once per map when it cannot be walked — which is what a map that only shows entity numbers looks like.
 - **4.6.1 (test, not released)** — **Bags and masks change now.** The changer rewrote the view-dictionary entry of the item the slot already held. That is enough for the body, which the character rebuilds on every version bump, but not for a bag or a mask: those are accessories the character keeps until the item *object* changes, and a slot that held nothing had no dictionary entry to rewrite at all, which is why bags and masks never moved while bodies and keychains did. A pick is written into the snapshot's own slot through the item's description object, found once per battle by scanning for `CharacterBagDescription`, `CharacterMaskDescription` and `CharacterKeychainDescription` instances and matching their `Id`; the dictionary path stays as the fallback for an item the scan did not find. The Skin page gained a **Worn now** row with the ids the mask, bag and keychain slots hold and the number of item objects the scan kept, so a pick that changes nothing can be told apart from an empty slot. Default writes the original item back, and a respawn or a map change still restores it.
 
 - **4.6.0 (test, not released)** — **The key gate is gone.** The loader opens straight to LAUNCH again: no key field, no HWID panel, no `license.dat`, no activation state. The `--keycheck` and `--activate` modes are removed with it, and `bcrypt` is no longer linked, so no public key or signature check is left in the binary. Anti-debug is unchanged — debugger attach, remote debugger, PEB and NtQueryInformationProcess probes, hardware breakpoints, known reversing tools by process name, threads hidden through ntdll — and it still runs before the driver is mapped and every 2.5 s while the loader is open. Automatic updates are unchanged: the manifest is read on open and a newer build downloads, verifies, unpacks and relaunches itself. `version.txt` now points at this release.
