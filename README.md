@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 4.6.8 test build** · https://github.com/BlowGuardian/GetSmackd
+**Version 5.0.0 test build** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -116,6 +116,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **5.0.0 (test, not released)** — **Clear roulette history.** A Clear history button on the roulette page drops the tracked spins and the heat grid for this session and leaves the table reading alone, so the next session starts from zero. The clear is queued to the module's reader thread and applied between readings, so it cannot race a spin being recorded. The menu and the roulette page keep the loader's pink and blue from 4.6.8.
 - **4.6.8 (test, not released)** — **The menu is coloured like the loader.** Every violet accent is gone: the window carries a pink-to-blue strip along the top with soft glows in the same pair, the mark and the title are gradient, primary buttons and switches are gradient, sliders fill pink and finish blue, and the selected page gets a pink-blue edge instead of a violet one. The roulette page follows: phase pill, countdown bar and heat grid are pink and blue, with the heat cells now blue rather than violet. Text, borders and dark panels keep their contrast; the role and ESP colour swatches are untouched.
 - **4.6.7 (test, not released)** — **Roulette is a page in the menu, Save and Load are gone, and the aspect override works.** The panel that drew over the game is removed; the table is read in the background and laid out on its own page: phase pills and countdown, the spins seen this session, a session-fit breakdown (colour, parity, range, dozen, column — frequency, not a prediction), the full 0-36 heat grid and the wheel order with each number's count. The header Save/Load buttons and the Config page's Save now / Load now are removed; settings still write on exit and named profiles are unchanged. The aspect ratio sliders now drive every projection path, including the batched one behind chams, meshes and skeletons (it previously moved only the boxes), and the value is applied on the frame it changes instead of the next 250-tick status pass. The Screen card shows the ratio that is actually live next to the one typed.
 - **4.6.6 (test, not released)**  **A new menu.** The whole interface is rebuilt on one flat dark layout: a grouped sidebar (Aiming, Players, World, Interface, System), in-page tabs that put related settings together (Assist / Response / Target filter, Players / Marker text / Extra markers, Loot / Map / Radar, Marker / Label / Role colours / Sky / Presets, Setup / Info, Build / Credits), and a search box in the header that narrows the page you are on. Every page, switch, slider, colour, bind and file is the same one as before  only the layout changed.
