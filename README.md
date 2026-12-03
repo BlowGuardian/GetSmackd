@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 5.3.7** · https://github.com/BlowGuardian/GetSmackd
+**Version 5.3.8** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
