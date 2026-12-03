@@ -1,0 +1,26 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Thursday, December 3, 2026 6:47:12 AM
+   Source - C:\Users\smackd\.config\freebuff-desktop\local-projects\1dced49c-9365-40ed-8ebc-259fef8f0837\"C:\Users\smackd\Desktop\Help\RRTool\
+     Dest - C:\Users\smackd\.config\freebuff-desktop\local-projects\1dced49c-9365-40ed-8ebc-259fef8f0837\Public\RRTool_Public_NoKey"\
+
+    Files : 
+  Options : /DCOPY:DA /COPY:DAT /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+ERROR : Invalid Parameter #3 : ""C:\Users\smackd\Desktop\GetSmackd-Source-5.4.2-WORKING""
+
+       Simple Usage :: ROBOCOPY source destination /MIR
+
+             source :: Source Directory (drive:\path or \\server\share\path).
+        destination :: Destination Dir  (drive:\path or \\server\share\path).
+               /MIR :: Mirror a complete directory tree.
+
+    For more usage information run ROBOCOPY /?
+
+                                                          
+****  /MIR can DELETE files as well as copy them !
