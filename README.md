@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 6.1.4** · https://github.com/BlowGuardian/GetSmackd
+**Version 6.1.5** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -54,7 +54,7 @@ it is open.
 | Combat | Aim assist, target joints, prediction, no recoil, FOV, smoothing, bind key |
 | Visuals | Boxes, skeleton (hands and feet), head dot and circle, chams, ranges, marker text, vehicles |
 | World | Base ESP (plots, safes, panels), loot and containers, rarity filter, instant reveal, radar |
-| Screen | Overlay crosshair: style, length, thickness, gap, outline; label text scale; streamproof; aspect ratio width and height |
+| Screen | Overlay crosshair: style, length, thickness, gap, outline; label text scale; streamproof; aspect ratio and screen resolution (apply / restore) |
 | Colors | Every swatch in one place: players, per-layer colours, role tags, status lines, labels, aim and reticle, sky, presets |
 | Friends | Every player name in game: **Add** a friend, **Remove** a saved one |
 | Trigger | Triggerbot: body parts, faction filter, range, hitbox scale, delay, cooldown, hit chance, hold/toggle/always, bind |
@@ -77,13 +77,14 @@ zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v4.6.0/GetSmackd
 sha256=1563051cfd988faf287b20a3893f63ff2ff214871b1c723953ceb1a39a19c2e2
 ```
 
-The loader asks for the manifest as soon as its window opens. If it names a
-newer build *and* the `zip=` archive is reachable, the update installs itself:
-the status line counts the download, the archive is checked against `sha256=`,
-unpacked with the system `tar.exe` (falling back to PowerShell), the loader
-closes so its files can be replaced, and the new build starts again on its own.
-Nothing has to be clicked. If the download or the check fails, the window stays
-open, the status line says why, and the UPDATE button is still there to retry.
+The loader asks for the manifest as soon as its window opens, but it only
+checks: when it names a newer build the status line says `update ... available -
+press UPDATE` and the button starts the install. Nothing is downloaded or
+replaced on its own. After the click the status line counts the download, the
+archive is checked against `sha256=`, unpacked with the system `tar.exe`
+(falling back to PowerShell), the loader closes so its files can be replaced,
+and the new build starts again. If the download or the check fails, the window
+stays open, the status line says why, and UPDATE is still there to retry.
 
 Without `zip=` the manifest only offers a page: the button opens `url=` and
 closes. `update.txt` beside the exe overrides the manifest with the same lines,
@@ -116,6 +117,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **6.1.5** - **A real screen resolution switch, and manual updates.** The Screen page's aspect sliders now have **Apply** and **Restore**: Apply switches the primary display to the chosen width x height with `ChangeDisplaySettingsExW(..., CDS_FULLSCREEN)`, Restore puts the saved mode back, and closing the overlay restores it too, so a stretched 4:3 mode cannot outlive the run. The overlay takes the new bounds on `WM_DISPLAYCHANGE` and the menu re-centres, so boxes, chams, skeletons, labels and radar follow the new resolution. The loader no longer installs a manifest update by itself; it reports `update ... available - press UPDATE` and waits for the click.
 - **5.3.5** - **The loader stopped updating itself in a circle.** The loader carries its own version string and compares it with `version.txt`; it shipped as 5.3.3 while the manifest said 5.3.4, so every launch installed 5.3.4, restarted, still read 5.3.3 and installed it again - and because the release zip held that same 5.3.3 loader, the loop could never converge. The loader is now 5.3.5 and the manifest publishes 5.3.5. The updater also records the version it last installed in `%TEMP%\GetSmackd\applied.txt` and refuses to auto-repeat a version that did not change the installed build (UPDATE still retries on request), and `copy_tree` now creates the destination folder so an update into a moved or deleted folder copies fresh files instead of failing every file with `error 3`. The 5.3.4 overlay fix is unchanged.
 - **5.3.4** - **The overlay window was invisible.** The overlay is a DirectComposition window: a DXGI composition swap chain bound to a DComp visual, created `WS_EX_NOREDIRECTIONBITMAP` so the window has no redirection surface of its own. It was also created `WS_EX_LAYERED` and given `SetLayeredWindowAttributes(..., 255, LWA_ALPHA)`, which asks Windows to compose the window from the redirection surface that `WS_EX_NOREDIRECTIONBITMAP` removes. Every frame was drawn, `Present` returned `S_OK` (`present=0x00000000 fails=0`), the paint log showed 1920x1080 with a valid camera and 30 players, and nothing ever reached the screen - which is why no offset or discovery fix could change what you saw. The layered style and the alpha call are gone; the DComp visual's per-pixel alpha already provides the transparency and `WS_EX_TRANSPARENT` still passes the mouse through. Also: the window re-asserts the topmost band every 500 ms instead of only when it moves, so a game that raises itself on focus cannot sit above the overlay; the paint line carries `gpu= present= fails=`; and `RR_DEMO_MS` closes a `--demo` run after that many milliseconds.
 - **5.3.3** - **Reports the drawing stage.** 5.3.2 fixed discovery: the last session read `characters=28 far=225m camera=model`, so the world, camera and positions are all available and the break is past the data. Two lines a second now go to `hotkeys.log`: `draw enabled= box= n= cam= fov= menu= focused=` for what the render thread holds, and `paint n= cam= vw= vh=` for whether the overlay presents and at what size. `enabled=0`/`box=0` means the setting, `n=0` with a full roster means the publish step, `cam=0` or a nonsense `fov` means the camera matrix (which hides world-space layers while the FOV circle still draws), and a missing `paint` line means the overlay window is not painting. No behaviour change.
