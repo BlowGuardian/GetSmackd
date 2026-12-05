@@ -1,0 +1,6585 @@
+{
+ "summary": {
+  "oldSets": 127,
+  "changed": 6,
+  "unchanged": 117,
+  "missing": 4
+ },
+ "changed": [
+  {
+   "macro": "RR_OFF_CHAR_INVEH",
+   "key": "BattleCharacterModel.InVehicleModel",
+   "old": 456,
+   "new": 464,
+   "delta": 8,
+   "decl": "private readonly InVehicleModel <InVehicleModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 33,
+     "code": "#define RR_OFF_CHAR_INVEH                0x1D0u  /* Models.Models.BattleCharacter.BattleCharacterModel.InVehicleModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1874,
+     "code": "uint64_t iv = rr_u64(p + RR_OFF_CHAR_INVEH);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_PBM",
+   "key": "BattleCharacterModel.PlayerBattleModel",
+   "old": 600,
+   "new": 608,
+   "delta": 8,
+   "decl": "private readonly PlayerBattleModel <PlayerBattleModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 52,
+     "code": "#define RR_OFF_CHAR_PBM 0x260u /* BattleCharacterModel.PlayerBattleModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1803,
+     "code": "c->local = PL(rr_u64(p + RR_OFF_CHAR_PBM));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3506,
+     "code": "if (PL(rr_u64(obj + RR_OFF_CHAR_PBM))) has_local = 1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7179,
+     "code": "RR_OFF_BATTLE_CAMERA, RR_OFF_CHAR_PBM, RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_skin.c",
+     "line": 244,
+     "code": "return PL(rr_u64(model + RR_OFF_CHAR_PBM));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_STANCE",
+   "key": "BattleCharacterModel.BattleStanceModel",
+   "old": 496,
+   "new": 504,
+   "delta": 8,
+   "decl": "private readonly BattleStanceModel <BattleStanceModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 51,
+     "code": "#define RR_OFF_CHAR_STANCE 0x1F8u /* BattleCharacterModel.BattleStanceModel */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_STATE",
+   "key": "BattleCharacterModel.StateModel",
+   "old": 480,
+   "new": 488,
+   "delta": 8,
+   "decl": "private readonly IBattleCharacterStateModel <StateModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 34,
+     "code": "#define RR_OFF_CHAR_STATE                0x1E8u  /* Models.Models.BattleCharacter.BattleCharacterModel.StateModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1723,
+     "code": "uint64_t state = rr_u64(character + RR_OFF_CHAR_STATE);"
+    },
+    {
+     "file": "rr_noflash.c",
+     "line": 53,
+     "code": "state = rr_u64(ch + RR_OFF_CHAR_STATE);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_GAME_MODEL",
+   "key": "Game.GameModel",
+   "old": 208,
+   "new": 216,
+   "delta": 8,
+   "decl": "private GameModel <GameModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 78,
+     "code": "#define RR_OFF_GAME_MODEL                0xD8u  /* Game.Game.GameModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 91,
+     "code": "model = rr_u64(game + RR_OFF_GAME_MODEL);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 878,
+     "code": "uint64_t model = u_is(game, \"Game\") ? rr_u64(game + RR_OFF_GAME_MODEL) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1152,
+     "code": "uint64_t model = PL(game) ? rr_u64(game + RR_OFF_GAME_MODEL) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1429,
+     "code": "uint64_t model = PL(game) ? rr_u64(game + RR_OFF_GAME_MODEL) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2112,
+     "code": "unsigned off = i ? (RR_OFF_GAME_MODEL - 8u) : RR_OFF_GAME_MODEL;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2112,
+     "code": "unsigned off = i ? (RR_OFF_GAME_MODEL - 8u) : RR_OFF_GAME_MODEL;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7177,
+     "code": "RR_OFF_ENTRY_GAME, RR_OFF_GAME_MODEL, RR_OFF_GAME_BATTLE,"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOT_USER_ID",
+   "key": "BattleCharacterSlotData.EOSProductUserId",
+   "old": 64,
+   "new": 56,
+   "delta": -8,
+   "decl": "private readonly IPrimitiveData<string> <EOSProductUserId>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 61,
+     "code": "#define RR_OFF_SLOT_USER_ID              0x38u  /* Models.Data.BattleCharacterSlotData.EOSProductUserId */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 98,
+     "code": "value=rr_u64(data+RR_OFF_SLOT_USER_ID);"
+    }
+   ]
+  }
+ ],
+ "unchanged": [
+  {
+   "macro": "RR_OFF_WORLD_ENTITIES",
+   "key": "WorldModel.WorldEntitiesModel",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly WorldEntitiesModel <WorldEntitiesModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 13,
+     "code": "#define RR_OFF_WORLD_ENTITIES       0x38u   /* WorldModel.WorldEntitiesModel */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 2435,
+     "code": "check(RR_OFF_WORLD_ENTITIES == 0x38, \"WorldModel.WorldEntitiesModel from dump (0x38)\");"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_BATTLE_CHARS",
+   "key": "WorldEntitiesModel._battleCharacters",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, BattleCharacterModel> _battleCharacters",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 14,
+     "code": "#define RR_OFF_WEM_BATTLE_CHARS     0x18u   /* WorldEntitiesModel._battleCharacters */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 2434,
+     "code": "check(RR_OFF_WEM_BATTLE_CHARS == 0x18, \"WorldEntitiesModel._battleCharacters from dump (0x18)\");"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1617,
+     "code": "uint64_t dict = rr_u64(w + RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3266,
+     "code": "if (!dict_looks_valid(rr_u64(w + RR_OFF_WEM_BATTLE_CHARS))) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3478,
+     "code": "uint64_t dict = rr_u64(w + RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4299,
+     "code": "if (PL(w) && dict_looks_valid(rr_u64(w + RR_OFF_WEM_BATTLE_CHARS))) return 1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4480,
+     "code": "if (!rr_read(world + RR_OFF_WEM_BATTLE_CHARS, &dict, sizeof(dict))) return -2;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7037,
+     "code": "uint64_t dict=rr_u64(roots.world + RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7076,
+     "code": "uint64_t dict = rr_u64(world + RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7179,
+     "code": "RR_OFF_BATTLE_CAMERA, RR_OFF_CHAR_PBM, RR_OFF_WEM_BATTLE_CHARS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7200,
+     "code": "uint64_t dict = rr_u64(g_world + RR_OFF_WEM_BATTLE_CHARS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_VEHICLES",
+   "key": "WorldEntitiesModel._vehicles",
+   "old": 88,
+   "new": 88,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, VehicleModel> _vehicles",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 15,
+     "code": "#define RR_OFF_WEM_VEHICLES         0x58u   /* WorldEntitiesModel._vehicles */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_ID",
+   "key": "BattleCharacterModel.Id",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly int <Id>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 16,
+     "code": "#define RR_OFF_CHAR_ID              0x38u   /* BattleCharacterModel.Id */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1815,
+     "code": "memcpy(&c->id, head + RR_OFF_CHAR_ID, 4);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_DATA",
+   "key": "BattleCharacterModel.Data",
+   "old": 64,
+   "new": 64,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterData <Data>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 17,
+     "code": "#define RR_OFF_CHAR_DATA            0x40u   /* BattleCharacterModel.Data */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1839,
+     "code": "uint64_t data = rr_u64(p + RR_OFF_CHAR_DATA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4025,
+     "code": "uint64_t cdata = PL(ch) ? rr_u64(ch + RR_OFF_CHAR_DATA) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4071,
+     "code": "uint64_t cdata = PL(ch) ? rr_u64(ch + RR_OFF_CHAR_DATA) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7541,
+     "code": "uint64_t data = rr_u64(obj + RR_OFF_CHAR_DATA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7563,
+     "code": "uint64_t rdata = rr_u64(obj + RR_OFF_CHAR_DATA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7611,
+     "code": "uint64_t fdata = rr_u64(obj + RR_OFF_CHAR_DATA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7763,
+     "code": "uint64_t tdata = rr_u64(snap[i].obj + RR_OFF_CHAR_DATA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 8093,
+     "code": "uint64_t data = rr_u64(obj + RR_OFF_CHAR_DATA);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_CONFIG",
+   "key": "BattleCharacterModel.Config",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterConfig <Config>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 18,
+     "code": "#define RR_OFF_CHAR_CONFIG          0x48u   /* BattleCharacterModel.Config */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_TRANSFORM",
+   "key": "BattleCharacterModel.Transform",
+   "old": 88,
+   "new": 88,
+   "delta": 0,
+   "decl": "private readonly ITransformModel <Transform>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 19,
+     "code": "#define RR_OFF_CHAR_TRANSFORM       0x58u   /* BattleCharacterModel.Transform */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 2433,
+     "code": "check(RR_OFF_CHAR_TRANSFORM == 0x58, \"BattleCharacterModel.Transform from dump (0x58)\");"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 3438,
+     "code": "t58 = rr_u64(addr + RR_OFF_CHAR_TRANSFORM);"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 228,
+     "code": "tr = PL(ch) ? rr_u64(ch + RR_OFF_CHAR_TRANSFORM) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1816,
+     "code": "memcpy(&c->tr, head + RR_OFF_CHAR_TRANSFORM, 8);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1825,
+     "code": "uint64_t tr = rr_u64(sim + RR_OFF_CHAR_TRANSFORM);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_REPL_TRANSFORM",
+   "key": "BattleCharacterModel.ReplicatedTransform",
+   "old": 96,
+   "new": 96,
+   "delta": 0,
+   "decl": "private readonly CharacterReplicatedTransformModel <ReplicatedTransform>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 20,
+     "code": "#define RR_OFF_CHAR_REPL_TRANSFORM  0x60u   /* BattleCharacterModel.ReplicatedTransform */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 3439,
+     "code": "t60 = rr_u64(addr + RR_OFF_CHAR_REPL_TRANSFORM);"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 151,
+     "code": "uint64_t repl = rr_u64(ch + RR_OFF_CHAR_REPL_TRANSFORM);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_ISDEAD",
+   "key": "BattleCharacterModel.IsDead",
+   "old": 240,
+   "new": 240,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveModel<bool> <IsDead>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 21,
+     "code": "#define RR_OFF_CHAR_ISDEAD          0xF0u   /* BattleCharacterModel.IsDead */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 8108,
+     "code": "int flag = read_vital_flag(rr_u64(obj + RR_OFF_CHAR_ISDEAD));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_PRIVATE",
+   "key": "BattleCharacterModel.PrivateModel",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterPrivateModel <PrivateModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 22,
+     "code": "#define RR_OFF_CHAR_PRIVATE         0x10u   /* BattleCharacterModel.PrivateModel */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_X",
+   "key": "CharacterTransformModel.X",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private float <X>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 23,
+     "code": "#define RR_OFF_CTM_X                0x10u   /* CharacterTransformModel.X */"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 240,
+     "code": "if (!rr_read(tr + RR_OFF_CTM_X, cur, sizeof(cur)) ||"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 306,
+     "code": "if (!rr_write(tr + RR_OFF_CTM_X, g_pos, sizeof(g_pos))) {"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 137,
+     "code": "#define TR_READ_LEN  (RR_OFF_CTM_ROLL + 4 - RR_OFF_CTM_X)   /* X..Roll = 24 B */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 731,
+     "code": "if (!PL(local_tr) || !rr_read(local_tr + RR_OFF_CTM_X, lp, sizeof(lp))) return -1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3190,
+     "code": "if (rr_read(g_cache[i].tr + RR_OFF_CTM_X, lp, sizeof(lp))) have_lp = 1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4964,
+     "code": "if (!rr_read(g_cache[i].tr + RR_OFF_CTM_X, &p, sizeof(p))) continue;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5058,
+     "code": "if (!rr_read(g_cache[i].tr + RR_OFF_CTM_X, &p, sizeof(p))) continue;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5938,
+     "code": "g_xf.ok[i] = rr_read(g_xf.src[i].tr + RR_OFF_CTM_X, g_xf.dst[i], TR_READ_LEN) ? 1 : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5969,
+     "code": "reqs[k].addr = src[i].tr + RR_OFF_CTM_X;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5992,
+     "code": "ok[i] = rr_read(src[i].tr + RR_OFF_CTM_X, dst[i], TR_READ_LEN) ? 1 : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6899,
+     "code": "if (!rr_read(loc[i].tr + RR_OFF_CTM_X, pos, sizeof(pos))) return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_Y",
+   "key": "CharacterTransformModel.Y",
+   "old": 20,
+   "new": 20,
+   "delta": 0,
+   "decl": "private float <Y>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 24,
+     "code": "#define RR_OFF_CTM_Y                0x14u   /* CharacterTransformModel.Y */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_Z",
+   "key": "CharacterTransformModel.Z",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private float <Z>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 25,
+     "code": "#define RR_OFF_CTM_Z                0x18u   /* CharacterTransformModel.Z */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_PITCH",
+   "key": "CharacterTransformModel.Pitch",
+   "old": 28,
+   "new": 28,
+   "delta": 0,
+   "decl": "private float <Pitch>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 26,
+     "code": "#define RR_OFF_CTM_PITCH            0x1Cu   /* CharacterTransformModel.Pitch */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_YAW",
+   "key": "CharacterTransformModel.Yaw",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private float <Yaw>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 27,
+     "code": "#define RR_OFF_CTM_YAW              0x20u   /* CharacterTransformModel.Yaw */"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 123,
+     "code": "if (PL(tr) && rr_read(tr + RR_OFF_CTM_YAW, &yaw, sizeof(yaw)) && isfinite(yaw)) {"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CTM_ROLL",
+   "key": "CharacterTransformModel.Roll",
+   "old": 36,
+   "new": 36,
+   "delta": 0,
+   "decl": "private float <Roll>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 28,
+     "code": "#define RR_OFF_CTM_ROLL             0x24u   /* CharacterTransformModel.Roll */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 137,
+     "code": "#define TR_READ_LEN  (RR_OFF_CTM_ROLL + 4 - RR_OFF_CTM_X)   /* X..Roll = 24 B */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_X",
+   "key": "TransformModel._x",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _x",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 29,
+     "code": "#define RR_OFF_TRANSFORM_X          0x10u   /* TransformModel._x */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_Y",
+   "key": "TransformModel._y",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _y",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 30,
+     "code": "#define RR_OFF_TRANSFORM_Y          0x18u   /* TransformModel._y */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_Z",
+   "key": "TransformModel._z",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _z",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 31,
+     "code": "#define RR_OFF_TRANSFORM_Z          0x20u   /* TransformModel._z */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_RX",
+   "key": "TransformModel._rx",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _rx",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 32,
+     "code": "#define RR_OFF_TRANSFORM_RX         0x28u   /* TransformModel._rx */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_RY",
+   "key": "TransformModel._ry",
+   "old": 48,
+   "new": 48,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _ry",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 33,
+     "code": "#define RR_OFF_TRANSFORM_RY         0x30u   /* TransformModel._ry */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_TRANSFORM_RZ",
+   "key": "TransformModel._rz",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _rz",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 34,
+     "code": "#define RR_OFF_TRANSFORM_RZ         0x38u   /* TransformModel._rz */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_RTRANSFORM_POS",
+   "key": "CharacterReplicatedTransformModel._position",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<Vector3> _position",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 35,
+     "code": "#define RR_OFF_RTRANSFORM_POS       0x10u   /* CharacterReplicatedTransformModel._position = IPrimitiveData<Vector3> * */"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 153,
+     "code": "data = rr_u64(repl + RR_OFF_RTRANSFORM_POS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_RTRANSFORM_RX",
+   "key": "CharacterReplicatedTransformModel._rx",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _rx",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 40,
+     "code": "#define RR_OFF_RTRANSFORM_RX        0x18u   /* CharacterReplicatedTransformModel._rx */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_RTRANSFORM_RY",
+   "key": "CharacterReplicatedTransformModel._ry",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _ry",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 41,
+     "code": "#define RR_OFF_RTRANSFORM_RY        0x20u   /* CharacterReplicatedTransformModel._ry */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_RTRANSFORM_RZ",
+   "key": "CharacterReplicatedTransformModel._rz",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<float> _rz",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 42,
+     "code": "#define RR_OFF_RTRANSFORM_RZ        0x28u   /* CharacterReplicatedTransformModel._rz */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DATA_COMMON",
+   "key": "BattleCharacterData.CommonData",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterCommonData <CommonData>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 43,
+     "code": "#define RR_OFF_DATA_COMMON          0x20u   /* BattleCharacterData.CommonData */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1841,
+     "code": "uint64_t common = rr_u64(data + RR_OFF_DATA_COMMON);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7564,
+     "code": "uint64_t common = PL(rdata) ? rr_u64(rdata + RR_OFF_DATA_COMMON) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7612,
+     "code": "uint64_t fcommon = PL(fdata) ? rr_u64(fdata + RR_OFF_DATA_COMMON) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7776,
+     "code": "uint64_t common = PL(tdata) ? rr_u64(tdata + RR_OFF_DATA_COMMON) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 8094,
+     "code": "uint64_t common = PL(data) ? rr_u64(data + RR_OFF_DATA_COMMON) : 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DATA_PRIVATE",
+   "key": "BattleCharacterData.PrivateData",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterPrivateData <PrivateData>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 44,
+     "code": "#define RR_OFF_DATA_PRIVATE         0x28u   /* BattleCharacterData.PrivateData */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7542,
+     "code": "uint64_t private_data = PL(data) ? rr_u64(data + RR_OFF_DATA_PRIVATE) : 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DATA_PUBLIC",
+   "key": "BattleCharacterData.PublicData",
+   "old": 48,
+   "new": 48,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterPublicData <PublicData>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 45,
+     "code": "#define RR_OFF_DATA_PUBLIC          0x30u   /* BattleCharacterData.PublicData */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1842,
+     "code": "uint64_t pub = rr_u64(data + RR_OFF_DATA_PUBLIC);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4026,
+     "code": "uint64_t pub = PL(cdata) ? rr_u64(cdata + RR_OFF_DATA_PUBLIC) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4072,
+     "code": "uint64_t pub = PL(cdata) ? rr_u64(cdata + RR_OFF_DATA_PUBLIC) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7764,
+     "code": "uint64_t pub = PL(tdata) ? rr_u64(tdata + RR_OFF_DATA_PUBLIC) : 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_COMMON_ROLE",
+   "key": "BattleCharacterCommonData.Role",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<PlayerRoleDescription> <Role>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 46,
+     "code": "#define RR_OFF_COMMON_ROLE          0x20u   /* BattleCharacterCommonData.Role */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1844,
+     "code": "uint64_t ref = rr_u64(common + RR_OFF_COMMON_ROLE);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_PRIVATE_HEALTH",
+   "key": "BattleCharacterPrivateData.Health",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> <Health>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 47,
+     "code": "#define RR_OFF_PRIVATE_HEALTH       0x38u   /* BattleCharacterPrivateData.Health */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7544,
+     "code": "uint64_t health = rr_u64(private_data + RR_OFF_PRIVATE_HEALTH);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_PUBLIC_ARMOR",
+   "key": "BattleCharacterPublicData.HasArmor",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<bool> <HasArmor>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 48,
+     "code": "#define RR_OFF_PUBLIC_ARMOR         0x38u   /* BattleCharacterPublicData.HasArmor */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1860,
+     "code": "uint64_t bd = rr_u64(pub + RR_OFF_PUBLIC_ARMOR);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_WEAPON",
+   "key": "BattleCharacterModel.Weapon",
+   "old": 336,
+   "new": 336,
+   "delta": 0,
+   "decl": "private readonly IWeaponModel <Weapon>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 49,
+     "code": "#define RR_OFF_CHAR_WEAPON          0x150u   /* BattleCharacterModel.Weapon */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1864,
+     "code": "uint64_t wm = rr_u64(p + RR_OFF_CHAR_WEAPON);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_CROUCH",
+   "key": "BattleCharacterModel.CrouchModel",
+   "old": 352,
+   "new": 352,
+   "delta": 0,
+   "decl": "private readonly CrouchModel <CrouchModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 50,
+     "code": "#define RR_OFF_CHAR_CROUCH          0x160u   /* BattleCharacterModel.CrouchModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1888,
+     "code": "uint64_t cr = rr_u64(p + RR_OFF_CHAR_CROUCH);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEAPON_ITEM",
+   "key": "WeaponModel._itemInHands",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IInventoryItemModel _itemInHands",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 53,
+     "code": "#define RR_OFF_WEAPON_ITEM          0x10u   /* WeaponModel._itemInHands */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1866,
+     "code": "uint64_t eq = rr_u64(wm + RR_OFF_WEAPON_ITEM);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1867,
+     "code": "uint64_t ref = PL(eq) ? rr_u64(eq + RR_OFF_WEAPON_ITEM) : 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CROUCH_BOOL",
+   "key": "CrouchModel._isCrouching",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<bool> _isCrouching",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 54,
+     "code": "#define RR_OFF_CROUCH_BOOL          0x10u   /* CrouchModel._isCrouching */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1890,
+     "code": "uint64_t bd = rr_u64(cr + RR_OFF_CROUCH_BOOL);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_STANCE_REF",
+   "key": "BattleStanceModel._battleStance",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<BattleStanceDescription> _battleStance",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 55,
+     "code": "#define RR_OFF_STANCE_REF           0x18u   /* BattleStanceModel._battleStance */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_PBM_DATA",
+   "key": "PlayerBattleModel.Data",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly PlayerBattleData <Data>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 56,
+     "code": "#define RR_OFF_PBM_DATA             0x10u   /* PlayerBattleModel.Data */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_POS",
+   "key": "BattleCameraModel.Position",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private Vector3 <Position>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 57,
+     "code": "#define RR_OFF_CAM_POS              0x10u   /* BattleCameraModel.Position */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 2436,
+     "code": "check(RR_OFF_CAM_POS == 0x10 && RR_OFF_CAM_ROT == 0x1C, \"BattleCameraModel Position/Orientation\");"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 714,
+     "code": "if (!rr_read(c + RR_OFF_CAM_POS, &pos, sizeof(pos))) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 732,
+     "code": "if (!rr_read(c + RR_OFF_CAM_POS, cp, sizeof(cp))) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3223,
+     "code": "if (!rr_read(c + RR_OFF_CAM_POS, cp, sizeof(cp))) continue;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4620,
+     "code": "int have_origin = camera_validate(camera) && rr_read(camera + RR_OFF_CAM_POS, &origin, sizeof origin) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5446,
+     "code": "!rr_read(model + RR_OFF_CAM_POS, buf, sizeof(buf))) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5449,
+     "code": "memcpy(&next.rot, buf + (RR_OFF_CAM_ROT - RR_OFF_CAM_POS), sizeof(RR_Q4));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5450,
+     "code": "memcpy(&next.fwd, buf + (RR_OFF_CAM_FWD - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5451,
+     "code": "memcpy(&next.right, buf + (RR_OFF_CAM_RIGHT - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5452,
+     "code": "memcpy(&next.up, buf + (RR_OFF_CAM_UP - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6927,
+     "code": "if (rr_read(g_cam_obj + RR_OFF_CAM_POS, buf, sizeof(buf))) {"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6929,
+     "code": "memcpy(&cam->rot, buf + (RR_OFF_CAM_ROT - RR_OFF_CAM_POS), sizeof(RR_Q4));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6930,
+     "code": "memcpy(&cam->fwd, buf + (RR_OFF_CAM_FWD - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6931,
+     "code": "memcpy(&cam->right, buf + (RR_OFF_CAM_RIGHT - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6932,
+     "code": "memcpy(&cam->up, buf + (RR_OFF_CAM_UP - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_ROT",
+   "key": "BattleCameraModel.Orientation",
+   "old": 28,
+   "new": 28,
+   "delta": 0,
+   "decl": "private Quaternion <Orientation>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 58,
+     "code": "#define RR_OFF_CAM_ROT              0x1Cu   /* BattleCameraModel.Orientation */"
+    },
+    {
+     "file": "rr_esp.c",
+     "line": 2436,
+     "code": "check(RR_OFF_CAM_POS == 0x10 && RR_OFF_CAM_ROT == 0x1C, \"BattleCameraModel Position/Orientation\");"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5449,
+     "code": "memcpy(&next.rot, buf + (RR_OFF_CAM_ROT - RR_OFF_CAM_POS), sizeof(RR_Q4));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6929,
+     "code": "memcpy(&cam->rot, buf + (RR_OFF_CAM_ROT - RR_OFF_CAM_POS), sizeof(RR_Q4));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_FWD",
+   "key": "BattleCameraModel.Forward",
+   "old": 60,
+   "new": 60,
+   "delta": 0,
+   "decl": "private Vector3 <Forward>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 59,
+     "code": "#define RR_OFF_CAM_FWD              0x3Cu   /* BattleCameraModel.Forward */"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 110,
+     "code": "rr_read(cam + RR_OFF_CAM_FWD, raw_fwd, sizeof(raw_fwd)) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 713,
+     "code": "if (!rr_read(c + RR_OFF_CAM_FWD, &fwd, sizeof(fwd))) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5450,
+     "code": "memcpy(&next.fwd, buf + (RR_OFF_CAM_FWD - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6930,
+     "code": "memcpy(&cam->fwd, buf + (RR_OFF_CAM_FWD - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_RIGHT",
+   "key": "BattleCameraModel.Right",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private Vector3 <Right>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 60,
+     "code": "#define RR_OFF_CAM_RIGHT            0x48u   /* BattleCameraModel.Right */"
+    },
+    {
+     "file": "rr_fly.c",
+     "line": 112,
+     "code": "if (rr_read(cam + RR_OFF_CAM_RIGHT, raw_right, sizeof(raw_right)) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5451,
+     "code": "memcpy(&next.right, buf + (RR_OFF_CAM_RIGHT - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6931,
+     "code": "memcpy(&cam->right, buf + (RR_OFF_CAM_RIGHT - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_UP",
+   "key": "BattleCameraModel.Up",
+   "old": 84,
+   "new": 84,
+   "delta": 0,
+   "decl": "private Vector3 <Up>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 61,
+     "code": "#define RR_OFF_CAM_UP               0x54u   /* BattleCameraModel.Up */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5452,
+     "code": "memcpy(&next.up, buf + (RR_OFF_CAM_UP - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6932,
+     "code": "memcpy(&cam->up, buf + (RR_OFF_CAM_UP - RR_OFF_CAM_POS), sizeof(RR_V3));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAM_DIST",
+   "key": "BattleCameraModel.DistanceToFollowTarget",
+   "old": 96,
+   "new": 96,
+   "delta": 0,
+   "decl": "private float <DistanceToFollowTarget>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 62,
+     "code": "#define RR_OFF_CAM_DIST             0x60u   /* BattleCameraModel.DistanceToFollowTarget */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 8067,
+     "code": "rr_write(cam + RR_OFF_CAM_DIST, &metres, sizeof(metres));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HEALTH_VALUE",
+   "key": "HealthModel._health",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> _health",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 63,
+     "code": "#define RR_OFF_HEALTH_VALUE         0x10u   /* HealthModel._health */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HEALTH_DEAD",
+   "key": "HealthModel._isDead",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveModel<bool> _isDead",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 64,
+     "code": "#define RR_OFF_HEALTH_DEAD          0x18u   /* HealthModel._isDead */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HEALTH_MAX",
+   "key": "HealthModel._maxAmount",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly int _maxAmount",
+   "usage": [
+    {
+     "file": "robrun_offsets.h",
+     "line": 65,
+     "code": "#define RR_OFF_HEALTH_MAX           0x20u   /* HealthModel._maxAmount */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_CONTAINERS",
+   "key": "WorldEntitiesModel._containers",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, ContainerModel> _containers",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 12,
+     "code": "#define RR_OFF_WEM_CONTAINERS            0x20u  /* Models.Models.WorldEntities.WorldEntitiesModel._containers */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4612,
+     "code": "{RR_OFF_WEM_CONTAINERS, RR_OFF_CONTAINER_POS, 3, \"ContainerModel\", \"Container\"},"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_DROPPED_LOOT",
+   "key": "WorldEntitiesModel._loots",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, ILootModel> _loots",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 13,
+     "code": "#define RR_OFF_WEM_DROPPED_LOOT          0x38u  /* Models.Models.WorldEntities.WorldEntitiesModel._loots */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_VEHICLE_LOOT",
+   "key": "WorldEntitiesModel._vehicleLoots",
+   "old": 64,
+   "new": 64,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, IVehicleLootModel> _vehicleLoots",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 14,
+     "code": "#define RR_OFF_WEM_VEHICLE_LOOT          0x40u  /* Models.Models.WorldEntities.WorldEntitiesModel._vehicleLoots */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_DOORS",
+   "key": "WorldEntitiesModel._doors",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, DoorModel> _doors",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 15,
+     "code": "#define RR_OFF_WEM_DOORS                 0x48u  /* Models.Models.WorldEntities.WorldEntitiesModel._doors */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4613,
+     "code": "{RR_OFF_WEM_DOORS, RR_OFF_DOOR_POS, 4, \"DoorModel\", \"Door\"}"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_CARS",
+   "key": "WorldEntitiesModel._cars",
+   "old": 96,
+   "new": 96,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, CarModel> _cars",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 16,
+     "code": "#define RR_OFF_WEM_CARS                  0x60u  /* Models.Models.WorldEntities.WorldEntitiesModel._cars */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5347,
+     "code": "uint64_t dict = rr_u64(world + (kind ? RR_OFF_WEM_HELICOPTERS : RR_OFF_WEM_CARS));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_HELICOPTERS",
+   "key": "WorldEntitiesModel._helicopters",
+   "old": 104,
+   "new": 104,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, HelicopterModel> _helicopters",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 17,
+     "code": "#define RR_OFF_WEM_HELICOPTERS           0x68u  /* Models.Models.WorldEntities.WorldEntitiesModel._helicopters */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5347,
+     "code": "uint64_t dict = rr_u64(world + (kind ? RR_OFF_WEM_HELICOPTERS : RR_OFF_WEM_CARS));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_WEM_HIDE_OBJECTS",
+   "key": "WorldEntitiesModel._hideObjects",
+   "old": 432,
+   "new": 432,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, HideObjectModel> _hideObjects",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 18,
+     "code": "#define RR_OFF_WEM_HIDE_OBJECTS          0x1B0u  /* Models.Models.WorldEntities.WorldEntitiesModel._hideObjects */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1731,
+     "code": "uint64_t dict = rr_u64(world + RR_OFF_WEM_HIDE_OBJECTS), entries = 0;"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 60,
+     "code": "if(!u_is(world,\"WorldEntitiesModel\")||!rr_hide_dictionary(rr_u64(world+RR_OFF_WEM_HIDE_OBJECTS),&n,&entries))return -1;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CONTAINER_POS",
+   "key": "ContainerModel.PositionModel",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPositionModel <PositionModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 19,
+     "code": "#define RR_OFF_CONTAINER_POS             0x28u  /* Models.Models.Container.ContainerModel.PositionModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4612,
+     "code": "{RR_OFF_WEM_CONTAINERS, RR_OFF_CONTAINER_POS, 3, \"ContainerModel\", \"Container\"},"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DOOR_STATE",
+   "key": "DoorModel.State",
+   "old": 48,
+   "new": 48,
+   "delta": 0,
+   "decl": "private readonly DoorStateModel <State>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 20,
+     "code": "#define RR_OFF_DOOR_STATE                0x30u  /* Models.Models.Door.DoorModel.State */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4655,
+     "code": "uint64_t state = rr_u64(obj + RR_OFF_DOOR_STATE);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DOOR_POS",
+   "key": "DoorModel.Position",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private readonly InteractPositionModel <Position>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 21,
+     "code": "#define RR_OFF_DOOR_POS                  0x38u  /* Models.Models.Door.DoorModel.Position */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4613,
+     "code": "{RR_OFF_WEM_DOORS, RR_OFF_DOOR_POS, 4, \"DoorModel\", \"Door\"}"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DOOR_STATE_DATA",
+   "key": "DoorStateModel._state",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<DoorStateDescription> _state",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 22,
+     "code": "#define RR_OFF_DOOR_STATE_DATA           0x10u  /* Models.Models.DoorState.DoorStateModel._state */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4656,
+     "code": "uint64_t data = u_is(state, \"DoorStateModel\") ? rr_u64(state + RR_OFF_DOOR_STATE_DATA) : 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_DROPPED_LOOT_POS",
+   "key": "LootModel.InteractPositionModel",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPositionModel <InteractPositionModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 23,
+     "code": "#define RR_OFF_DROPPED_LOOT_POS          0x28u  /* Models.Models.LootModel.LootModel.InteractPositionModel */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VEHICLE_LOOT_POS",
+   "key": "VehicleLootModel.InteractPositionModel",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPositionModel <InteractPositionModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 24,
+     "code": "#define RR_OFF_VEHICLE_LOOT_POS          0x28u  /* Models.Models.VehicleLootModel.VehicleLootModel.InteractPositionModel */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_POS_X",
+   "key": "PositionModel.X",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly float <X>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 25,
+     "code": "#define RR_OFF_POS_X                     0x10u  /* Models.Models.PositionModel.PositionModel.X */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 120,
+     "code": "#if RR_OFF_POS_Y != RR_OFF_POS_X + 4 || RR_OFF_POS_Z != RR_OFF_POS_X + 8 || \\"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 120,
+     "code": "#if RR_OFF_POS_Y != RR_OFF_POS_X + 4 || RR_OFF_POS_Z != RR_OFF_POS_X + 8 || \\"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4640,
+     "code": "if (u_is(pos, \"PositionModel\")) position_offset = RR_OFF_POS_X;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_POS_Y",
+   "key": "PositionModel.Y",
+   "old": 20,
+   "new": 20,
+   "delta": 0,
+   "decl": "private readonly float <Y>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 26,
+     "code": "#define RR_OFF_POS_Y                     0x14u  /* Models.Models.PositionModel.PositionModel.Y */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 120,
+     "code": "#if RR_OFF_POS_Y != RR_OFF_POS_X + 4 || RR_OFF_POS_Z != RR_OFF_POS_X + 8 || \\"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_POS_Z",
+   "key": "PositionModel.Z",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly float <Z>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 27,
+     "code": "#define RR_OFF_POS_Z                     0x18u  /* Models.Models.PositionModel.PositionModel.Z */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 120,
+     "code": "#if RR_OFF_POS_Y != RR_OFF_POS_X + 4 || RR_OFF_POS_Z != RR_OFF_POS_X + 8 || \\"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_INTERACT_POS_X",
+   "key": "InteractPositionModel.X",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private float <X>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 28,
+     "code": "#define RR_OFF_INTERACT_POS_X            0x10u  /* Models.Models.InteractPosition.InteractPositionModel.X */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 121,
+     "code": "RR_OFF_INTERACT_POS_Y != RR_OFF_INTERACT_POS_X + 4 || \\"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 122,
+     "code": "RR_OFF_INTERACT_POS_Z != RR_OFF_INTERACT_POS_X + 8"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4641,
+     "code": "else if (u_is(pos, \"InteractPositionModel\")) position_offset = RR_OFF_INTERACT_POS_X;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_INTERACT_POS_Y",
+   "key": "InteractPositionModel.Y",
+   "old": 20,
+   "new": 20,
+   "delta": 0,
+   "decl": "private float <Y>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 29,
+     "code": "#define RR_OFF_INTERACT_POS_Y            0x14u  /* Models.Models.InteractPosition.InteractPositionModel.Y */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 121,
+     "code": "RR_OFF_INTERACT_POS_Y != RR_OFF_INTERACT_POS_X + 4 || \\"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_INTERACT_POS_Z",
+   "key": "InteractPositionModel.Z",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private float <Z>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 30,
+     "code": "#define RR_OFF_INTERACT_POS_Z            0x18u  /* Models.Models.InteractPosition.InteractPositionModel.Z */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 122,
+     "code": "RR_OFF_INTERACT_POS_Z != RR_OFF_INTERACT_POS_X + 8"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_LOOK_MODEL",
+   "key": "BattleCharacterModel.LookDirection",
+   "old": 112,
+   "new": 112,
+   "delta": 0,
+   "decl": "private readonly LookDirectionModel <LookDirection>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 31,
+     "code": "#define RR_OFF_LOOK_MODEL                0x70u  /* Models.Models.BattleCharacter.BattleCharacterModel.LookDirection */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6900,
+     "code": "uint64_t lm = rr_u64(loc[i].obj + RR_OFF_LOOK_MODEL);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CHAR_SKELETON",
+   "key": "BattleCharacterModel.SkeletonModel",
+   "old": 312,
+   "new": 312,
+   "delta": 0,
+   "decl": "private readonly SkeletonModel <SkeletonModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 32,
+     "code": "#define RR_OFF_CHAR_SKELETON             0x138u  /* Models.Models.BattleCharacter.BattleCharacterModel.SkeletonModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1818,
+     "code": "c->skel = rr_u64(p + RR_OFF_CHAR_SKELETON);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1826,
+     "code": "uint64_t sk = rr_u64(sim + RR_OFF_CHAR_SKELETON);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_COMMON_ITEM_IN_HANDS",
+   "key": "BattleCharacterCommonData.ItemInHands",
+   "old": 184,
+   "new": 184,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<InventoryItemDescription> <ItemInHands>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 35,
+     "code": "#define RR_OFF_COMMON_ITEM_IN_HANDS      0xB8u  /* Models.Data.BattleCharacterCommonData.ItemInHands */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1854,
+     "code": "ref = rr_u64(common + RR_OFF_COMMON_ITEM_IN_HANDS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_INVEH_ID",
+   "key": "InVehicleModel._entityId",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> _entityId",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 36,
+     "code": "#define RR_OFF_INVEH_ID                  0x10u  /* Models.Models.InVehicle.InVehicleModel._entityId */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1876,
+     "code": "uint64_t eid = rr_u64(iv + RR_OFF_INVEH_ID);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_INVEH_TYPE",
+   "key": "InVehicleModel._vehicleType",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<VehicleTypeDescription> _vehicleType",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 37,
+     "code": "#define RR_OFF_INVEH_TYPE                0x20u  /* Models.Models.InVehicle.InVehicleModel._vehicleType */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1882,
+     "code": "uint64_t vt = rr_u64(iv + RR_OFF_INVEH_TYPE);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_STATE_HIDDEN",
+   "key": "BattleCharacterStateModel._characterHiddenStateModel",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly ICharacterHiddenStateModel _characterHiddenStateModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 38,
+     "code": "#define RR_OFF_STATE_HIDDEN              0x20u  /* Models.Models.BattleCharacterStateModel.BattleCharacterStateModel._characterHiddenStateModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1725,
+     "code": "uint64_t hidden = rr_u64(state + RR_OFF_STATE_HIDDEN);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDDEN_ID_DATA",
+   "key": "CharacterHideObjectStateModel._hideObjectEntityIdData",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> _hideObjectEntityIdData",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 39,
+     "code": "#define RR_OFF_HIDDEN_ID_DATA            0x10u  /* Models.Models.CharacterHideObjectState.CharacterHideObjectStateModel._hideObjectEntityIdData */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1727,
+     "code": "uint64_t data = rr_u64(hidden + RR_OFF_HIDDEN_ID_DATA);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC",
+   "key": "HideObjectModel.Description",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly LocationHideObjectDescription <Description>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 40,
+     "code": "#define RR_OFF_HIDE_DESC                 0x18u  /* Models.Models.HideObject.HideObjectModel.Description */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 51,
+     "code": "if(id<0||!u_is(object,\"HideObjectModel\")||!rr_read(object+RR_OFF_HIDE_DESC,&desc,8)||!u_is(desc,\"LocationHideObjectDescription\")||"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC_ID",
+   "key": "LocationHideObjectDescription.EntityId",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly int <EntityId>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 41,
+     "code": "#define RR_OFF_HIDE_DESC_ID              0x20u  /* Models.References.HideObject.LocationHideObjectDescription.EntityId */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 52,
+     "code": "!rr_read(desc+RR_OFF_HIDE_DESC_ID,&desc_id,4)||desc_id!=id||!rr_read(desc+RR_OFF_HIDE_DESC_POS,&out->pos,sizeof(out->pos))||!rr_hide_position_valid(ou"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC_POS",
+   "key": "LocationHideObjectDescription.Position",
+   "old": 48,
+   "new": 48,
+   "delta": 0,
+   "decl": "private readonly Vector3 <Position>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 42,
+     "code": "#define RR_OFF_HIDE_DESC_POS             0x30u  /* Models.References.HideObject.LocationHideObjectDescription.Position */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 52,
+     "code": "!rr_read(desc+RR_OFF_HIDE_DESC_ID,&desc_id,4)||desc_id!=id||!rr_read(desc+RR_OFF_HIDE_DESC_POS,&out->pos,sizeof(out->pos))||!rr_hide_position_valid(ou"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC_TYPE",
+   "key": "LocationHideObjectDescription.HideObjectDescriptionFunc",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly Func<HideObjectDescription> <HideObjectDescriptionFunc>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 43,
+     "code": "#define RR_OFF_HIDE_DESC_TYPE            0x28u  /* Models.References.HideObject.LocationHideObjectDescription.HideObjectDescriptionFunc */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_OCCUPANT",
+   "key": "HideObjectModel._entityId",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private int _entityId",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 44,
+     "code": "#define RR_OFF_HIDE_OCCUPANT             0x10u  /* Models.Models.HideObject.HideObjectModel._entityId */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 55,
+     "code": "out->occupant_known=rr_read(object+RR_OFF_HIDE_OCCUPANT,&out->occupant,4)&&out->occupant>=-1;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC_ROT",
+   "key": "LocationHideObjectDescription.Orientation",
+   "old": 60,
+   "new": 60,
+   "delta": 0,
+   "decl": "private readonly Quaternion <Orientation>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 45,
+     "code": "#define RR_OFF_HIDE_DESC_ROT             0x3Cu  /* Models.References.HideObject.LocationHideObjectDescription.Orientation */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HIDE_DESC_INTERACT",
+   "key": "LocationHideObjectDescription.InteractPoint",
+   "old": 76,
+   "new": 76,
+   "delta": 0,
+   "decl": "private readonly Vector3 <InteractPoint>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 46,
+     "code": "#define RR_OFF_HIDE_DESC_INTERACT        0x4Cu  /* Models.References.HideObject.LocationHideObjectDescription.InteractPoint */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 53,
+     "code": "int readable=rr_read(desc+RR_OFF_HIDE_DESC_INTERACT,&interaction,sizeof(interaction));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_VOICE_ROOM",
+   "key": "BattleModel.VoiceChatBattleRoomModel",
+   "old": 1584,
+   "new": 1584,
+   "delta": 0,
+   "decl": "private readonly VoiceChatBattleRoomModel <VoiceChatBattleRoomModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 47,
+     "code": "#define RR_OFF_BATTLE_VOICE_ROOM         0x630u  /* Game.Battle.BattleModel.VoiceChatBattleRoomModel */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 112,
+     "code": "uint64_t room=rr_u64(battle_model+RR_OFF_BATTLE_VOICE_ROOM);"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 143,
+     "code": "if(rr_u64(map+0x10)!=tables||rr_u64(tables+0x10)!=buckets||rr_u64(battle_model+RR_OFF_BATTLE_VOICE_ROOM)!=room)return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_PLAYER_SLOTS",
+   "key": "BattleModel.BattleCharacterSlotsModel",
+   "old": 1232,
+   "new": 1232,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterSlotsModel <BattleCharacterSlotsModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 48,
+     "code": "#define RR_OFF_BATTLE_PLAYER_SLOTS       0x4D0u  /* Game.Battle.BattleModel.BattleCharacterSlotsModel */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 81,
+     "code": "uint64_t model=rr_u64(battle_model+RR_OFF_BATTLE_PLAYER_SLOTS),entries;int n,count=0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VOICE_ROOM_PARTICIPANTS",
+   "key": "VoiceChatRoomModel.ParticipantsModel",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "public readonly VoiceChatParticipantsModel ParticipantsModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 49,
+     "code": "#define RR_OFF_VOICE_ROOM_PARTICIPANTS   0x38u  /* Game.Global.VoiceChat.VoiceChatRoomModel.ParticipantsModel */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 113,
+     "code": "uint64_t participants=u_is(room,\"VoiceChatBattleRoomModel\")?rr_u64(room+RR_OFF_VOICE_ROOM_PARTICIPANTS):0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VOICE_STRING_MAP",
+   "key": "VoiceChatParticipantsModel._participantStringIdToModels",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly ConcurrentDictionary<string, VoiceChatRoomParticipantModel> _participantStringIdToModels",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 50,
+     "code": "#define RR_OFF_VOICE_STRING_MAP          0x18u  /* Game.Global.VoiceChat.VoiceChatParticipantsModel._participantStringIdToModels */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 114,
+     "code": "uint64_t map=u_is(participants,\"VoiceChatParticipantsModel\")?rr_u64(participants+RR_OFF_VOICE_STRING_MAP):0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VOICE_SLOT",
+   "key": "VoiceChatBattleParticipantModel.SlotDescription",
+   "old": 56,
+   "new": 56,
+   "delta": 0,
+   "decl": "private BattleCharacterSlotDescription <SlotDescription>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 51,
+     "code": "#define RR_OFF_VOICE_SLOT                0x38u  /* Game.Battle.VoiceChat.VoiceChatBattleParticipantModel.SlotDescription */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 130,
+     "code": "uint64_t description=rr_u64(p+RR_OFF_VOICE_SLOT);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VOICE_USER_ID",
+   "key": "VoiceChatRoomParticipantModel.ProductUserIdString",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly string <ProductUserIdString>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 53,
+     "code": "#define RR_OFF_VOICE_USER_ID             0x18u  /* Game.Global.VoiceChat.VoiceChatRoomParticipantModel.ProductUserIdString */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 128,
+     "code": "!rr_hide_string(rr_u64(p+RR_OFF_VOICE_USER_ID),user,sizeof(user))||strcmp(key,user)||!rr_read(p+RR_OFF_VOICE_HIDE_ID,&hide,4)||hide<-1)return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VOICE_SPEAKING",
+   "key": "VoiceChatRoomParticipantModel.IsSpeaking",
+   "old": 33,
+   "new": 33,
+   "delta": 0,
+   "decl": "private bool <IsSpeaking>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 54,
+     "code": "#define RR_OFF_VOICE_SPEAKING            0x21u  /* Game.Global.VoiceChat.VoiceChatRoomParticipantModel.IsSpeaking */"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOTS_DICTIONARY",
+   "key": "BattleCharacterSlotsModel._slots",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly Dictionary<BattleCharacterSlotDescription, BattleCharacterSlotModel> _slots",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 55,
+     "code": "#define RR_OFF_SLOTS_DICTIONARY          0x10u  /* Models.Models.BattleCharacterSlots.BattleCharacterSlotsModel._slots */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 82,
+     "code": "if(!u_is(model,\"BattleCharacterSlotsModel\")||!rr_hide_dictionary(rr_u64(model+RR_OFF_SLOTS_DICTIONARY),&n,&entries))return -1;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOT_DESC",
+   "key": "BattleCharacterSlotModel.Description",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly BattleCharacterSlotDescription <Description>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 57,
+     "code": "#define RR_OFF_SLOT_DESC                 0x18u  /* Models.Models.BattleCharacterSlots.BattleCharacterSlotModel.Description */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 88,
+     "code": "if(!u_is(key,\"BattleCharacterSlotDescription\")||!u_is(slot,\"BattleCharacterSlotModel\")||rr_u64(slot+RR_OFF_SLOT_DESC)!=key)return -1;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOT_ENTITY_ID",
+   "key": "BattleCharacterSlotData.EntityId",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> <EntityId>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 58,
+     "code": "#define RR_OFF_SLOT_ENTITY_ID            0x20u  /* Models.Data.BattleCharacterSlotData.EntityId */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 91,
+     "code": "uint64_t value=rr_u64(data+RR_OFF_SLOT_ENTITY_ID);"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 135,
+     "code": "uint64_t data=rr_u64(slot->model+RR_OFF_SLOT_DATA),value=rr_u64(data+RR_OFF_SLOT_ENTITY_ID);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SEAT_OCCUPIED",
+   "key": "VehicleSeatData.Occupied",
+   "old": 32,
+   "new": 32,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<bool> <Occupied>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 65,
+     "code": "#define RR_OFF_SEAT_OCCUPIED             0x20u  /* Models.Data.Vehicle.VehicleSeatData.Occupied */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5251,
+     "code": "uint64_t flag=rr_u64(seat+RR_OFF_SEAT_OCCUPIED);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SEAT_ENTITY_ID",
+   "key": "VehicleSeatData.EntityId",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveData<int> <EntityId>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 66,
+     "code": "#define RR_OFF_SEAT_ENTITY_ID            0x28u  /* Models.Data.Vehicle.VehicleSeatData.EntityId */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5256,
+     "code": "uint64_t iddata=rr_u64(seat+RR_OFF_SEAT_ENTITY_ID); int32_t id=-1;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAR_ID",
+   "key": "CarModel.Id",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly int <Id>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 67,
+     "code": "#define RR_OFF_CAR_ID                    0x10u  /* Models.Models.Car.CarModel.Id */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5353,
+     "code": "uint8_t entry[0x18], head[(RR_OFF_CAR_ID > RR_OFF_HELI_ID ? RR_OFF_CAR_ID : RR_OFF_HELI_ID) + 4];"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5353,
+     "code": "uint8_t entry[0x18], head[(RR_OFF_CAR_ID > RR_OFF_HELI_ID ? RR_OFF_CAR_ID : RR_OFF_HELI_ID) + 4];"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5358,
+     "code": "memcpy(&k, head, 8); memcpy(&id, head + (kind ? RR_OFF_HELI_ID : RR_OFF_CAR_ID), 4);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAR_OWNER_ROLE",
+   "key": "CarModel.OwnerRole",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveModel<PlayerRoleDescription> <OwnerRole>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 68,
+     "code": "#define RR_OFF_CAR_OWNER_ROLE            0x48u  /* Models.Models.Car.CarModel.OwnerRole */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5332,
+     "code": "uint64_t model = rr_u64(object + (kind ? RR_OFF_HELI_OWNER_ROLE : RR_OFF_CAR_OWNER_ROLE));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAR_DESC",
+   "key": "CarModel.Description",
+   "old": 120,
+   "new": 120,
+   "delta": 0,
+   "decl": "private readonly CarDescription <Description>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 69,
+     "code": "#define RR_OFF_CAR_DESC                  0x78u  /* Models.Models.Car.CarModel.Description */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5374,
+     "code": "uint64_t desc = rr_u64(obj + (kind ? RR_OFF_HELI_DESC : RR_OFF_CAR_DESC));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAR_TRANSFORM",
+   "key": "CarModel.Transform",
+   "old": 192,
+   "new": 192,
+   "delta": 0,
+   "decl": "private readonly VehicleTransformModel <Transform>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 70,
+     "code": "#define RR_OFF_CAR_TRANSFORM             0xC0u  /* Models.Models.Car.CarModel.Transform */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5360,
+     "code": "uint64_t tr = rr_u64(obj + (kind ? RR_OFF_HELI_TRANSFORM : RR_OFF_CAR_TRANSFORM));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_CAR_SEATS",
+   "key": "CarModel.Seats",
+   "old": 224,
+   "new": 224,
+   "delta": 0,
+   "decl": "private readonly VehicleSeatsModel <Seats>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 71,
+     "code": "#define RR_OFF_CAR_SEATS                 0xE0u  /* Models.Models.Car.CarModel.Seats */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5371,
+     "code": "uint64_t seats=rr_u64(obj+(kind?RR_OFF_HELI_SEATS:RR_OFF_CAR_SEATS));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HELI_ID",
+   "key": "HelicopterModel.Id",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private readonly int <Id>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 72,
+     "code": "#define RR_OFF_HELI_ID                   0x10u  /* Models.Models.Helicopter.HelicopterModel.Id */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5353,
+     "code": "uint8_t entry[0x18], head[(RR_OFF_CAR_ID > RR_OFF_HELI_ID ? RR_OFF_CAR_ID : RR_OFF_HELI_ID) + 4];"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5353,
+     "code": "uint8_t entry[0x18], head[(RR_OFF_CAR_ID > RR_OFF_HELI_ID ? RR_OFF_CAR_ID : RR_OFF_HELI_ID) + 4];"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5358,
+     "code": "memcpy(&k, head, 8); memcpy(&id, head + (kind ? RR_OFF_HELI_ID : RR_OFF_CAR_ID), 4);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HELI_OWNER_ROLE",
+   "key": "HelicopterModel.OwnerRole",
+   "old": 232,
+   "new": 232,
+   "delta": 0,
+   "decl": "private readonly IPrimitiveModel<PlayerRoleDescription> <OwnerRole>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 73,
+     "code": "#define RR_OFF_HELI_OWNER_ROLE           0xE8u  /* Models.Models.Helicopter.HelicopterModel.OwnerRole */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5332,
+     "code": "uint64_t model = rr_u64(object + (kind ? RR_OFF_HELI_OWNER_ROLE : RR_OFF_CAR_OWNER_ROLE));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HELI_DESC",
+   "key": "HelicopterModel.Description",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private readonly HelicopterDescription <Description>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 74,
+     "code": "#define RR_OFF_HELI_DESC                 0x48u  /* Models.Models.Helicopter.HelicopterModel.Description */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5374,
+     "code": "uint64_t desc = rr_u64(obj + (kind ? RR_OFF_HELI_DESC : RR_OFF_CAR_DESC));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HELI_TRANSFORM",
+   "key": "HelicopterModel.Transform",
+   "old": 112,
+   "new": 112,
+   "delta": 0,
+   "decl": "private readonly VehicleTransformModel <Transform>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 75,
+     "code": "#define RR_OFF_HELI_TRANSFORM            0x70u  /* Models.Models.Helicopter.HelicopterModel.Transform */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5360,
+     "code": "uint64_t tr = rr_u64(obj + (kind ? RR_OFF_HELI_TRANSFORM : RR_OFF_CAR_TRANSFORM));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_HELI_SEATS",
+   "key": "HelicopterModel.Seats",
+   "old": 144,
+   "new": 144,
+   "delta": 0,
+   "decl": "private readonly VehicleSeatsModel <Seats>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 76,
+     "code": "#define RR_OFF_HELI_SEATS                0x90u  /* Models.Models.Helicopter.HelicopterModel.Seats */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5371,
+     "code": "uint64_t seats=rr_u64(obj+(kind?RR_OFF_HELI_SEATS:RR_OFF_CAR_SEATS));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_ENTRY_GAME",
+   "key": "UnityEntry._game",
+   "old": 40,
+   "new": 40,
+   "delta": 0,
+   "decl": "private Game _game",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 77,
+     "code": "#define RR_OFF_ENTRY_GAME                0x28u  /* Start.UnityEntry._game */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 85,
+     "code": "uint64_t game = PL(inst) ? rr_u64(inst + RR_OFF_ENTRY_GAME) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 877,
+     "code": "uint64_t game = PL(entry) ? rr_u64(entry + RR_OFF_ENTRY_GAME) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1151,
+     "code": "uint64_t game = rr_u64(ue + RR_OFF_ENTRY_GAME);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1428,
+     "code": "uint64_t game = rr_u64(ue + RR_OFF_ENTRY_GAME);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2108,
+     "code": "uint64_t game = rr_u64(inst + RR_OFF_ENTRY_GAME);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2475,
+     "code": "uint64_t cand = find_instance_of(g_k_entry, RR_OFF_ENTRY_GAME, \"Game\");"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2522,
+     "code": "uint64_t cand = find_instance_of(k, RR_OFF_ENTRY_GAME, \"Game\");"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7177,
+     "code": "RR_OFF_ENTRY_GAME, RR_OFF_GAME_MODEL, RR_OFF_GAME_BATTLE,"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_GAME_BATTLE",
+   "key": "GameModel._battleModel",
+   "old": 16,
+   "new": 16,
+   "delta": 0,
+   "decl": "private BattleModel _battleModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 79,
+     "code": "#define RR_OFF_GAME_BATTLE               0x10u  /* Game.GameModel._battleModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 98,
+     "code": "uint64_t bm = PL(model) ? rr_u64(model + RR_OFF_GAME_BATTLE) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 879,
+     "code": "uint64_t battle_model = u_is(model, \"GameModel\") ? rr_u64(model + RR_OFF_GAME_BATTLE) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1153,
+     "code": "uint64_t bm = PL(model) ? rr_u64(model + RR_OFF_GAME_BATTLE) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1430,
+     "code": "uint64_t bm = PL(model) ? rr_u64(model + RR_OFF_GAME_BATTLE) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2117,
+     "code": "uint64_t bm = rr_u64(model + RR_OFF_GAME_BATTLE);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7177,
+     "code": "RR_OFF_ENTRY_GAME, RR_OFF_GAME_MODEL, RR_OFF_GAME_BATTLE,"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_ENTITIES",
+   "key": "BattleModel.BattleEntitiesModel",
+   "old": 144,
+   "new": 144,
+   "delta": 0,
+   "decl": "private readonly IBattleEntitiesModel <BattleEntitiesModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 80,
+     "code": "#define RR_OFF_BATTLE_ENTITIES           0x90u  /* Game.Battle.BattleModel.BattleEntitiesModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 104,
+     "code": "uint64_t be = PL(bm) ? rr_u64(bm + RR_OFF_BATTLE_ENTITIES) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 881,
+     "code": "uint64_t battle = rr_u64(battle_model + RR_OFF_BATTLE_ENTITIES);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1154,
+     "code": "uint64_t be = PL(bm) ? rr_u64(bm + RR_OFF_BATTLE_ENTITIES) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1431,
+     "code": "uint64_t be = PL(bm) ? rr_u64(bm + RR_OFF_BATTLE_ENTITIES) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2119,
+     "code": "uint64_t be = rr_u64(bm + RR_OFF_BATTLE_ENTITIES);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3672,
+     "code": "if (!PL(model) || !class_named(rr_u64(model), \"BattleModel\") || rr_u64(model+RR_OFF_BATTLE_ENTITIES)!=battle) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3684,
+     "code": "if (!PL(model) || rr_u64(model + RR_OFF_BATTLE_ENTITIES) != battle) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3712,
+     "code": "rr_u64(q->needle+RR_OFF_BATTLE_ENTITIES)==rr_u64(obj+RR_OFF_VIEWS_BATTLE) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3884,
+     "code": "uint64_t entities = rr_u64(g_battle + RR_OFF_BATTLE_ENTITIES);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7178,
+     "code": "RR_OFF_BATTLE_ENTITIES, RR_OFF_BATTLE_WORLD, RR_OFF_BATTLE_WORLD_B,"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 151,
+     "code": "uint64_t battle=rr_u64(battle_model+RR_OFF_BATTLE_ENTITIES);"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 158,
+     "code": "if(rr_u64(battle_model+RR_OFF_BATTLE_ENTITIES)!=battle||rr_u64(battle+RR_OFF_BATTLE_WORLD)!=world)return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_CAMERA",
+   "key": "BattleModel.BattleCameraModel",
+   "old": 856,
+   "new": 856,
+   "delta": 0,
+   "decl": "private readonly BattleCameraModel <BattleCameraModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 81,
+     "code": "#define RR_OFF_BATTLE_CAMERA             0x358u  /* Game.Battle.BattleModel.BattleCameraModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 107,
+     "code": "uint64_t camera = PL(bm) ? rr_u64(bm + RR_OFF_BATTLE_CAMERA) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 887,
+     "code": "uint64_t camera = rr_u64(battle_model + RR_OFF_BATTLE_CAMERA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2129,
+     "code": "uint64_t camera = rr_u64(bm + RR_OFF_BATTLE_CAMERA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3118,
+     "code": "uint64_t scene_camera = rr_u64(model + RR_OFF_BATTLE_CAMERA);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7179,
+     "code": "RR_OFF_BATTLE_CAMERA, RR_OFF_CHAR_PBM, RR_OFF_WEM_BATTLE_CHARS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_AIM",
+   "key": "BattleModel.AimTargetModel",
+   "old": 408,
+   "new": 408,
+   "delta": 0,
+   "decl": "private readonly AimTargetModel <AimTargetModel>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 82,
+     "code": "#define RR_OFF_BATTLE_AIM                0x198u  /* Game.Battle.BattleModel.AimTargetModel */"
+    },
+    {
+     "file": "rr_fov.c",
+     "line": 46,
+     "code": "aim = rr_u64(model + RR_OFF_BATTLE_AIM);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3673,
+     "code": "uint64_t aim=rr_u64(model+RR_OFF_BATTLE_AIM);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3685,
+     "code": "return PL(rr_u64(model + RR_OFF_BATTLE_AIM));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_WORLD",
+   "key": "BattleEntitiesModel._worldEntitiesModel",
+   "old": 96,
+   "new": 96,
+   "delta": 0,
+   "decl": "private readonly WorldEntitiesModel _worldEntitiesModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 83,
+     "code": "#define RR_OFF_BATTLE_WORLD              0x60u  /* Game.Battle.BattleEntitiesModel._worldEntitiesModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 105,
+     "code": "uint64_t w1 = PL(be) ? rr_u64(be + RR_OFF_BATTLE_WORLD) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 882,
+     "code": "uint64_t world = u_is(battle, \"BattleEntitiesModel\") ? rr_u64(battle + RR_OFF_BATTLE_WORLD) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1155,
+     "code": "uint64_t w1 = PL(be) ? rr_u64(be + RR_OFF_BATTLE_WORLD) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1432,
+     "code": "uint64_t world = PL(be) ? rr_u64(be + RR_OFF_BATTLE_WORLD) : 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2121,
+     "code": "uint64_t world = rr_u64(be + RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3087,
+     "code": "if (PL(g_world) && (!PL(g_battle) || rr_u64(g_battle + RR_OFF_BATTLE_WORLD) != g_world ||"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3111,
+     "code": "rr_u64(g_battle + RR_OFF_BATTLE_WORLD) == g_world) {"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3264,
+     "code": "uint64_t w = rr_u64(b + RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3701,
+     "code": ":(q->updater?RR_OFF_VIEWS_BATTLE:RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3711,
+     "code": "rr_u64(rr_u64(obj+RR_OFF_VIEWS_BATTLE)+RR_OFF_BATTLE_WORLD)==q->world &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3773,
+     "code": "if (!PL(battle) || rr_u64(battle + RR_OFF_BATTLE_WORLD) != scan->world)"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3787,
+     "code": "if (PL(be) && rr_u64(be + RR_OFF_BATTLE_WORLD) == scan->world) {"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3981,
+     "code": "if (!PL(battle) || rr_u64(battle + RR_OFF_BATTLE_WORLD) != g_world) return;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4177,
+     "code": "rr_u64(battle + RR_OFF_BATTLE_WORLD) != g_world) goto retain;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4298,
+     "code": "uint64_t w = rr_u64(obj + RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4370,
+     "code": "uint64_t world_ref = rr_u64(g_battle + RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5292,
+     "code": "if (!views_updater_valid(updater,battle) || rr_u64(battle+RR_OFF_BATTLE_WORLD)!=g_world) return;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6937,
+     "code": "if (PL(aim) && PL(g_battle) && rr_u64(g_battle+RR_OFF_BATTLE_WORLD)==g_world &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 7178,
+     "code": "RR_OFF_BATTLE_ENTITIES, RR_OFF_BATTLE_WORLD, RR_OFF_BATTLE_WORLD_B,"
+    },
+    {
+     "file": "rr_game.h",
+     "line": 35,
+     "code": "* (BattleEntitiesModel + RR_OFF_BATTLE_WORLD) is not populated yet. The"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 152,
+     "code": "if(!u_is(battle,\"BattleEntitiesModel\")||rr_u64(battle+RR_OFF_BATTLE_WORLD)!=world)return 1;"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 158,
+     "code": "if(rr_u64(battle_model+RR_OFF_BATTLE_ENTITIES)!=battle||rr_u64(battle+RR_OFF_BATTLE_WORLD)!=world)return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_MODELS",
+   "key": "BattleEntitiesModel._models",
+   "old": 80,
+   "new": 80,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, IEntityModel> _models",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 84,
+     "code": "#define RR_OFF_BATTLE_MODELS             0x50u  /* Game.Battle.BattleEntitiesModel._models */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 1761,
+     "code": "uint64_t dict = rr_u64(g_battle + RR_OFF_BATTLE_MODELS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4297,
+     "code": "if (dict_looks_valid(rr_u64(obj + RR_OFF_BATTLE_MODELS))) return 1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4338,
+     "code": "uint64_t dict = rr_u64(b + RR_OFF_BATTLE_MODELS);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4376,
+     "code": "uint64_t dict = rr_u64(g_battle + RR_OFF_BATTLE_MODELS);"
+    },
+    {
+     "file": "rr_recoil.c",
+     "line": 56,
+     "code": "dict = rr_u64(battle + RR_OFF_BATTLE_MODELS);"
+    },
+    {
+     "file": "rr_skin.c",
+     "line": 287,
+     "code": "dict = rr_u64(battle + RR_OFF_BATTLE_MODELS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_BATTLE_SLOTS",
+   "key": "BattleEntitiesModel._characterSlotModel",
+   "old": 128,
+   "new": 128,
+   "delta": 0,
+   "decl": "private readonly ClientCharacterSlotsModel _characterSlotModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 85,
+     "code": "#define RR_OFF_BATTLE_SLOTS              0x80u  /* Game.Battle.BattleEntitiesModel._characterSlotModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3715,
+     "code": ": (class_named(rr_u64(obj),\"BattleEntitiesModel\") && PL(rr_u64(obj+RR_OFF_BATTLE_SLOTS)));"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3982,
+     "code": "uint64_t slots = rr_u64(battle + RR_OFF_BATTLE_SLOTS);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VIEWS_BATTLE",
+   "key": "BattleEntitiesUpdater._battleEntitiesModel",
+   "old": 24,
+   "new": 24,
+   "delta": 0,
+   "decl": "private readonly IBattleEntitiesModel _battleEntitiesModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 86,
+     "code": "#define RR_OFF_VIEWS_BATTLE              0x18u  /* Game.Battle.BattleEntitiesUpdater._battleEntitiesModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3669,
+     "code": "if (!PL(updater) || !PL(battle) || rr_u64(updater + RR_OFF_VIEWS_BATTLE) != battle ||"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3682,
+     "code": "if (!PL(updater) || !PL(battle) || rr_u64(updater + RR_OFF_VIEWS_BATTLE) != battle) return 0;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3701,
+     "code": ":(q->updater?RR_OFF_VIEWS_BATTLE:RR_OFF_BATTLE_WORLD);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3710,
+     "code": ": q->updater==3 ? (PL(rr_u64(obj+RR_OFF_VIEWS_BATTLE)) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3711,
+     "code": "rr_u64(rr_u64(obj+RR_OFF_VIEWS_BATTLE)+RR_OFF_BATTLE_WORLD)==q->world &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3712,
+     "code": "rr_u64(q->needle+RR_OFF_BATTLE_ENTITIES)==rr_u64(obj+RR_OFF_VIEWS_BATTLE) &&"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3786,
+     "code": "uint64_t be = rr_u64(by_model + RR_OFF_VIEWS_BATTLE);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6985,
+     "code": "if (rr_u64(updater + RR_OFF_VIEWS_BATTLE) != battle) return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VIEWS_MODEL",
+   "key": "BattleEntitiesUpdater._battleModel",
+   "old": 112,
+   "new": 112,
+   "delta": 0,
+   "decl": "private readonly BattleModel _battleModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 87,
+     "code": "#define RR_OFF_VIEWS_MODEL               0x70u  /* Game.Battle.BattleEntitiesUpdater._battleModel */"
+    },
+    {
+     "file": "rr_fov.c",
+     "line": 44,
+     "code": "model = rr_u64(updater + RR_OFF_VIEWS_MODEL);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3112,
+     "code": "uint64_t model = rr_u64(g_views_updater + RR_OFF_VIEWS_MODEL);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3671,
+     "code": "uint64_t model=rr_u64(updater+RR_OFF_VIEWS_MODEL);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3683,
+     "code": "uint64_t model = rr_u64(updater + RR_OFF_VIEWS_MODEL);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3700,
+     "code": "uint64_t off=q->updater==2?RR_OFF_AIM_BATTLE:q->updater==3?RR_OFF_VIEWS_MODEL"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VIEWS_CHARACTERS",
+   "key": "BattleEntitiesUpdater._characterEntityViews",
+   "old": 272,
+   "new": 272,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, BattleCharacterEntityView> _characterEntityViews",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 88,
+     "code": "#define RR_OFF_VIEWS_CHARACTERS          0x110u  /* Game.Battle.BattleEntitiesUpdater._characterEntityViews */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3713,
+     "code": "PL(rr_u64(obj+RR_OFF_VIEWS_CHARACTERS)))"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3714,
+     "code": ": q->updater ? (views_updater_struct(obj,q->needle) && PL(rr_u64(obj+RR_OFF_VIEWS_CHARACTERS)))"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4090,
+     "code": "static uint32_t g_views_chars_off = RR_OFF_VIEWS_CHARACTERS;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VIEWS_CARS",
+   "key": "BattleEntitiesUpdater._carEntityViews",
+   "old": 280,
+   "new": 280,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, CarEntityView> _carEntityViews",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 89,
+     "code": "#define RR_OFF_VIEWS_CARS                0x118u  /* Game.Battle.BattleEntitiesUpdater._carEntityViews */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5294,
+     "code": "uint64_t dict=rr_u64(updater+(kind?RR_OFF_VIEWS_HELICOPTERS:RR_OFF_VIEWS_CARS)), entries=0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_VIEWS_HELICOPTERS",
+   "key": "BattleEntitiesUpdater._helicopterEntityViews",
+   "old": 288,
+   "new": 288,
+   "delta": 0,
+   "decl": "private readonly Dictionary<int, HelicopterEntityView> _helicopterEntityViews",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 90,
+     "code": "#define RR_OFF_VIEWS_HELICOPTERS         0x120u  /* Game.Battle.BattleEntitiesUpdater._helicopterEntityViews */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5294,
+     "code": "uint64_t dict=rr_u64(updater+(kind?RR_OFF_VIEWS_HELICOPTERS:RR_OFF_VIEWS_CARS)), entries=0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_AIM_BATTLE",
+   "key": "BattleAimTargetUpdater._battleEntitiesModel",
+   "old": 48,
+   "new": 48,
+   "delta": 0,
+   "decl": "private readonly IBattleEntitiesModel _battleEntitiesModel",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 91,
+     "code": "#define RR_OFF_AIM_BATTLE                0x30u  /* Game.Battle.Entities.Player.Updaters.BattleAimTargetUpdater._battleEntitiesModel */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 2843,
+     "code": "rr_u64(g_aim_updater + RR_OFF_AIM_BATTLE) == roots.battle))"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3081,
+     "code": "if (PL(g_aim_updater) && (rr_u64(g_aim_updater + RR_OFF_AIM_BATTLE) != g_battle ||"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3700,
+     "code": "uint64_t off=q->updater==2?RR_OFF_AIM_BATTLE:q->updater==3?RR_OFF_VIEWS_MODEL"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6938,
+     "code": "rr_u64(aim+RR_OFF_AIM_BATTLE)==g_battle && class_named(rr_u64(aim),\"BattleAimTargetUpdater\")) {"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_AIM_BRAIN",
+   "key": "BattleAimTargetUpdater._cinemachineBrain",
+   "old": 72,
+   "new": 72,
+   "delta": 0,
+   "decl": "private readonly CinemachineBrain _cinemachineBrain",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 92,
+     "code": "#define RR_OFF_AIM_BRAIN                 0x48u  /* Game.Battle.Entities.Player.Updaters.BattleAimTargetUpdater._cinemachineBrain */"
+    },
+    {
+     "file": "rr_fov.c",
+     "line": 48,
+     "code": "brain = rr_u64(aim + RR_OFF_AIM_BRAIN);"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3709,
+     "code": "class_named(rr_u64(rr_u64(obj+RR_OFF_AIM_BRAIN)),\"CinemachineBrain\"))"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 6939,
+     "code": "uint64_t brain = rr_u64(aim+RR_OFF_AIM_BRAIN);"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "macro": "RR_OFF_VOICE_HIDE_ID",
+   "key": "VoiceChatBattleParticipantModel.HideObjectEntityId",
+   "old": 100,
+   "decl": "private int <HideObjectEntityId>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 52,
+     "code": "#define RR_OFF_VOICE_HIDE_ID             0x64u  /* Game.Battle.VoiceChat.VoiceChatBattleParticipantModel.HideObjectEntityId */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 128,
+     "code": "!rr_hide_string(rr_u64(p+RR_OFF_VOICE_USER_ID),user,sizeof(user))||strcmp(key,user)||!rr_read(p+RR_OFF_VOICE_HIDE_ID,&hide,4)||hide<-1)return 0;"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 138,
+     "code": "!rr_read(p+RR_OFF_VOICE_HIDE_ID,&again,4)||again!=hide||rr_u64(node+0x18)!=p)return 0;"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOT_DATA",
+   "key": "BattleCharacterSlotModel._data_1",
+   "old": 16,
+   "decl": "private readonly BattleCharacterSlotData _data",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 56,
+     "code": "#define RR_OFF_SLOT_DATA                 0x10u  /* Models.Models.BattleCharacterSlots.BattleCharacterSlotModel._data */"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 89,
+     "code": "uint64_t data=rr_u64(slot+RR_OFF_SLOT_DATA);"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 135,
+     "code": "uint64_t data=rr_u64(slot->model+RR_OFF_SLOT_DATA),value=rr_u64(data+RR_OFF_SLOT_ENTITY_ID);"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SLOT_NICKNAME",
+   "key": "BattleCharacterSlotData.Nickname",
+   "old": 48,
+   "decl": "private readonly IPrimitiveData<string> <Nickname>k__BackingField",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 59,
+     "code": "#define RR_OFF_SLOT_NICKNAME             0x20u  /* BattleCharacterSlotModel.Nickname (managed string, no ref hop) */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 3972,
+     "code": "if (name_try_string(rr_u64(slot + RR_OFF_SLOT_NICKNAME), out, n)) return 1;"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 4034,
+     "code": "uint64_t ref = rr_u64(slot + RR_OFF_SLOT_NICKNAME);"
+    },
+    {
+     "file": "rr_hiding.h",
+     "line": 100,
+     "code": "value=rr_u64(slot+RR_OFF_SLOT_NICKNAME);u_string(value,item->name,sizeof(item->name));"
+    }
+   ]
+  },
+  {
+   "macro": "RR_OFF_SEATS_DATA",
+   "key": "VehicleSeatsModel._data_1",
+   "old": 16,
+   "decl": "private readonly ReferenceMapData<VehicleSeatSlotDescription, VehicleSeatData> _data",
+   "usage": [
+    {
+     "file": "robrun_sdk_offsets.h",
+     "line": 64,
+     "code": "#define RR_OFF_SEATS_DATA                0x10u  /* Models.Models.VehicleSeats.VehicleSeatsModel._data */"
+    },
+    {
+     "file": "rr_game.c",
+     "line": 5238,
+     "code": "uint64_t map=rr_u64(seats+RR_OFF_SEATS_DATA);"
+    }
+   ]
+  }
+ ],
+ "moved": [],
+ "newFields": [
+  {
+   "cls": "WorldModel",
+   "field": "Location",
+   "offset": 16
+  },
+  {
+   "cls": "WorldModel",
+   "field": "Grids",
+   "offset": 24
+  },
+  {
+   "cls": "WorldModel",
+   "field": "ContentCache",
+   "offset": 32
+  },
+  {
+   "cls": "WorldModel",
+   "field": "PhysicsScene",
+   "offset": 40
+  },
+  {
+   "cls": "WorldModel",
+   "field": "BattleDataCollections",
+   "offset": 48
+  },
+  {
+   "cls": "WorldModel",
+   "field": "PhysicsBodies",
+   "offset": 64
+  },
+  {
+   "cls": "WorldModel",
+   "field": "Teleport",
+   "offset": 72
+  },
+  {
+   "cls": "WorldModel",
+   "field": "Event",
+   "offset": 80
+  },
+  {
+   "cls": "WorldModel",
+   "field": "SafeZone",
+   "offset": 88
+  },
+  {
+   "cls": "WorldModel",
+   "field": "Vehicles",
+   "offset": 96
+  },
+  {
+   "cls": "WorldModel",
+   "field": "WaterZones",
+   "offset": 104
+  },
+  {
+   "cls": "WorldModel",
+   "field": "WorldInterruptModel",
+   "offset": 112
+  },
+  {
+   "cls": "WorldModel",
+   "field": "RaycastModel",
+   "offset": 120
+  },
+  {
+   "cls": "WorldModel",
+   "field": "SphereCastModel",
+   "offset": 128
+  },
+  {
+   "cls": "WorldModel",
+   "field": "ChangeSubscribeEntityModel",
+   "offset": 136
+  },
+  {
+   "cls": "WorldModel",
+   "field": "InteractRaycastModel",
+   "offset": 144
+  },
+  {
+   "cls": "WorldModel",
+   "field": "PhysicsBroadPhaseCallback",
+   "offset": 152
+  },
+  {
+   "cls": "WorldModel",
+   "field": "PhysicsNarrowPhaseCallback",
+   "offset": 160
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_notSpawnedBattleCharacters",
+   "offset": 16
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_accessEntities",
+   "offset": 40
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_securityAlarms",
+   "offset": 48
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_kinematicObjectsControllers",
+   "offset": 80
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_breakableColliderSets",
+   "offset": 112
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_openCloseRequests",
+   "offset": 120
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_unlockEntities",
+   "offset": 128
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_breachEntities",
+   "offset": 136
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_metalDetectors",
+   "offset": 144
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_staticLootObjects",
+   "offset": 152
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_randomLootObjects",
+   "offset": 160
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_interactEntities",
+   "offset": 168
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_lootNodes",
+   "offset": 176
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_securityPanels",
+   "offset": 184
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleTrunks",
+   "offset": 192
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargos",
+   "offset": 200
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_collectionCargos",
+   "offset": 208
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_collections",
+   "offset": 216
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoOpenWorkbenches",
+   "offset": 224
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoOpenWorkbenchSlots",
+   "offset": 232
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoExchangeWorkbenches",
+   "offset": 240
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoExchangeWorkbenchSlots",
+   "offset": 248
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildingCargos",
+   "offset": 256
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_subscribeEntities",
+   "offset": 264
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_safeDoors",
+   "offset": 272
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_safeClosePanels",
+   "offset": 280
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vigilantNpc",
+   "offset": 288
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_storages",
+   "offset": 296
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_storageInventories",
+   "offset": 304
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotContainerInventories",
+   "offset": 312
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotContainers",
+   "offset": 320
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_shelvings",
+   "offset": 328
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plots",
+   "offset": 336
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_moneyWorkbenches",
+   "offset": 344
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_lootInventories",
+   "offset": 352
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_containerInventories",
+   "offset": 360
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleLootInventories",
+   "offset": 368
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoOpenWorkbenchSlotInventories",
+   "offset": 376
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_bollards",
+   "offset": 384
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleSpawnerModel",
+   "offset": 392
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildings",
+   "offset": 400
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_enterLeaveVehicleRequests",
+   "offset": 408
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_grenades",
+   "offset": 416
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoInventorySlots",
+   "offset": 424
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoExchangers",
+   "offset": 440
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_playerObservers",
+   "offset": 448
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_settlementCashModels",
+   "offset": 456
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotVehicles",
+   "offset": 464
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotCars",
+   "offset": 472
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotHelicopters",
+   "offset": 480
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotVehicleTrunks",
+   "offset": 488
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleTrunkInventories",
+   "offset": 496
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotBuilderSlots",
+   "offset": 504
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_carGarages",
+   "offset": 512
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_helicopterGarages",
+   "offset": 520
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_locationDoors",
+   "offset": 528
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderDoors",
+   "offset": 536
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_furnitureLoots",
+   "offset": 544
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_furnitureLootEntityInventories",
+   "offset": 552
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_furnitureLootInventories",
+   "offset": 560
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildingLoots",
+   "offset": 568
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderLootEntityInventories",
+   "offset": 576
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderLootInventories",
+   "offset": 584
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_windowBlindsModel",
+   "offset": 592
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cumulativeChargersModel",
+   "offset": 600
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_locationEventCargoSpawnPoints",
+   "offset": 608
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cashLootNodes",
+   "offset": 616
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_pointsOfInterest",
+   "offset": 624
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_defenseBlockPublicModels",
+   "offset": 632
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_defenseBlockPrivateModels",
+   "offset": 640
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_waterZones",
+   "offset": 648
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_firstAidCabinetModels",
+   "offset": 656
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_holdingCells",
+   "offset": 664
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buyers",
+   "offset": 672
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buyerInventories",
+   "offset": 680
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_copEquipBoxes",
+   "offset": 688
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_copRewardBoxes",
+   "offset": 696
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoProductionWorkbenches",
+   "offset": 704
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoProductionWorkbenchResultCargoSlots",
+   "offset": 712
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoChargeWorkbenches",
+   "offset": 720
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cryptoWorkbenchPublicModels",
+   "offset": 728
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cryptoWorkbenchPrivateModels",
+   "offset": 736
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_architectTables",
+   "offset": 744
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotLoots",
+   "offset": 752
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotLaunderingCables",
+   "offset": 760
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_personalRepositoryModels",
+   "offset": 768
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_policeBadgeRepositoryModels",
+   "offset": 776
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_lootableObjectGroups",
+   "offset": 784
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_bots",
+   "offset": 792
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_alarmLocationDescription",
+   "offset": 800
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_locationContainers",
+   "offset": 808
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_locationBreakableColliderSets",
+   "offset": 816
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_breakableColliderModels",
+   "offset": 824
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vigilantNpcBuildings",
+   "offset": 832
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildingsByLootNodes",
+   "offset": 840
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildingsByCumulativeChargers",
+   "offset": 848
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_lootObjectsBuildings",
+   "offset": 856
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoBuildings",
+   "offset": 864
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_safeDoorBuildings",
+   "offset": 872
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_securityAlarmBuildings",
+   "offset": 880
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_locationBuildings",
+   "offset": 888
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_slotPlotModels",
+   "offset": 896
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotSlotByEntity",
+   "offset": 904
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_containerByInventory",
+   "offset": 912
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buyerByInventory",
+   "offset": 920
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoOpenWorkbenchSlotByInventory",
+   "offset": 928
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_storageByInventory",
+   "offset": 936
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotContainerByInventory",
+   "offset": 944
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoOpenWorkbenchBySlot",
+   "offset": 952
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_npcDescriptions",
+   "offset": 960
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoInventorySlotIds",
+   "offset": 968
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleTrunkInventoriesModelByCargoInventorySlot",
+   "offset": 976
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_vehicleLootInventoryByCargoInventorySlot",
+   "offset": 984
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoSellers",
+   "offset": 992
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_planningBoardDescriptions",
+   "offset": 1000
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_outbuildingByPlotCar",
+   "offset": 1008
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_outbuildingByPlotHelicopter",
+   "offset": 1016
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_outbuildingByCargoProductionWorkbench",
+   "offset": 1024
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_furnitureLootInventoryByPageInventory",
+   "offset": 1032
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_furnitureLootInventoryByCargoInventorySlot",
+   "offset": 1040
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderLootInventoryByPageInventory",
+   "offset": 1048
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderLootInventoryByCargoInventorySlot",
+   "offset": 1056
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_buildingLootByInventory",
+   "offset": 1064
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_builderLootInventoryOwnerPositions",
+   "offset": 1072
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_plotBuilderSlotsEntityIdToParentSlotsEntityId",
+   "offset": 1080
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_shelvingByCargoInventorySlot",
+   "offset": 1088
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_defenseBlockPublicModelsByEntity",
+   "offset": 1096
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_barterTraders",
+   "offset": 1104
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_characterLaunderers",
+   "offset": 1112
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cashWithdrawal",
+   "offset": 1120
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_bankManagers",
+   "offset": 1128
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_cargoProductionWorkbenchByResultCargoSlot",
+   "offset": 1136
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "_rouletteModels",
+   "offset": 1144
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "NotSpawnedBattleCharacters",
+   "offset": 1152
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BattleCharacters",
+   "offset": 1160
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Containers",
+   "offset": 1168
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "AccessEntities",
+   "offset": 1176
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Loots",
+   "offset": 1184
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleLoots",
+   "offset": 1192
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Doors",
+   "offset": 1200
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "KinematicObjectsControllers",
+   "offset": 1208
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Vehicles",
+   "offset": 1216
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Cars",
+   "offset": 1224
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Helicopters",
+   "offset": 1232
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BreakableColliderSets",
+   "offset": 1240
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Buildings",
+   "offset": 1248
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "MetalDetectors",
+   "offset": 1256
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "StaticLootObjects",
+   "offset": 1264
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "RandomLootObjects",
+   "offset": 1272
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LootNodes",
+   "offset": 1280
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SecurityPanels",
+   "offset": 1288
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleTrunks",
+   "offset": 1296
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Cargos",
+   "offset": 1304
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CollectionCargos",
+   "offset": 1312
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Collections",
+   "offset": 1320
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "MoneyWorkbenches",
+   "offset": 1328
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoOpenWorkbenches",
+   "offset": 1336
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoOpenWorkbenchSlots",
+   "offset": 1344
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoExchangeWorkbenches",
+   "offset": 1352
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoExchangeWorkbenchSlots",
+   "offset": 1360
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuildingCargos",
+   "offset": 1368
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Storages",
+   "offset": 1376
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "StorageInventories",
+   "offset": 1384
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotContainerInventories",
+   "offset": 1392
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotContainers",
+   "offset": 1400
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Shelvings",
+   "offset": 1408
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "HideObjects",
+   "offset": 1416
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlayerObservers",
+   "offset": 1424
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "OpenCloseRequests",
+   "offset": 1432
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "UnlockEntities",
+   "offset": 1440
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BreachEntities",
+   "offset": 1448
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "EnterLeaveVehicleRequests",
+   "offset": 1456
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "InteractEntities",
+   "offset": 1464
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SubscribeEntities",
+   "offset": 1472
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SafeDoors",
+   "offset": 1480
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SafeClosePanels",
+   "offset": 1488
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VigilantNpc",
+   "offset": 1496
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SecurityAlarms",
+   "offset": 1504
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Plots",
+   "offset": 1512
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LootInventories",
+   "offset": 1520
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "ContainerInventories",
+   "offset": 1528
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleLootInventories",
+   "offset": 1536
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoOpenWorkbenchSlotInventories",
+   "offset": 1544
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Bollards",
+   "offset": 1552
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleSpawners",
+   "offset": 1560
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Grenades",
+   "offset": 1568
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoInventorySlots",
+   "offset": 1576
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoExchangers",
+   "offset": 1584
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotBuilderSlots",
+   "offset": 1592
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuildingLootByInventory",
+   "offset": 1600
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotBuilderSlotsEntityIdToParentSlotsEntityId",
+   "offset": 1608
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SettlementCashModels",
+   "offset": 1616
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotVehicles",
+   "offset": 1624
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotCars",
+   "offset": 1632
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotHelicopters",
+   "offset": 1640
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotVehicleTrunks",
+   "offset": 1648
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleTrunkInventories",
+   "offset": 1656
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CarGarages",
+   "offset": 1664
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "HelicopterGarages",
+   "offset": 1672
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationDoors",
+   "offset": 1680
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuilderDoors",
+   "offset": 1688
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FurnitureLoots",
+   "offset": 1696
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FurnitureLootEntityInventories",
+   "offset": 1704
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FurnitureLootInventories",
+   "offset": 1712
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuildingLoots",
+   "offset": 1720
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuilderLootEntityInventories",
+   "offset": 1728
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuilderLootInventories",
+   "offset": 1736
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CumulativeChargers",
+   "offset": 1744
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "WaterZones",
+   "offset": 1752
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationEventCargoSpawnPoints",
+   "offset": 1760
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CashLootNodes",
+   "offset": 1768
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PointsOfInterest",
+   "offset": 1776
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "DefenseBlockPublicModels",
+   "offset": 1784
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "DefenseBlockPrivateModels",
+   "offset": 1792
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "DefenseBlockPublicModelsByEntity",
+   "offset": 1800
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FirstAidCabinetModels",
+   "offset": 1808
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "HoldingCells",
+   "offset": 1816
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "Buyers",
+   "offset": 1824
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuyerInventories",
+   "offset": 1832
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CopEquipBoxes",
+   "offset": 1840
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CopRewardBoxes",
+   "offset": 1848
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoProductionWorkbenches",
+   "offset": 1856
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoProductionWorkbenchResultCargoSlots",
+   "offset": 1864
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoChargeWorkbenches",
+   "offset": 1872
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CryptoWorkbenchPublicModels",
+   "offset": 1880
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CryptoWorkbenchPrivateModels",
+   "offset": 1888
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "ArchitectTables",
+   "offset": 1896
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotLoots",
+   "offset": 1904
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotLaunderingCables",
+   "offset": 1912
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PersonalRepositories",
+   "offset": 1920
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PoliceBadgeRepositories",
+   "offset": 1928
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LootableObjectGroups",
+   "offset": 1936
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationContainers",
+   "offset": 1944
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationBreakableColliderSets",
+   "offset": 1952
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BreakableColliderModels",
+   "offset": 1960
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationSecurityAlarms",
+   "offset": 1968
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VigilantNpcBuildings",
+   "offset": 1976
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuildingsByLootNodes",
+   "offset": 1984
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuildingsByCumulativeChargers",
+   "offset": 1992
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LootObjectsBuildings",
+   "offset": 2000
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoBuildings",
+   "offset": 2008
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SafeDoorBuildings",
+   "offset": 2016
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SecurityAlarmBuildings",
+   "offset": 2024
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "LocationBuildings",
+   "offset": 2032
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "SlotPlotModels",
+   "offset": 2040
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotSlotByEntity",
+   "offset": 2048
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "ContainerByInventory",
+   "offset": 2056
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuyerByInventory",
+   "offset": 2064
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoOpenWorkbenchSlotByInventory",
+   "offset": 2072
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "StorageByInventory",
+   "offset": 2080
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlotContainerByInventory",
+   "offset": 2088
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoOpenWorkbenchBySlot",
+   "offset": 2096
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "NpcDescriptions",
+   "offset": 2104
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoInventorySlotIds",
+   "offset": 2112
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleTrunkInventoriesModelByCargoInventorySlot",
+   "offset": 2120
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "VehicleLootInventoryByCargoInventorySlot",
+   "offset": 2128
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoSellers",
+   "offset": 2136
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "PlanningBoardDescriptions",
+   "offset": 2144
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "OutbuildingByPlotCar",
+   "offset": 2152
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "OutbuildingByPlotHelicopter",
+   "offset": 2160
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "OutbuildingByCargoProductionWorkbench",
+   "offset": 2168
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FurnitureLootInventoryByPageInventory",
+   "offset": 2176
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "FurnitureLootInventoryByCargoInventorySlot",
+   "offset": 2184
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuilderLootInventoryByPageInventory",
+   "offset": 2192
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BuilderLootInventoryByCargoInventorySlot",
+   "offset": 2200
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "ShelvingByCargoInventorySlot",
+   "offset": 2208
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BarterTraders",
+   "offset": 2216
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CharacterLaunderers",
+   "offset": 2224
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CashWithdrawal",
+   "offset": 2232
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "BankManagers",
+   "offset": 2240
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "CargoProductionWorkbenchByResultCargoSlot",
+   "offset": 2248
+  },
+  {
+   "cls": "WorldEntitiesModel",
+   "field": "RouletteModels",
+   "offset": 2256
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Events",
+   "offset": 24
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "GroundedEvent",
+   "offset": 32
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "SwimmingStartEvent",
+   "offset": 40
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "EnteredDeepWaterEvent",
+   "offset": 48
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "BodyIdModel",
+   "offset": 80
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "LastPositionModel",
+   "offset": 104
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ReplicatedLookDirection",
+   "offset": 120
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "TurningModel",
+   "offset": 128
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "LastLookDirection",
+   "offset": 136
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "InputsModel",
+   "offset": 144
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Input",
+   "offset": 152
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "LastInput",
+   "offset": 160
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "MoveInput",
+   "offset": 168
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "LookDirectionInput",
+   "offset": 176
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Velocity",
+   "offset": 184
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "FireModel",
+   "offset": 192
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CharacterControllerState",
+   "offset": 200
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CharacterControllerGroundModel",
+   "offset": 208
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "GroundConstraintsModel",
+   "offset": 216
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "WaterConstraintsModel",
+   "offset": 224
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CharacterControllerWaterModel",
+   "offset": 232
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ShotArgsModel",
+   "offset": 248
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ShotResultModel",
+   "offset": 256
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ShotInterpolationModel",
+   "offset": 264
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "DamageImmuneModel",
+   "offset": 272
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "MoveDirectionModel",
+   "offset": 280
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "HitBoxAccess",
+   "offset": 288
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "HitBoxId",
+   "offset": 296
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "SkeletonAnimationModel",
+   "offset": 304
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Animator",
+   "offset": 320
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "IsSprintingModel",
+   "offset": 328
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "WeaponReload",
+   "offset": 344
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "QuickSlotSelectProgress",
+   "offset": 360
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ItemInHandsModel",
+   "offset": 368
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ExitModel",
+   "offset": 376
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CharacterSpeedModel",
+   "offset": 384
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ItemActionProcess",
+   "offset": 392
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ThrowItem",
+   "offset": 400
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "PhysicsContactEvents",
+   "offset": 408
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "UsableItemModel",
+   "offset": 416
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ThrowableItemModel",
+   "offset": 424
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "EnterLeaveVehicleRequestModel",
+   "offset": 432
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "HasArmor",
+   "offset": 440
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Nickname",
+   "offset": 448
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "WeaponClickTickIndex",
+   "offset": 456
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CarInput",
+   "offset": 472
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "HelicopterInput",
+   "offset": 480
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "RigidBodyEnabled",
+   "offset": 496
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ArmedModel",
+   "offset": 512
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "IsBackgroundReload",
+   "offset": 520
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "Role",
+   "offset": 528
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "RestoreHealthModel",
+   "offset": 536
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ChangeRoleTickIndexModel",
+   "offset": 544
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "DeserterModel",
+   "offset": 552
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "DesiredYawModel",
+   "offset": 560
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CustomizationModel",
+   "offset": 568
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CustomizationVersionModel",
+   "offset": 576
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "AoiModel",
+   "offset": 584
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "SurrenderCommandModel",
+   "offset": 592
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ArrestTargetModel",
+   "offset": 600
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "BecomeRobberModel",
+   "offset": 616
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "RobberInventoryCostModel",
+   "offset": 624
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ThreatenTs",
+   "offset": 632
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "LootNotification",
+   "offset": 640
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ShotDebugInfoModel",
+   "offset": 648
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "MeleeAttackModel",
+   "offset": 656
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CenterPosition",
+   "offset": 664
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "KnockoutModel",
+   "offset": 672
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "RevivalModel",
+   "offset": 680
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "SubscribeEntities",
+   "offset": 688
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "RoleTimeModel",
+   "offset": 696
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ClientNotifications",
+   "offset": 704
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "BreakColliderModel",
+   "offset": 712
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CopCustomizeModel",
+   "offset": 720
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "KnockdownModel",
+   "offset": 728
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "KnockdownLeaveStateModel",
+   "offset": 736
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "EmotionModel",
+   "offset": 744
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CargoModel",
+   "offset": 752
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ValidationModel",
+   "offset": 760
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "BlindedEffectModel",
+   "offset": 768
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "YawTowardsWorldObjectsModel",
+   "offset": 776
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CurrentWeaponSkin",
+   "offset": 784
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "SurrenderStateModel",
+   "offset": 792
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "CapsuleColliderParams",
+   "offset": 800
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ImmuneStateModel",
+   "offset": 808
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "IsLeftShoulderView",
+   "offset": 816
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "HasMovementIntention",
+   "offset": 824
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "BribeModel",
+   "offset": 832
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "ProlongedInteractionModel",
+   "offset": 840
+  },
+  {
+   "cls": "BattleCharacterModel",
+   "field": "TimeFalling",
+   "offset": 848
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Position",
+   "offset": 40
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "LookDirection",
+   "offset": 48
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Rx",
+   "offset": 56
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Ry",
+   "offset": 64
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Rz",
+   "offset": 72
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "TurningStartTs",
+   "offset": 80
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "TurningToLeft",
+   "offset": 88
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "TurningOriginalYaw",
+   "offset": 96
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsFiring",
+   "offset": 104
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ShotEndTs",
+   "offset": 112
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "CharacterControllerState",
+   "offset": 120
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "GroundSurfaceType",
+   "offset": 128
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsSprinting",
+   "offset": 136
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ReloadState",
+   "offset": 144
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ReloadEndTs",
+   "offset": 152
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsBackgroundReload",
+   "offset": 160
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsCrouching",
+   "offset": 168
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "CrouchTransitionEndTs",
+   "offset": 176
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "QuickSlotSelectTs",
+   "offset": 192
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ItemActionType",
+   "offset": 200
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ItemActionCastProcess",
+   "offset": 208
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ItemActionProcessEndTs",
+   "offset": 216
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsDead",
+   "offset": 224
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "WeaponClickTickIndex",
+   "offset": 232
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "VehicleEntityId",
+   "offset": 240
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "VehicleSeatSlot",
+   "offset": 248
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "BattleStance",
+   "offset": 256
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsArmed",
+   "offset": 264
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Customization",
+   "offset": 272
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "CustomizationVersion",
+   "offset": 280
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "SurrenderTs",
+   "offset": 288
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "SurrenderCommandTs",
+   "offset": 296
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ArrestTs",
+   "offset": 304
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ArrestState",
+   "offset": 312
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "UncuffBySomeoneTs",
+   "offset": 320
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ThreatenTs",
+   "offset": 328
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "MeleeAttackHitTs",
+   "offset": 336
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "KnockoutEndTs",
+   "offset": 344
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "KnockoutPhase",
+   "offset": 352
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "KnockoutHitDirectionSectorIndex",
+   "offset": 360
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ReviveEndTs",
+   "offset": 368
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "BreakColliderHitTs",
+   "offset": 376
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "CopCustomize",
+   "offset": 384
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "KnockdownEndTs",
+   "offset": 392
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsKnockedForward",
+   "offset": 400
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "EmotionEndTs",
+   "offset": 408
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Emotion",
+   "offset": 416
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ProlongedInteractionEntityId",
+   "offset": 424
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ProlongedInteractionEndTs",
+   "offset": 432
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "MutuallyExclusiveProcess",
+   "offset": 440
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "Cargo",
+   "offset": 448
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "BlindedEffect",
+   "offset": 456
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "CurrentWeaponSkin",
+   "offset": 464
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "AnimatorState",
+   "offset": 472
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "AnimatorLastMotionTime",
+   "offset": 480
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "AnimatorNativeMotionTimeLastUpdateTs",
+   "offset": 488
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "AnimatorNativeMotionTimeDuration",
+   "offset": 496
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "AnimatorNativeMotionTimeValueQuantized",
+   "offset": 504
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "ImmuneEndTs",
+   "offset": 512
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "IsLeftShoulderView",
+   "offset": 520
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "HasMovementIntention",
+   "offset": 528
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "BribeCoinsAmount",
+   "offset": 536
+  },
+  {
+   "cls": "BattleCharacterCommonData",
+   "field": "TimeFalling",
+   "offset": 544
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "InventoryItems",
+   "offset": 32
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "EquipSlotsDelays",
+   "offset": 40
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "EquipIntentionAfterEquipDelay",
+   "offset": 48
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "IndexRollback",
+   "offset": 64
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "DamageData",
+   "offset": 72
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "SprintTransitionEndTs",
+   "offset": 80
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "SprintCooldownEndTs",
+   "offset": 88
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ReloadIntention",
+   "offset": 96
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "TargetAiming",
+   "offset": 104
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "Aiming",
+   "offset": 112
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "AimStateEndTs",
+   "offset": 120
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "AimCooldownEndTs",
+   "offset": 128
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "AimState",
+   "offset": 136
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "AimMode",
+   "offset": 144
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "HitsMask",
+   "offset": 152
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "HitsTs",
+   "offset": 160
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "NonLethalHitTs",
+   "offset": 168
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "Seed",
+   "offset": 176
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "WeaponSpread",
+   "offset": 184
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "CrouchIntention",
+   "offset": 192
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "SelectedQuickSlot",
+   "offset": 200
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "CheatSprintEnabled",
+   "offset": 208
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "MovementInertiaDisabledByCheat",
+   "offset": 216
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "VehicleLeaveTs",
+   "offset": 224
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ContextMenuUseItemActionType",
+   "offset": 232
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ItemUseRememberedQuickSlot",
+   "offset": 240
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ItemUseTargetInventorySlot",
+   "offset": 248
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "InventoryUseItemTs",
+   "offset": 256
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ParamItemActionType",
+   "offset": 264
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ParamSourceInventorySlot",
+   "offset": 272
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ParamSourcePocketSlot",
+   "offset": 280
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ParamTargetInventorySlot",
+   "offset": 288
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ParamTargetEquipSlot",
+   "offset": 296
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "CopInfo",
+   "offset": 304
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "HideObjectEntityId",
+   "offset": 312
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "SurrenderCooldownTs",
+   "offset": 320
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "TeleportTs",
+   "offset": 328
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "InteractEntityId",
+   "offset": 336
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "LastQuickSlot",
+   "offset": 344
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "IsLastQuickSlotEmptyHands",
+   "offset": 352
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "FallDamageTrackActive",
+   "offset": 360
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "FallDamageTrackStartPositionY",
+   "offset": 368
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "UsableItemCooldown",
+   "offset": 376
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "ThrowableItemCooldown",
+   "offset": 384
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "TimeEffects",
+   "offset": 392
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "LastBlindedStateStartTickIndex",
+   "offset": 400
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "MainMenuExitTs",
+   "offset": 408
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "MainMenuExitReason",
+   "offset": 416
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "CharacterControllerData",
+   "offset": 424
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "CharacterControllerWaterZoneEntityIdByCollision",
+   "offset": 432
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "DamageZoneEffect",
+   "offset": 440
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "StaminaDirectionChangeTs",
+   "offset": 448
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "StaminaDirectionChangeAmount",
+   "offset": 456
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "StaminaDecreaseDirection",
+   "offset": 464
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "DetentionPoints",
+   "offset": 472
+  },
+  {
+   "cls": "BattleCharacterPrivateData",
+   "field": "DetentionPointDecreaseTs",
+   "offset": 480
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "ShotPosition",
+   "offset": 32
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "ShotDirection",
+   "offset": 40
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "ShotWeapon",
+   "offset": 48
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "VehicleType",
+   "offset": 64
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "MeleeAttackSurfaceHit",
+   "offset": 72
+  },
+  {
+   "cls": "BattleCharacterPublicData",
+   "field": "Nickname",
+   "offset": 80
+  },
+  {
+   "cls": "BattleCharacterStateModel",
+   "field": "_isDeadModel",
+   "offset": 16
+  },
+  {
+   "cls": "BattleCharacterStateModel",
+   "field": "_inVehicleModel",
+   "offset": 24
+  },
+  {
+   "cls": "BattleCharacterStateModel",
+   "field": "_arrestTargetModel",
+   "offset": 40
+  },
+  {
+   "cls": "BattleCharacterStateModel",
+   "field": "_knockoutModel",
+   "offset": 48
+  },
+  {
+   "cls": "BattleCharacterStateModel",
+   "field": "_characterControllerState",
+   "offset": 56
+  },
+  {
+   "cls": "BattleCameraModel",
+   "field": "_flip",
+   "offset": 0
+  },
+  {
+   "cls": "BattleCameraModel",
+   "field": "LookAtCameraOrientation",
+   "offset": 44
+  },
+  {
+   "cls": "CrouchModel",
+   "field": "_transitionEndTs",
+   "offset": 24
+  },
+  {
+   "cls": "CrouchModel",
+   "field": "_transitionTime",
+   "offset": 32
+  },
+  {
+   "cls": "BattleStanceModel",
+   "field": "_battleCharacterSkeletonDeformationDescription",
+   "offset": 16
+  },
+  {
+   "cls": "BattleStanceModel",
+   "field": "EndTs",
+   "offset": 32
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ReadyCheckStatusModel",
+   "offset": 24
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "Vehicles",
+   "offset": 32
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "LastKnockoutTickIndex",
+   "offset": 40
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "LastKillTickIndex",
+   "offset": 48
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "MapMarkModel",
+   "offset": 56
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "VehiclesData",
+   "offset": 64
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "LastSpawnVehicleTs",
+   "offset": 72
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PingMarkModel",
+   "offset": 80
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "GatherSettlementCollectionsModel",
+   "offset": 88
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsVehicleTrunkEmpty",
+   "offset": 96
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsCarUpgradesEmpty",
+   "offset": 104
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SuicideTs",
+   "offset": 112
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SelectedWeaponQuickSlotModel",
+   "offset": 120
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CryptoCoinsModel",
+   "offset": 128
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CoinsModel",
+   "offset": 136
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CoinsAccessModel",
+   "offset": 144
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "VipModel",
+   "offset": 152
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "DeathModel",
+   "offset": 160
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ArrestingCopModel",
+   "offset": 168
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "MovePlotCooldownEndTs",
+   "offset": 176
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "VehicleMapTransformModel",
+   "offset": 184
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsChangingSpot",
+   "offset": 192
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "GetLocationClanConquestObjectsCooldownEndTs",
+   "offset": 200
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "EmotionSlotsModel",
+   "offset": 208
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedEmotionsModel",
+   "offset": 216
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "WeaponSkinsModel",
+   "offset": 224
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedWeaponSkinsModel",
+   "offset": 232
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedCharacterBodiesSkins",
+   "offset": 240
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedCharacterFBodiesSkins",
+   "offset": 248
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedCharacterBagsSkins",
+   "offset": 256
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedCharacterMasksSkins",
+   "offset": 264
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedCharacterKeychainsSkins",
+   "offset": 272
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "OwnedShopPacks",
+   "offset": 280
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ShopPackOwnership",
+   "offset": 288
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BattlePassModel",
+   "offset": 296
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BattlePassAwards",
+   "offset": 304
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsVehicleLootDroppedOnPlayerLeave",
+   "offset": 312
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ChangePlotVehicleExpiringResource",
+   "offset": 320
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PartyVehicleExitModel",
+   "offset": 328
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "LocationVehicleModel",
+   "offset": 336
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SendMessageInChatExpiringResource",
+   "offset": 344
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "RespawnCooldownEndTs",
+   "offset": 352
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "RoleDeathStreaksModel",
+   "offset": 360
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "TattoosModel",
+   "offset": 368
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CrimesModel",
+   "offset": 376
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ImprisonmentYears",
+   "offset": 384
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ClaimedImprisonmentYears",
+   "offset": 392
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PrisonEnterType",
+   "offset": 400
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "RealmAssetsValues",
+   "offset": 408
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsRealmSessionConvertedToYears",
+   "offset": 416
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BeforePrisonRealmImprisonmentYears",
+   "offset": 424
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "ImprisonmentYearsDailyLimit",
+   "offset": 432
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsDebtPaid",
+   "offset": 440
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsDebtImprisonmentYearsBonusUsed",
+   "offset": 448
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BattlePassPoints",
+   "offset": 456
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BattlePassPointsOverflowToggle",
+   "offset": 464
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "TutorialStep",
+   "offset": 472
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "TutorialLastStepTs",
+   "offset": 480
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PoliceCarBreachState",
+   "offset": 488
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "UpgradesHolderCarEntityId",
+   "offset": 496
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CarUpgradesHolderType",
+   "offset": 504
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsPlayerKickedFromClanBattle",
+   "offset": 512
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PersonalDisconnectTs",
+   "offset": 520
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SelfSector",
+   "offset": 528
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "FirstAidCabinets",
+   "offset": 536
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopSalary",
+   "offset": 544
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "HoldingCell",
+   "offset": 552
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "RobberAuthorityModel",
+   "offset": 560
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SpawnedVehicleModel",
+   "offset": 568
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "TargetBattleModel",
+   "offset": 576
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "IsCopRewardBoxEmpty",
+   "offset": 584
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopRewardBoxEntityId",
+   "offset": 592
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopPreset",
+   "offset": 600
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopPresetIsFree",
+   "offset": 608
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "InventoryBackupModel",
+   "offset": 616
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BackupInventoryPoliceBadgesModel",
+   "offset": 624
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "WantedPoints",
+   "offset": 632
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopCryBuffEndTs",
+   "offset": 640
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopSirenBuffEndTs",
+   "offset": 648
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopSirenBuffTargetCarId",
+   "offset": 656
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopReinforcementBuffEndTs",
+   "offset": 664
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "EOSModel",
+   "offset": 672
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "UnlockedVendorTreeNodes",
+   "offset": 680
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "GetLockedVendorTreeNodesPriceItemsCountExpiringResource",
+   "offset": 688
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "GetCashItemsCountExpiringResource",
+   "offset": 696
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CharacterLaundering",
+   "offset": 704
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CharacterRouletteReward",
+   "offset": 712
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PersonalRepositoryEntityId",
+   "offset": 720
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PoliceBadgeRepositoryEntityId",
+   "offset": 728
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "PoliceBadgeRepositoryAmountsModel",
+   "offset": 736
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "TakenCashModel",
+   "offset": 744
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "AssistingCops",
+   "offset": 752
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "SellCryptoExpiringResource",
+   "offset": 760
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "BuyCryptoExpiringResource",
+   "offset": 768
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "MailboxModel",
+   "offset": 776
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "CopRecruitingReadyCheckModel",
+   "offset": 784
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "AchievementsModel",
+   "offset": 792
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "AchievementAwardsModel",
+   "offset": 800
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "UsedTransactionsModel",
+   "offset": 808
+  },
+  {
+   "cls": "PlayerBattleModel",
+   "field": "LastRoleChangeDataModel",
+   "offset": 816
+  },
+  {
+   "cls": "HealthModel",
+   "field": "_criticalHealth",
+   "offset": 36
+  },
+  {
+   "cls": "BlindedStateModel",
+   "field": "_blindedEffect",
+   "offset": 16
+  },
+  {
+   "cls": "BlindedStateModel",
+   "field": "_lastBlindedStateStartTickIndex",
+   "offset": 24
+  },
+  {
+   "cls": "PrimitiveModel",
+   "field": "_data",
+   "offset": 0
+  },
+  {
+   "cls": "BasePrimitiveData",
+   "field": "_serializer",
+   "offset": 0
+  },
+  {
+   "cls": "BasePrimitiveData",
+   "field": "_value",
+   "offset": 0
+  },
+  {
+   "cls": "BasePrimitiveData",
+   "field": "Changed",
+   "offset": 0
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Id",
+   "offset": 16
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "BodyId",
+   "offset": 20
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "HasTrunk",
+   "offset": 28
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "GroupType",
+   "offset": 29
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Interact",
+   "offset": 32
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Transform",
+   "offset": 40
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Seats",
+   "offset": 48
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Engine",
+   "offset": 56
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "CharacterOwner",
+   "offset": 64
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "PartyOwner",
+   "offset": 72
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "OwnerRole",
+   "offset": 80
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Exit",
+   "offset": 88
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "LinearVelocity",
+   "offset": 96
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "AngularVelocity",
+   "offset": 104
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Sleep",
+   "offset": 112
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "PhysicsAwakeObserver",
+   "offset": 120
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "SubStepSnapshots",
+   "offset": 128
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "IsWarped",
+   "offset": 136
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "IsUnowned",
+   "offset": 144
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "Water",
+   "offset": 152
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "ColliderShapeRelativeToCenterOfMass",
+   "offset": 160
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "BoundingBoxLocalPositionRelativeToCenterOfMass",
+   "offset": 168
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "BoundingBoxSize",
+   "offset": 180
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "InertiaBoxShapeSize",
+   "offset": 192
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TeleportRequest",
+   "offset": 208
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "WarpedEvent",
+   "offset": 216
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "HasFreeCargoSlot",
+   "offset": 224
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "HasCargo",
+   "offset": 232
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "CanRefillCopAmmo",
+   "offset": 240
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TrunkPosition",
+   "offset": 248
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TrunkLocalPosition",
+   "offset": 256
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TrunkOpenedModel",
+   "offset": 272
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "VehicleType",
+   "offset": 280
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "IsRented",
+   "offset": 288
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "LeaveSafeZoneFlags",
+   "offset": 296
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "RadioStation",
+   "offset": 304
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "DirtLevel",
+   "offset": 312
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "ClanBattleTeamOwner",
+   "offset": 320
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "VerticalDistanceFromPivotToGroundInRest",
+   "offset": 328
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "VerticalLocalCenterFromGroundInRestRelativeToPivot",
+   "offset": 332
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TrunkBreachModel",
+   "offset": 336
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "HitBoxAccess",
+   "offset": 344
+  },
+  {
+   "cls": "VehicleModel",
+   "field": "TickData",
+   "offset": 352
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "Id",
+   "offset": 16
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "Description",
+   "offset": 24
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "InteractPositionModel",
+   "offset": 32
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "UnlockState",
+   "offset": 48
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "IsEmpty",
+   "offset": 56
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "DrillEndTs",
+   "offset": 64
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "CashWithdrawalEventToggle",
+   "offset": 72
+  },
+  {
+   "cls": "ContainerModel",
+   "field": "DrillInitiatorEntityId",
+   "offset": 80
+  }
+ ],
+ "sizeChanges": []
+}
