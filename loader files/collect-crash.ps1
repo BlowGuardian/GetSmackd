@@ -200,6 +200,31 @@ $builds | Format-List | Out-String -Width 300 |
     Set-Content -LiteralPath (Join-Path $systemDir 'builds.txt')
 
 # --------------------------------------------------------------- the game side
+# Unity's crash handler writes a dump and a crash report into
+# <LocalLow>\<company>\<product>\Crashes, and that report names the faulting
+# module. A game that vanishes without a Windows "Application Error" entry has
+# usually been caught there, so it is the one place a silent close leaves a trace.
+$crashCopied = 0
+$crashTags   = @()
+$crashSeen   = @{}
+function Copy-CrashTree([string]$from, [string]$tag, [switch]$All) {
+    if (-not (Test-Path -LiteralPath $from -PathType Container)) { return }
+    $key = "$from|$tag"
+    if ($script:crashSeen.ContainsKey($key)) { return }
+    $script:crashSeen[$key] = 1
+    $files = @(Get-ChildItem -LiteralPath $from -Recurse -Depth 3 -File |
+        Where-Object { $_.Length -lt 200MB -and ($All -or $_.LastWriteTime -gt $cut) })
+    foreach ($f in $files) {
+        $rel = $f.FullName.Substring($from.Length).TrimStart('\') -replace '\\', '-'
+        $target = Join-Path $gameDir "crashes-$tag-$rel"
+        Copy-Item -LiteralPath $f.FullName -Destination $target -Force
+        if (Test-Path -LiteralPath $target) {
+            $script:crashCopied++
+            $script:crashTags += "$($f.FullName)  $($f.Length) bytes  $($f.LastWriteTime)"
+        }
+    }
+}
+
 # Unity writes Player.log under AppData\LocalLow\<company>\<product>, and it is
 # overwritten on every launch, so it is copied before the next start.
 $localLow = Join-Path $env:USERPROFILE 'AppData\LocalLow'
@@ -211,6 +236,11 @@ if (Test-Path -LiteralPath $localLow) {
             $tag = "$($_.Directory.Parent.Name)-$($_.Directory.Name)"
             Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $gameDir "$tag-$($_.Name)") -Force
             $gameCopied++
+            Copy-CrashTree (Join-Path $_.Directory.FullName 'Crashes') $tag
+            # The game reports through Sentry; an exited-abnormally session leaves its
+            # event, breadcrumbs and any native dump here.
+            Copy-CrashTree (Join-Path $_.Directory.FullName '.sentry-native') $tag -All
+            Copy-CrashTree (Join-Path $_.Directory.FullName 'Sentry') $tag -All
         }
 }
 
@@ -254,6 +284,78 @@ if ($gameRoot) {
     $gameLines += 'install: not found through Steam libraries'
 }
 $gameLines | Set-Content -LiteralPath (Join-Path $gameDir 'game-build.txt')
+
+# ------------------------------------------------------------ was it even a crash
+# Windows Error Reporting keeps a Report.wer for every crash it saw, with the
+# exception code and the faulting module, even when no dump was written.
+$werCopied = 0
+$werNotes  = @()
+$werRoots  = @(
+    (Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\WER\ReportArchive'),
+    (Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\WER\ReportQueue'),
+    (Join-Path $env:ProgramData 'Microsoft\Windows\WER\ReportArchive'),
+    (Join-Path $env:ProgramData 'Microsoft\Windows\WER\ReportQueue')
+)
+foreach ($werRoot in $werRoots) {
+    if (-not (Test-Path -LiteralPath $werRoot -PathType Container)) {
+        $werNotes += "not present: $werRoot"
+        continue
+    }
+    $reports = @(Get-ChildItem -LiteralPath $werRoot -Directory | Where-Object { $_.LastWriteTime -gt $cut })
+    if (-not $reports) { $werNotes += "no report newer than $Days days in $werRoot"; continue }
+    $matched = 0
+    foreach ($d in $reports) {
+        $rep = Join-Path $d.FullName 'Report.wer'
+        if (-not (Test-Path -LiteralPath $rep)) { continue }
+        $text = Get-Content -LiteralPath $rep -Raw
+        if ($text -notmatch 'Rob.?Run|Kefir|Unity|GetSmackd|RobRunPort') { continue }
+        $matched++
+        $target = Join-Path $systemDir "wer-$($d.Name).txt"
+        Copy-Item -LiteralPath $rep -Destination $target -Force
+        if (Test-Path -LiteralPath $target) {
+            $script:werCopied++
+            $werNotes += "copied: $($d.FullName)  $($d.LastWriteTime)"
+        }
+        Get-ChildItem -LiteralPath $d.FullName -File |
+            Where-Object { $_.Name -ne 'Report.wer' -and $_.Length -lt 50MB } |
+            ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $gameDir "wer-$($d.Name)-$($_.Name)") -Force
+            }
+    }
+    if ($matched -eq 0) { $werNotes += "no ROB RUN report newer than $Days days in $werRoot" }
+}
+
+# EasyAntiCheat writes a log when it stops a process; a game that is closed rather
+# than crashed usually says so there.
+$eacNotes = @()
+$eacRoots = @()
+if ($gameRoot) { $eacRoots += (Join-Path $gameRoot 'EasyAntiCheat') }
+$eacRoots += (Join-Path $env:LOCALAPPDATA 'EasyAntiCheat')
+$eacRoots += (Join-Path $env:ProgramData 'EasyAntiCheat')
+$eacRoots += 'C:\Program Files (x86)\EasyAntiCheat'
+foreach ($eacRoot in $eacRoots | Select-Object -Unique) {
+    if (-not (Test-Path -LiteralPath $eacRoot -PathType Container)) { $eacNotes += "not present: $eacRoot"; continue }
+    $eacFiles = @(Get-ChildItem -LiteralPath $eacRoot -Recurse -Depth 2 -File |
+        Where-Object { $_.LastWriteTime -gt $cut -and $_.Length -lt 20MB -and $_.Extension -in '.log', '.txt' } |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 8)
+    if (-not $eacFiles) { $eacNotes += "no log newer than $Days days in $eacRoot"; continue }
+    foreach ($f in $eacFiles) {
+        Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $gameDir "eac-$($f.Name)") -Force
+        $eacNotes += "copied: $($f.FullName)  $($f.LastWriteTime)"
+    }
+}
+
+$crashNotes = @()
+$crashNotes += "unity crash files copied: $crashCopied"
+foreach ($line in $crashTags) { $crashNotes += "  $line" }
+if ($crashCopied -eq 0) { $crashNotes += "  none - no Unity crash report newer than $Days days" }
+$crashNotes += ''
+$crashNotes += 'windows error reporting:'
+$crashNotes += $werNotes
+$crashNotes += ''
+$crashNotes += 'easy anti-cheat:'
+$crashNotes += $eacNotes
+$crashNotes | Set-Content -LiteralPath (Join-Path $systemDir 'crash-sources.txt')
 
 # Windows Error Reporting dumps, when Windows or Unity was set to keep them, plus
 # the bugcheck dump after a blue screen.
@@ -380,12 +482,21 @@ $readme = @(
     'Files in this report:'
     '  logs/    every *.log from the cheat folder and its loader files folder'
     '  game/    the game''s own Player.log and any Windows crash dump'
-    '  system/  Event Viewer entries, build hashes, minidumps.txt, install-dirs.txt, this machine'
+    '  system/  Event Viewer entries, build hashes, minidumps.txt, install-dirs.txt, crash-sources.txt, this machine'
     ''
     "overlay log files: $copied"
     "game logs:         $gameCopied"
     "crash dumps:       $dumpCopied"
+    "unity crash files: $crashCopied"
+    "wer reports:       $werCopied"
+    ''
 )
+if ($crashCopied -eq 0) {
+    $readme += ''
+    $readme += 'No Unity crash report was found: the game was closed without the crash'
+    $readme += 'handler catching an exception, or its Crashes folder had been cleared.'
+    $readme += ''
+}
 if ($installDirs) {
     foreach ($d in $installDirs) { $readme += "cheat folder:      $d" }
 } else {
