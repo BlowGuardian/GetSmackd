@@ -2,9 +2,9 @@
   collect-crash.ps1 - one zip with everything needed to diagnose a GetSmackd crash.
 
   Run it after something crashes, before relaunching the game: the game's own
-  Player.log is overwritten the next time it starts. It collects the overlay and
-  loader logs from this folder, the game's Unity log, Windows crash dumps and the
-  Event Viewer entries around the crash, plus a short machine summary, and writes
+  Player.log is overwritten the next time it starts. It collects every log from
+  the cheat folder, the game's Unity log, Windows crash dumps and the Event Viewer
+  entries around the crash, plus a short machine summary, and writes
   smackd-crash-<date>.zip to the Desktop.
 
   Double-click collect-crash.bat to run this; it needs no administrator rights.
@@ -18,12 +18,7 @@ param(
 
 $ErrorActionPreference = 'SilentlyContinue'
 
-# This script ships inside "loader files"; the loader and version.txt are one
-# level up. If it was copied somewhere else, the folder it sits in is used.
 $here = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
-$root = Split-Path -Parent $here
-if (-not (Test-Path -LiteralPath (Join-Path $root 'GetSmackd.exe'))) { $root = $here }
-$dirs = @($here, $root) | Select-Object -Unique
 $cut  = (Get-Date).AddDays(-[math]::Abs($Days))
 
 $stamp     = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -33,59 +28,162 @@ $gameDir   = Join-Path $stage 'game'
 $systemDir = Join-Path $stage 'system'
 New-Item -ItemType Directory -Force -Path $logsDir, $gameDir, $systemDir | Out-Null
 
+# --------------------------------------------------------- where the cheat lives
+# This ships inside "loader files" with the loader one level up, but it is often
+# copied out of the zip on its own and run from the Desktop or Downloads. Look for
+# the install the way a person would - here, next to here, and the usual user
+# folders - so the logs are still found when the script is not in the cheat folder.
+$roots  = @()
+$looked = @()
+
+function Add-Root([string]$dir) {
+    if (-not $dir) { return }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return }
+    $full = (Resolve-Path -LiteralPath $dir).Path.TrimEnd('\')
+    # Build stages and unpacked copies under %TEMP% are not somebody's install.
+    if ($full.StartsWith($env:TEMP, [StringComparison]::OrdinalIgnoreCase)) { return }
+    if ((Split-Path -Leaf $full) -eq 'loader files') { $full = Split-Path -Parent $full }
+    foreach ($known in $script:roots) { if ($known.dir -eq $full) { return } }
+    $loaderDir = Join-Path $full 'loader files'
+    $hasExe = (Test-Path -LiteralPath (Join-Path $full 'GetSmackd.exe')) -or
+              (Test-Path -LiteralPath (Join-Path $full 'RobRunPort.exe')) -or
+              (Test-Path -LiteralPath (Join-Path $loaderDir 'GetSmackd.exe')) -or
+              (Test-Path -LiteralPath (Join-Path $loaderDir 'RobRunPort.exe'))
+    $logs = @()
+    $logs += @(Get-ChildItem -LiteralPath $full -File -Filter '*.log')
+    $logs += @(Get-ChildItem -LiteralPath $loaderDir -File -Filter '*.log')
+    if (-not $hasExe -and $logs.Count -eq 0 -and -not (Test-Path -LiteralPath (Join-Path $full 'version.txt'))) { return }
+    $newest = ($logs | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
+    $script:roots += [pscustomobject]@{
+        dir    = $full
+        hasExe = [bool]$hasExe
+        logs   = $logs.Count
+        newest = $newest
+    }
+}
+
+$seeds = @($here, (Split-Path -Parent $here))
+foreach ($name in 'Desktop', 'Downloads', 'Documents', 'OneDrive\Desktop', 'OneDrive\Downloads') {
+    $seeds += (Join-Path $env:USERPROFILE $name)
+}
+foreach ($seed in $seeds | Select-Object -Unique) {
+    if (-not (Test-Path -LiteralPath $seed -PathType Container)) { continue }
+    $looked += $seed
+    Add-Root $seed
+    Add-Root (Join-Path $seed 'loader files')
+    Get-ChildItem -LiteralPath $seed -Recurse -Depth 3 -File -Filter '*.exe' |
+        Where-Object { $_.Name -eq 'GetSmackd.exe' -or $_.Name -eq 'RobRunPort.exe' } |
+        ForEach-Object { Add-Root $_.DirectoryName }
+}
+
+# An install that has the loader exe, logs and freshly written logs beats an old
+# unpacked copy; two at most, so a stray download does not bloat the report.
+$installDirs = @($roots |
+    Sort-Object @{ Expression = { if ($_.hasExe) { 0 } else { 1 } } },
+                @{ Expression = { $_.logs }; Descending = $true },
+                @{ Expression = { $_.newest }; Descending = $true } |
+    Select-Object -First 2 |
+    ForEach-Object { $_.dir })
+
+$dirs = @()
+$i = 0
+foreach ($root in $installDirs) {
+    $i++
+    $dirs += [pscustomobject]@{ dir = $root; tag = "r$i" }
+    foreach ($sub in 'loader files', 'logs') {
+        $path = Join-Path $root $sub
+        if (Test-Path -LiteralPath $path -PathType Container) {
+            $dirs += [pscustomobject]@{ dir = $path; tag = "r$i-$($sub -replace '\\', '-')" }
+            if ($sub -eq 'loader files') {
+                $deep = Join-Path $path 'logs'
+                if (Test-Path -LiteralPath $deep -PathType Container) {
+                    $dirs += [pscustomobject]@{ dir = $deep; tag = "r$i-loaderfiles-logs" }
+                }
+            }
+        }
+    }
+}
+if (-not $dirs) { $dirs = @([pscustomobject]@{ dir = $here; tag = 'here' }) }
+
 if (-not $Quiet) {
     Write-Host ''
     Write-Host ' GetSmackd crash collector'
     Write-Host ' -------------------------'
-    Write-Host " Install folder: $root"
+    if ($installDirs) { foreach ($d in $installDirs) { Write-Host " Install folder: $d" } }
+    else { Write-Host ' Install folder: not found on this PC - the overlay logs will be missing' }
     Write-Host ''
 }
 
 # ---------------------------------------------------------------- overlay logs
-# Everything the overlay and the loader write, in both folders so a moved or
-# half-updated install still reports what it has.
-$names = @(
-    'crash.log', 'hotkeys.log', 'status.log', 'debug.log', 'models.log',
-    'wv2_error.log', 'selftest.log', 'GetSmackd.log', 'crosshair.log',
-    'version.txt', 'CoreRR.cfg', 'robrun_runtime.txt'
-)
-$copied = 0
-foreach ($name in $names) {
-    foreach ($dir in $dirs) {
-        $path = Join-Path $dir $name
-        if (-not (Test-Path -LiteralPath $path)) { continue }
-        $tag = Split-Path -Leaf $dir
-        Copy-Item -LiteralPath $path -Destination (Join-Path $logsDir "$tag-$name") -Force
-        $copied++
+# Every log the overlay and the loader write, and anything else ending in .log in
+# the install and its "loader files"/"logs" folders, so a log that was renamed or
+# added later is still collected instead of only a fixed list of names.
+$copied  = 0
+$sources = @()
+foreach ($entry in $dirs) {
+    Get-ChildItem -LiteralPath $entry.dir -File -Filter '*.log' |
+        Where-Object { $_.Length -lt 200MB } |
+        ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $logsDir "$($entry.tag)-$($_.Name)") -Force
+            $script:copied++
+            $script:sources += $_.FullName
+        }
+    foreach ($name in 'version.txt', 'CoreRR.cfg', 'robrun_runtime.txt') {
+        $path = Join-Path $entry.dir $name
+        if (Test-Path -LiteralPath $path) {
+            Copy-Item -LiteralPath $path -Destination (Join-Path $logsDir "$($entry.tag)-$name") -Force
+            $script:copied++
+            $script:sources += $path
+        }
     }
 }
 
-# The folder itself, so a missing file is visible as missing rather than absent
-# from a list nobody kept.
-Get-ChildItem -LiteralPath $here -File |
-    Select-Object Name, Length, LastWriteTime |
-    Format-Table -AutoSize | Out-String -Width 300 |
-    Set-Content -LiteralPath (Join-Path $systemDir 'loader-files.txt')
-Get-ChildItem -LiteralPath $here -Directory |
-    Select-Object Name | Format-Table -AutoSize | Out-String -Width 300 |
-    Set-Content -LiteralPath (Join-Path $systemDir 'loader-folders.txt')
+# The folders themselves, so a missing file is visible as missing rather than
+# absent from a list nobody kept.
+$listing = @()
+foreach ($entry in $dirs) {
+    $listing += "== $($entry.dir)"
+    $listing += (Get-ChildItem -LiteralPath $entry.dir -File |
+        Select-Object Name, Length, LastWriteTime |
+        Format-Table -AutoSize | Out-String -Width 300)
+    $subs = Get-ChildItem -LiteralPath $entry.dir -Directory | Select-Object -ExpandProperty Name
+    $listing += "   folders: $($subs -join ', ')"
+}
+$listing | Set-Content -LiteralPath (Join-Path $systemDir 'loader-files.txt')
+
+# What was searched and what came of it: a report with no logs has to say so.
+$where = @()
+$where += "script folder: $here"
+if ($installDirs) { foreach ($d in $installDirs) { $where += "install found: $d" } }
+else { $where += 'install found: none - no GetSmackd.exe, RobRunPort.exe or overlay log was found' }
+$where += ''
+$where += 'searched:'
+foreach ($p in $looked | Select-Object -Unique) { $where += "  $p" }
+$where += ''
+$where += 'log folders read:'
+foreach ($entry in $dirs) { $where += "  $($entry.dir)" }
+$where += ''
+$where += "log files copied: $copied"
+foreach ($p in $sources) { $where += "  $p" }
+$where | Set-Content -LiteralPath (Join-Path $systemDir 'install-dirs.txt')
 
 # Custom models are not copied (some are large); their names still say which one
 # was loaded when the game went down.
-$modelDir = Join-Path $here 'models'
-if (Test-Path -LiteralPath $modelDir) {
+foreach ($entry in $dirs) {
+    $modelDir = Join-Path $entry.dir 'models'
+    if (-not (Test-Path -LiteralPath $modelDir)) { continue }
     Get-ChildItem -LiteralPath $modelDir -Recurse -File |
         Select-Object FullName, Length, LastWriteTime |
         Format-Table -AutoSize | Out-String -Width 300 |
-        Set-Content -LiteralPath (Join-Path $stage 'models.txt')
+        Add-Content -LiteralPath (Join-Path $stage 'models.txt')
 }
 
 # ------------------------------------------------------------------- the build
 # Size, timestamp, file version and hash, so the report is tied to one build.
 $builds = @()
 foreach ($file in 'GetSmackd.exe', 'RobRunPort.exe', 'RobRunAIO.exe', 'kd2.exe', 'kernel-mode.sys', 'WebView2Loader.dll') {
-    foreach ($dir in $dirs) {
-        $path = Join-Path $dir $file
+    foreach ($entry in $dirs) {
+        $path = Join-Path $entry.dir $file
         if (-not (Test-Path -LiteralPath $path)) { continue }
         $item = Get-Item -LiteralPath $path
         $builds += [pscustomobject]@{
@@ -137,13 +235,16 @@ foreach ($library in $libraries | Select-Object -Unique) {
 $gameLines = @()
 if ($gameRoot) {
     $gameLines += "install: $gameRoot"
-    foreach ($file in 'GameAssembly.dll', 'global-metadata.dat', 'RobRun.exe') {
+    foreach ($file in 'GameAssembly.dll', 'global-metadata.dat') {
         $path = Join-Path $gameRoot $file
         if (Test-Path -LiteralPath $path) {
             $item = Get-Item -LiteralPath $path
             $gameLines += ("{0}  size={1}  modified={2}  version={3}" -f $item.Name, $item.Length, $item.LastWriteTime, $item.VersionInfo.FileVersion)
         }
     }
+    # The process name is what the Event Viewer fault entry calls the game.
+    $exes = Get-ChildItem -LiteralPath $gameRoot -File -Filter '*.exe' | Select-Object -ExpandProperty Name
+    if ($exes) { $gameLines += "exe:         $($exes -join ', ')" }
     Get-ChildItem -LiteralPath $gameRoot -Recurse -File -Filter 'output_log.txt' |
         ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $gameDir "output_log-$($_.LastWriteTime.ToString('yyyyMMdd-HHmmss')).txt") -Force
@@ -154,22 +255,48 @@ if ($gameRoot) {
 }
 $gameLines | Set-Content -LiteralPath (Join-Path $gameDir 'game-build.txt')
 
-# Windows Error Reporting dumps, when Windows or Unity was set to keep them.
+# Windows Error Reporting dumps, when Windows or Unity was set to keep them, plus
+# the bugcheck dump after a blue screen.
 $dumpCopied = 0
-$dumpRoots = @(
+$dumpNotes  = @()
+$dumpRoots  = @(
     (Join-Path $env:LOCALAPPDATA 'CrashDumps'),
-    (Join-Path $env:LOCALAPPDATA 'Temp')
+    (Join-Path $env:LOCALAPPDATA 'Temp'),
+    'C:\Windows\Minidump'
 )
 foreach ($dumpRoot in $dumpRoots) {
-    if (-not (Test-Path -LiteralPath $dumpRoot)) { continue }
-    Get-ChildItem -LiteralPath $dumpRoot -Recurse -Depth 4 -File -Filter '*.dmp' |
-        Where-Object { $_.LastWriteTime -gt $cut -and $_.Length -lt 300MB -and
-                       ($_.FullName -match 'Crash' -or $_.Name -match 'RobRun|GetSmackd|Run') } |
-        ForEach-Object {
-            Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $gameDir $_.Name) -Force
+    if (-not (Test-Path -LiteralPath $dumpRoot)) { $dumpNotes += "not present: $dumpRoot"; continue }
+    # C:\Windows\Minidump is flat and often needs administrator rights just to
+    # list, so it is read without recursion and its names are recorded below.
+    $found = if ($dumpRoot -eq 'C:\Windows\Minidump') {
+        @(Get-ChildItem -LiteralPath $dumpRoot -File -Filter '*.dmp' |
+            Where-Object { $_.LastWriteTime -gt $cut -and $_.Length -lt 300MB } |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 3)
+    } else {
+        @(Get-ChildItem -LiteralPath $dumpRoot -Recurse -Depth 4 -File -Filter '*.dmp' |
+            Where-Object {
+                $_.LastWriteTime -gt $cut -and $_.Length -lt 300MB -and
+                ($_.FullName -match 'Crash' -or $_.Name -match 'RobRun|GetSmackd|Run')
+            })
+    }
+    if (-not $found) { $dumpNotes += "no dumps newer than $Days days in $dumpRoot"; continue }
+    foreach ($d in $found) {
+        $target = Join-Path $gameDir $d.Name
+        Copy-Item -LiteralPath $d.FullName -Destination $target -Force
+        if (Test-Path -LiteralPath $target) {
             $dumpCopied++
+            $dumpNotes += "copied: $($d.FullName)  $($d.Length) bytes  $($d.LastWriteTime)"
+        } else {
+            $dumpNotes += "NOT readable without administrator rights: $($d.FullName)  $($d.Length) bytes  $($d.LastWriteTime)"
         }
+    }
 }
+if (Test-Path -LiteralPath 'C:\Windows\Minidump') {
+    $known = @(Get-ChildItem -LiteralPath 'C:\Windows\Minidump' -File -Filter '*.dmp' | Select-Object -ExpandProperty Name)
+    if ($known) { $dumpNotes += "minidumps present: $($known -join ', ')  (only dumps newer than $Days days are copied)" }
+    else { $dumpNotes += 'C:\Windows\Minidump is empty, or needs administrator rights to list' }
+}
+$dumpNotes | Set-Content -LiteralPath (Join-Path $systemDir 'minidumps.txt')
 
 # ---------------------------------------------------------------- Event Viewer
 # Application: an application fault names the exact module and offset, which is
@@ -234,6 +361,8 @@ $webview = Get-ChildItem -LiteralPath 'C:\Program Files (x86)\Microsoft\EdgeWebV
     Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
 if ($webview) { $lines += "webview2:    $($webview.Name)" }
 else { $lines += 'webview2:    not found in Program Files (x86)' }
+if ($installDirs) { foreach ($d in $installDirs) { $lines += "cheat:       $d" } }
+else { $lines += 'cheat:       not found on this PC' }
 $gameLines | ForEach-Object { $lines += "game:        $_" }
 $lines | Set-Content -LiteralPath (Join-Path $systemDir 'system-info.txt')
 
@@ -245,14 +374,29 @@ if (-not $Quiet) {
     Write-Host ' (menu open? spin bot / fly / FOV / a custom model? what happened?)'
     $note = Read-Host
 }
-@(
+$readme = @(
     "what happened: $note"
     ''
     'Files in this report:'
-    '  logs/    crash.log, hotkeys.log, status.log, debug.log, models.log, GetSmackd.log'
+    '  logs/    every *.log from the cheat folder and its loader files folder'
     '  game/    the game''s own Player.log and any Windows crash dump'
-    '  system/  Event Viewer entries, build hashes, this machine'
-) | Set-Content -LiteralPath (Join-Path $stage 'README.txt')
+    '  system/  Event Viewer entries, build hashes, minidumps.txt, install-dirs.txt, this machine'
+    ''
+    "overlay log files: $copied"
+    "game logs:         $gameCopied"
+    "crash dumps:       $dumpCopied"
+)
+if ($installDirs) {
+    foreach ($d in $installDirs) { $readme += "cheat folder:      $d" }
+} else {
+    $readme += 'cheat folder:      NOT FOUND - no GetSmackd.exe or overlay log was found on this PC'
+}
+if ($copied -eq 0) {
+    $readme += ''
+    $readme += 'No overlay logs were found. Run collect-crash.bat from inside the folder that'
+    $readme += 'holds GetSmackd.exe (or the "loader files" folder next to it) and send that zip.'
+}
+$readme | Set-Content -LiteralPath (Join-Path $stage 'README.txt')
 
 # ----------------------------------------------------------------------- the zip
 if (-not (Test-Path -LiteralPath $OutDir)) { $OutDir = $env:TEMP }
@@ -270,6 +414,9 @@ if ($ok) {
     Remove-Item -LiteralPath $stage -Recurse -Force
     Write-Host " Crash report saved: $zip  ($mb MB)"
     Write-Host " Log files copied: $copied   game logs: $gameCopied   dumps: $dumpCopied"
+    if ($copied -eq 0) {
+        Write-Host ' No overlay logs were found: run this from the folder that has GetSmackd.exe.'
+    }
     Write-Host ' Send that zip back - nothing else is needed.'
 } else {
     Write-Host " The zip could not be written. The folder is here: $stage"
