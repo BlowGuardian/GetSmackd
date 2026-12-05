@@ -1,4 +1,4 @@
-version=6.2.2
+version=6.2.3
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v6.2.2/GetSmackd-6.2.2.zip
-sha256=e91a6efb9a615bb5348d87bedf88a988a98865aed77ca251442e14deef02b8cb
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v6.2.3/GetSmackd-6.2.3.zip
+sha256=46342bf8b958d740530a4f9f92c2f7f03c126b77838c895727118eaefea0901a
