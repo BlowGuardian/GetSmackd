@@ -123,7 +123,10 @@ function Get-GameProcesses {
 
 # signature per window, so a dialog is written once and again only when it changes
 $seen = @{}
-$lastClip = $null
+# script scope on purpose: the loop calls Capture-Snapshot, and a plain local would be
+# thrown away each call, re-writing the same clipboard twenty times a second
+$script:lastClip = ''
+$script:lastProcSet = ''
 
 function Capture-Snapshot([switch]$Header) {
     $procs = Get-GameProcesses
@@ -174,12 +177,15 @@ function Capture-Snapshot([switch]$Header) {
         if (-not $Quiet) { Write-Host "captured window: [$($w.Title)] -> $OutFile" }
     }
 
-    # the game sometimes puts the message on the clipboard itself; harmless to check
+    # the game sometimes puts the message on the clipboard itself; harmless to check.
+    # a bare path (ours, or one copied out of the console) is not the error text.
     try {
         $clip = Get-Clipboard -Raw -ErrorAction Stop
     } catch { $clip = $null }
-    if ($clip -and $clip -ne $lastClip -and $clip.Length -lt 8000) {
-        $lastClip = $clip
+    if ($clip) { $clip = $clip.Trim() }
+    $pathOnly = ($clip -and $clip -notmatch "`n" -and $clip -match '^[A-Za-z]:\\.*$')
+    if ($clip -and -not $pathOnly -and $clip -ne $script:lastClip -and $clip.Length -lt 8000) {
+        $script:lastClip = $clip
         if ($clip -match 'Exception|Error|Null|Unity|ROB RUN|at ') {
             $b = @()
             $b += "===== $(Get-Stamp) clipboard ====="
@@ -203,12 +209,29 @@ function Write-Tail {
         $b += ""
 
         # the in-game dialog usually comes from a managed exception, and those
-        # are written to the log even when the message box is dismissed unseen
-        $hits = @(Get-Content -LiteralPath $p -ErrorAction SilentlyContinue |
-            Select-String -Pattern 'Exception|NullReference|StackOverflow|OutOfMemory|Assertion|Fatal|error CS' -SimpleMatch:$false |
-            Select-Object -Last 40)
+        # are written to the log even when the message box is dismissed unseen.
+        # the stack below the message is the part that names the game's own code,
+        # so it is copied along with it instead of only the matching line.
+        $all = @(Get-Content -LiteralPath $p -ErrorAction SilentlyContinue)
+        $hits = @()
+        for ($i = 0; $i -lt $all.Count; $i++) {
+            if ($all[$i] -match 'Exception|NullReference|StackOverflow|OutOfMemory|Assertion|Fatal|error CS') { $hits += $i }
+        }
+        # keep the last few only, a spammy log would otherwise dwarf the dialog text
+        if ($hits.Count -gt 6) { $hits = $hits[($hits.Count - 6)..($hits.Count - 1)] }
+
         $b += "----- $name : exception-looking lines ($($hits.Count)) -----"
-        foreach ($h in $hits) { $b += "$($h.LineNumber): $($h.Line)" }
+        foreach ($i in $hits) {
+            $b += "$($i + 1): $($all[$i])"
+            $j = $i + 1
+            $frames = 0
+            while ($j -lt $all.Count -and $all[$j] -match '^\s+at ') {
+                $b += "      $($all[$j].Trim())"
+                $j++
+                $frames++
+                if ($frames -ge 25) { break }
+            }
+        }
         $b += ""
         Write-Block (($b -join "`r`n") + "`r`n")
     }
@@ -228,10 +251,22 @@ if (-not $Quiet) {
     Write-Host "Ctrl+C stops the watch."
 }
 
+$script:lastProcSet = ((Get-GameProcesses | ForEach-Object { $_.Id }) -join ',')
 $deadline = (Get-Date).AddMinutes($Minutes)
 while ((Get-Date) -lt $deadline) {
     $n = Capture-Snapshot
-    if ($n -gt 0) { Write-Tail }
+    $now = ((Get-GameProcesses | ForEach-Object { $_.Id }) -join ',')
+    $changed = ($now -ne $script:lastProcSet)
+    # the game closing is exactly when the interesting exception is written, and no
+    # dialog is left to capture, so the logs get dumped again at that point
+    if ($n -gt 0 -or $changed) {
+        if ($changed) {
+            $note = if ($now) { "process set now: $now" } else { "game process is gone" }
+            Write-Block (("===== $(Get-Stamp) $note =====" + "`r`n" + "`r`n"))
+            $script:lastProcSet = $now
+        }
+        Write-Tail
+    }
     Start-Sleep -Milliseconds 400
 }
 
