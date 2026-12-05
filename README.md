@@ -1,6 +1,6 @@
 # #GetSmackd — ROB RUN
 
-**Version 6.2.9** · https://github.com/BlowGuardian/GetSmackd
+**Version 6.3.0** · https://github.com/BlowGuardian/GetSmackd
 
 External ROB RUN cheat: ESP, aim assist, loot and radar, instant reveal and a
 detached camera, plus a loader that maps the driver and starts the overlay.
@@ -52,8 +52,8 @@ it is open.
 
 | Tab | What is there |
 | --- | --- |
-| Combat | Aim assist, target joints, prediction, no recoil, FOV, smoothing, bind key |
-| Visuals | Boxes, skeleton (hands and feet), head dot and circle, chams, ranges, marker text, vehicles |
+| Combat | Aim assist, target joints, prediction, no recoil, auto heal and reload, FOV, smoothing, bind key |
+| Visuals | Boxes, skeleton (hands and feet), head dot and circle, chams, ranges, marker text, vehicles, and a live ESP preview beside the cards |
 | World | Base ESP (plots, safes, panels), loot and containers, rarity filter, instant reveal, radar |
 | Screen | Overlay crosshair: style, length, thickness, gap, outline; label text scale; streamproof; aspect ratio and screen resolution (apply / restore) |
 | Colors | Every swatch in one place: players, per-layer colours, role tags, status lines, labels, aim and reticle, sky, presets |
@@ -118,6 +118,7 @@ being read as a nearly dead slider.
 
 ## Versions
 
+- **6.3.0** - **Auto heal uses the item the way the game does, and the ESP page shows a live preview.** An item in ROB RUN is two inputs, not one: the hotbar slot is selected and the left button uses it. Auto heal and auto plate now do exactly that - the slot key you bind (3, 4, 5 or 6), then a left click 25 ms later - and the painkiller and the plate keep **separate** cooldowns, so neither holds the other back. When both are due the lower bar goes first: an empty plate set counts as the lowest, a full one leaves only health under the threshold, and the plate is retried every cooldown until the set reads full, which is what puts one plate on after another. Auto reload is unchanged (a key tap after the trigger has been off, since the game replicates no magazine count). Nothing is sent while the menu is open, the game is not focused or a round is leaving the barrel. The menu is the new design: Combat -> **Auto heal & reload** carries the two slot binds, the reload bind and both cooldowns, and the Visuals page shows **previewesp.html** in a panel on the side that follows the ESP switches as they change.
 - **6.2.9** - **Auto reload, auto painkillers and auto armour plate.** Assist → Auto heal & reload reads your own character - the replicated health, whether a plate is already on you and whether a reload is running - and taps a key you bind for each. Painkillers fire at or below the threshold, the plate fires while your armour reads empty, and -1 from the game means the value was not published, so nothing is pressed on a guess and a downed body is skipped. Auto reload taps once after you stop firing: there is no ammo or magazine count anywhere in the game's replication, so it cannot know a magazine is empty - the quiet time is the trigger, and a reload the game already started is left alone. Every press is one tap with a re-press cooldown, and nothing is sent while the menu is open or the game is not focused.
 - **6.2.8** - **The aim keeps up with a runner, and the end of a burst is smoother.** A lock (Smoothing 0 / Sensitivity 100) aimed at the joint itself, which ignores that the snapshot it aims from is one frame old: a body crossing left or right travels a head's width in that time, so the crosshair sat at the back of the head on a runner however hard the lock was. A lock now takes a short look-ahead of up to 45 ms (capped well below the Lead slider, built from the body's own travel only, line-of-sight checked as before), so a strafing target stays under the head while a standing one is not led at all. No-recoil also lost its shiver at the end of a mag: the 12 % past the climb is faded in with the size of the climb instead of switching on at the deadzone, so the last few pixels of a spray are pulled exactly rather than overshot by a fraction of a pixel on every tick.
 - **6.2.7** - **The pull can no longer be lost, and Strength reaches 500 %.** The held angle used to be moved forward by what the loop asked for, so a pull the game applied only partly counted as done: the other half read as the player aiming down, the reference re-based to the climbed position and the rest of the kick stayed up, which is why more Strength stopped helping. The reference now stays on the held angle and the climb is measured again every tick, so what a partly-landed pull still owes is sent again; only a fall further than what was already pulled counts as aiming down or the spring settling, and a flick past the bound still re-bases it. Strength makes the whole climb the target and takes it a little past from 100 % up, and above 50 % it also multiplies the per-tick allowance, so 200 % drains four times as fast as 50 %; the slider goes to 500 %, Pull limit to 500 px, and the side pair to 500 % / 300 px. The sides run through the same owed-pull loop.
