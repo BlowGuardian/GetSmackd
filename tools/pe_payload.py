@@ -119,7 +119,40 @@ class PE:
         off = self.rva_to_off(rva)
         return self.d[off:off + size]
 
+    def put_in_place(self, type_id, name_id, payload):
+        """Rewrite the payload section this tool added on an earlier run.
+
+        The section is the last one, so growing it only moves the end of the
+        file. Reusing it keeps a release from adding another copy of the
+        launcher to the image every time.
+        """
+        secs = [s for s in self.sections if s["name"] == ".rsrc2"]
+        if not secs:
+            return None
+        sec = secs[0]                       # the first copy this tool added
+        first = self.sections.index(sec)
+        # Every section after it must be another copy, or dropping them to the
+        # end of the file would cut real data.
+        if any(s["name"] != ".rsrc2" for s in self.sections[first:]):
+            return None
+        de = self.find_data_entry(type_id, name_id)
+        raw = align(len(payload), self.file_align)
+        out = bytearray(self.d[:sec["roff"]])
+        out += payload
+        out += b"\0" * (raw - len(payload))
+        h = sec["hdr"]
+        struct.pack_into("<I", out, h + 8, len(payload))          # VirtualSize
+        struct.pack_into("<I", out, h + 16, raw)                  # SizeOfRawData
+        struct.pack_into("<H", out, self.nt + 6, first + 1)       # drop later copies
+        struct.pack_into("<I", out, self.size_image_off,
+                         sec["va"] + align(len(payload), self.sec_align))
+        struct.pack_into("<II", out, de, sec["va"], len(payload))
+        return bytes(out)
+
     def put(self, type_id, name_id, payload):
+        reused = self.put_in_place(type_id, name_id, payload)
+        if reused is not None:
+            return reused
         de = self.find_data_entry(type_id, name_id)
         new_va = align(max(s["va"] + max(s["vsize"], s["rsize"])
                            for s in self.sections), self.sec_align)
