@@ -1,4 +1,4 @@
-version=7.4.0
+version=7.4.1
 url=https://github.com/BlowGuardian/GetSmackd/releases
-zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v7.4.0/GetSmackd-7.4.0.zip
-sha256=bb73b5b208cdeb61485419dcce8c38a3af3d6454f45632acb71da3112f53a9d9
+zip=https://github.com/BlowGuardian/GetSmackd/releases/download/v7.4.1/GetSmackd-7.4.1.zip
+sha256=e5b076bbc9a7e69b7bdc69f70712ae1c3b9299c67fdabb34d8aac3758fd11b63
